@@ -1209,27 +1209,27 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
 .whyd .e{font-size:1.4rem}
 .whyd b{font-family:var(--font-display)}
 .whyd p{font-size:.88rem;color:var(--muted)}
-.dsm{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#F6F8FB;color:#1F2937;font-size:.82rem;text-align:left}
+.dsm{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FBF8F5;color:#1F2937;font-size:.82rem;text-align:left}
 .dsm-top{display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E5E7EB;padding:10px 14px;flex-wrap:wrap}
-.dsm-logo{width:30px;height:30px;border-radius:8px;background:#1a73e8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.dsm-logo{width:30px;height:30px;border-radius:8px;background:#FF6A00;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
 .dsm-tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .dsm-tabs span{padding:4px 10px;border-radius:8px;color:#6B7280}
-.dsm-tabs span.on{background:#E8F0FE;color:#1a73e8;font-weight:700}
-.dsm-tabs i{font-style:normal;background:#1a73e8;color:#fff;border-radius:99px;padding:0 6px;margin-left:4px;font-size:.7rem}
+.dsm-tabs span.on{background:#FFF1E6;color:#FF6A00;font-weight:700}
+.dsm-tabs i{font-style:normal;background:#FF6A00;color:#fff;border-radius:99px;padding:0 6px;margin-left:4px;font-size:.7rem}
 .dsm-body{padding:14px;display:flex;flex-direction:column;gap:12px}
 .dsm-search{display:flex;gap:8px;align-items:center}
 .dsm-search input{flex:1;min-width:0;border:1px solid #D1D5DB;border-radius:8px;padding:7px 10px;background:#fff;color:#6B7280;font:inherit}
-.dsm-search button,.dsm-act button{border:0;border-radius:8px;padding:7px 14px;background:#1a73e8;color:#fff;font:inherit;font-weight:700}
+.dsm-search button,.dsm-act button{border:0;border-radius:8px;padding:7px 14px;background:#FF6A00;color:#fff;font:inherit;font-weight:700}
 .dsm-item{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px}
 .dsm-img{width:70px;height:70px;border-radius:10px;background:#FDF2E9;display:grid;place-items:center;font-size:2rem}
 .dsm-info{display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}
 .dsm-info small{color:#6B7280}
 .dsm-tabs2,.dsm-price{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .dsm-tabs2 span{border:1px solid #E5E7EB;border-radius:6px;padding:2px 8px}
-.dsm-tabs2 span.on{border-color:#1a73e8;color:#1a73e8}
+.dsm-tabs2 span.on{border-color:#FF6A00;color:#FF6A00}
 .dsm-price span{background:#F3F4F6;border-radius:6px;padding:2px 8px}
 .dsm-act{display:flex;align-items:center;gap:6px}
-.dsm-act .push{background:#16A34A}
+.dsm-act .push{background:#E35A00}
 .co{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:inline-grid;place-items:center;font-size:.72rem;font-weight:800;flex:none;border:0!important;padding:0!important}
 .alts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .alt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
@@ -1472,6 +1472,49 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
  .cmpmail{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* home chapter map */
+.hmap{display:flex;flex-direction:column;gap:22px}
+.hcont{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--accent-ink);background:linear-gradient(120deg,var(--accent-dark),var(--accent));border-radius:16px;padding:14px 18px;box-shadow:0 10px 24px -16px rgba(40,80,20,.8)}
+.hc-ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.hc-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.hc-tx small{opacity:.85;font-size:.82rem}
+.hc-tx b{font-family:var(--font-display);font-size:1.15rem}
+.hc-go{background:var(--surface);color:var(--accent-dark);border-radius:99px;padding:5px 14px;font-weight:800;white-space:nowrap}
+.hph{display:flex;flex-direction:column;gap:12px}
+.hph-h{display:flex;align-items:center;gap:10px}
+.hph-h::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+.hph-n{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-dark);display:grid;place-items:center;font-family:var(--font-display);font-weight:800}
+.hph-h b{font-family:var(--font-display);font-size:1.2rem}
+.hph-h small{color:var(--muted);font-size:.8rem}
+.hph-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.hcard{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;transition:transform .15s,border-color .15s,box-shadow .15s;overflow:hidden;min-width:0}
+.hcard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--line)}
+.hcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 12px 24px -18px rgba(40,80,20,.7)}
+.hcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hnum{font-family:var(--font-poster);font-size:1.5rem;line-height:1;color:var(--accent)}
+.hst{font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.hic{width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:grid;place-items:center;font-size:1.5rem}
+.htt{font-family:var(--font-display);font-size:1.05rem;line-height:1.5}
+.hds{font-size:.86rem;color:var(--muted);line-height:1.6;flex:1}
+.hft{display:flex;align-items:center;gap:10px;border-top:1px dashed var(--line);padding-top:8px}
+.hft small{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.hbar{flex:1;height:6px;border-radius:99px;background:var(--sunk);overflow:hidden;display:block}
+.hbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s}
+.hcard.done::before{background:var(--good)}
+.hcard.done .hst{background:var(--good-soft);color:var(--good)}
+.hcard.tried .hst{background:var(--gold-soft);color:var(--gold)}
+.hcard.next{border:2px solid var(--accent)}
+.hcard.next::before{background:var(--accent)}
+.hcard.next .hst{background:var(--accent);color:var(--accent-ink)}
+.hfinal{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--gold-soft);border:2px dashed var(--gold);border-radius:16px;padding:14px 18px}
+.hfinal .hic{background:var(--gold);color:#fff}
+.hfinal > span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.hfinal b{font-family:var(--font-display);font-size:1.1rem}
+.hfinal small{color:var(--muted)}
+.hfinal .hc-go{background:var(--gold);color:#fff}
+.dsm-price span.co{background:#B45309;color:#fff}
+@media (max-width:560px){.hph-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.hds{display:none}.hcard{padding:12px}.hic{width:38px;height:38px;font-size:1.2rem}.htt{font-size:.95rem}}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1559,13 +1602,13 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
   <div class="home-meta">
     <div><b>10</b><span data-l="ar">فصول عملية</span><span data-l="en">practical chapters</span></div>
     <div><b>10</b><span data-l="ar">تدريبات تطبقها على متجرك</span><span data-l="en">exercises on your own store</span></div>
-    <div><b>164</b><span data-l="ar">سؤال في اختبارات الفصول</span><span data-l="en">chapter quiz questions</span></div>
+    <div><b>150</b><span data-l="ar">سؤال في اختبارات الفصول</span><span data-l="en">chapter quiz questions</span></div>
     <div><b><span id="pDone">0</span>/10</b><span data-l="ar">فصول خلّصتها</span><span data-l="en">chapters completed</span><div class="bar"><i id="pBar"></i></div></div>
   </div>
   <div class="sec-head"><div class="en">COURSE CONTENT</div><h2><span data-l="ar">محتوى الدبلوم</span><span data-l="en">What's inside</span></h2>
     <p data-l="ar">ابدأ بالفصل الأول، وكل فصل بيخلص باختبار. الفصل بيتعلّم عليه ✓ لما تنجح في اختباره (٦٠٪ فأكتر).</p>
     <p data-l="en">Start with chapter 1. Every chapter ends with a quiz, and a chapter is marked ✓ once you pass it (60% or more).</p></div>
-  <div class="home-grid"><a class="chcard" href="#ch1" data-ch="1"><span class="st"></span><span class="no">01</span><b><span data-l="ar">البداية الصح</span><span data-l="en">The right start</span></b><small><span data-l="ar">الفصل الأول</span><span data-l="en">Chapter 1</span></small></a><a class="chcard" href="#ch2" data-ch="2"><span class="st"></span><span class="no">02</span><b><span data-l="ar">المنتج الرابح</span><span data-l="en">Winning Product</span></b><small><span data-l="ar">الفصل الثاني</span><span data-l="en">Chapter 2</span></small></a><a class="chcard" href="#ch3" data-ch="3"><span class="st"></span><span class="no">03</span><b><span data-l="ar">البراند: الاسم واللوجو والألوان</span><span data-l="en">Brand: name, logo & colors</span></b><small><span data-l="ar">الفصل الثالث</span><span data-l="en">Chapter 3</span></small></a><a class="chcard" href="#ch4" data-ch="4"><span class="st"></span><span class="no">04</span><b><span data-l="ar">الاشتراك في Shopify ولوحة التحكم</span><span data-l="en">Shopify sign-up & dashboard</span></b><small><span data-l="ar">الفصل الرابع</span><span data-l="en">Chapter 4</span></small></a><a class="chcard" href="#ch5" data-ch="5"><span class="st"></span><span class="no">05</span><b><span data-l="ar">إضافة المنتجات للمتجر</span><span data-l="en">Adding products</span></b><small><span data-l="ar">الفصل الخامس</span><span data-l="en">Chapter 5</span></small></a><a class="chcard" href="#ch6" data-ch="6"><span class="st"></span><span class="no">06</span><b><span data-l="ar">الثيم والشكل العام للمتجر</span><span data-l="en">Theme & store design</span></b><small><span data-l="ar">الفصل السادس</span><span data-l="en">Chapter 6</span></small></a><a class="chcard" href="#ch7" data-ch="7"><span class="st"></span><span class="no">07</span><b><span data-l="ar">الصفحات والقوائم والعروض</span><span data-l="en">Pages, menus & offers</span></b><small><span data-l="ar">الفصل السابع</span><span data-l="en">Chapter 7</span></small></a><a class="chcard" href="#ch8" data-ch="8"><span class="st"></span><span class="no">08</span><b><span data-l="ar">إنشاء الشركة ووسائل الدفع</span><span data-l="en">Company & payments</span></b><small><span data-l="ar">الفصل الثامن</span><span data-l="en">Chapter 8</span></small></a><a class="chcard" href="#ch9" data-ch="9"><span class="st"></span><span class="no">09</span><b><span data-l="ar">التطبيقات والأسواق والإيميلات</span><span data-l="en">Apps, markets & emails</span></b><small><span data-l="ar">الفصل التاسع</span><span data-l="en">Chapter 9</span></small></a><a class="chcard" href="#ch10" data-ch="10"><span class="st"></span><span class="no">10</span><b><span data-l="ar">ميتا والإعلانات والتحسين</span><span data-l="en">Meta ads & optimization</span></b><small><span data-l="ar">الفصل العاشر</span><span data-l="en">Chapter 10</span></small></a><a class="chcard final" href="#final"><span class="st" style="visibility:hidden"></span><span class="no">★</span><b><span data-l="ar">الاختبار النهائي</span><span data-l="en">Final exam</span></b><small><span data-l="ar">20 سؤال من كل الفصول</span><span data-l="en">20 questions from every chapter</span></small></a></div>
+  <div class="hmap"><a class="hcont" id="hCont" href="#ch1"><span class="hc-ic">▶</span><span class="hc-tx"><small><span data-l="ar">كمّل من هنا</span><span data-l="en">Continue here</span></small><b id="hContT"></b></span><span class="hc-go"><span data-l="ar">يلا ←</span><span data-l="en">Go →</span></span></a><div class="hph"><div class="hph-h"><span class="hph-n"><span data-l="ar">١</span><span data-l="en">1</span></span><b><span data-l="ar">الأساس</span><span data-l="en">Foundations</span></b><small><span data-l="ar">المرحلة ١</span><span data-l="en">Phase 1</span></small></div><div class="hph-g"><a class="hcard" href="#ch1" data-ch="1"><div class="hcard-top"><span class="hnum">01</span><span class="hst"></span></div><span class="hic">🧭</span><b class="htt"><span data-l="ar">البداية الصح</span><span data-l="en">The right start</span></b><p class="hds"><span data-l="ar">الفكرة والعقلية وخطة الطريق قبل ما تبدأ.</span><span data-l="en">The idea, the mindset and the roadmap before you start.</span></p><div class="hft"><small><span data-l="ar">30 سؤال</span><span data-l="en">30 questions</span></small><i class="hbar"><i></i></i></div></a><a class="hcard" href="#ch2" data-ch="2"><div class="hcard-top"><span class="hnum">02</span><span class="hst"></span></div><span class="hic">🏆</span><b class="htt"><span data-l="ar">المنتج الرابح</span><span data-l="en">Winning product</span></b><p class="hds"><span data-l="ar">تختار نيش ومنتج بيبيع بمعايير واضحة وأدوات بحث.</span><span data-l="en">Pick a niche and a product that sells, with clear criteria and tools.</span></p><div class="hft"><small><span data-l="ar">22 سؤال</span><span data-l="en">22 questions</span></small><i class="hbar"><i></i></i></div></a><a class="hcard" href="#ch3" data-ch="3"><div class="hcard-top"><span class="hnum">03</span><span class="hst"></span></div><span class="hic">🎨</span><b class="htt"><span data-l="ar">البراند: الاسم واللوجو والألوان</span><span data-l="en">Brand: name, logo & colors</span></b><p class="hds"><span data-l="ar">اسم ودومين ولوجو وألوان تخلي متجرك يبان محترف.</span><span data-l="en">A name, domain, logo and colours that make your store look pro.</span></p><div class="hft"><small><span data-l="ar">18 سؤال</span><span data-l="en">18 questions</span></small><i class="hbar"><i></i></i></div></a></div></div><div class="hph"><div class="hph-h"><span class="hph-n"><span data-l="ar">٢</span><span data-l="en">2</span></span><b><span data-l="ar">بناء المتجر</span><span data-l="en">Build the store</span></b><small><span data-l="ar">المرحلة ٢</span><span data-l="en">Phase 2</span></small></div><div class="hph-g"><a class="hcard" href="#ch4" data-ch="4"><div class="hcard-top"><span class="hnum">04</span><span class="hst"></span></div><span class="hic">🛍️</span><b class="htt"><span data-l="ar">الاشتراك في Shopify ولوحة التحكم</span><span data-l="en">Shopify sign-up & dashboard</span></b><p class="hds"><span data-l="ar">تفتح الحساب بعرض $1 وتلف على لوحة التحكم والإعدادات.</span><span data-l="en">Open your account with the $1 offer and tour the dashboard and settings.</span></p><div class="hft"><small><span data-l="ar">12 سؤال</span><span data-l="en">12 questions</span></small><i class="hbar"><i></i></i></div></a><a class="hcard" href="#ch5" data-ch="5"><div class="hcard-top"><span class="hnum">05</span><span class="hst"></span></div><span class="hic">📦</span><b class="htt"><span data-l="ar">إضافة المنتجات للمتجر</span><span data-l="en">Adding products</span></b><p class="hds"><span data-l="ar">DSers وبدايله، وتضيف 3 منتجات يدوي بنفسك.</span><span data-l="en">DSers and its alternatives, then add 3 products by hand.</span></p><div class="hft"><small><span data-l="ar">12 سؤال</span><span data-l="en">12 questions</span></small><i class="hbar"><i></i></i></div></a><a class="hcard" href="#ch6" data-ch="6"><div class="hcard-top"><span class="hnum">06</span><span class="hst"></span></div><span class="hic">🖌️</span><b class="htt"><span data-l="ar">الثيم والشكل العام للمتجر</span><span data-l="en">Theme & store design</span></b><p class="hds"><span data-l="ar">تختار ثيم وتفهم الصفحة والسكشن والبلوك وتعدّل صح.</span><span data-l="en">Choose a theme and edit pages, sections and blocks properly.</span></p><div class="hft"><small><span data-l="ar">11 سؤال</span><span data-l="en">11 questions</span></small><i class="hbar"><i></i></i></div></a><a class="hcard" href="#ch7" data-ch="7"><div class="hcard-top"><span class="hnum">07</span><span class="hst"></span></div><span class="hic">🏷️</span><b class="htt"><span data-l="ar">الصفحات والقوائم والعروض</span><span data-l="en">Pages, menus & offers</span></b><p class="hds"><span data-l="ar">القوائم والسياسات والباندلز وأكواد الخصم.</span><span data-l="en">Menus, policies, bundles and discount codes.</span></p><div class="hft"><small><span data-l="ar">11 سؤال</span><span data-l="en">11 questions</span></small><i class="hbar"><i></i></i></div></a></div></div><div class="hph"><div class="hph-h"><span class="hph-n"><span data-l="ar">٣</span><span data-l="en">3</span></span><b><span data-l="ar">التجهيز للبيع</span><span data-l="en">Ready to sell</span></b><small><span data-l="ar">المرحلة ٣</span><span data-l="en">Phase 3</span></small></div><div class="hph-g"><a class="hcard" href="#ch8" data-ch="8"><div class="hcard-top"><span class="hnum">08</span><span class="hst"></span></div><span class="hic">💳</span><b class="htt"><span data-l="ar">إنشاء الشركة ووسائل الدفع</span><span data-l="en">Company & payments</span></b><p class="hds"><span data-l="ar">شركة UK وShopify Payments وZiina وTabby وTamara.</span><span data-l="en">A UK company, Shopify Payments, Ziina, Tabby and Tamara.</span></p><div class="hft"><small><span data-l="ar">10 سؤال</span><span data-l="en">10 questions</span></small><i class="hbar"><i></i></i></div></a><a class="hcard" href="#ch9" data-ch="9"><div class="hcard-top"><span class="hnum">09</span><span class="hst"></span></div><span class="hic">🧩</span><b class="htt"><span data-l="ar">التطبيقات والأسواق والإيميلات</span><span data-l="en">Apps, markets & emails</span></b><p class="hds"><span data-l="ar">أهم التطبيقات، والدول واللغات، وإيميل البيزنس.</span><span data-l="en">Key apps, countries and languages, and a business email.</span></p><div class="hft"><small><span data-l="ar">11 سؤال</span><span data-l="en">11 questions</span></small><i class="hbar"><i></i></i></div></a></div></div><div class="hph"><div class="hph-h"><span class="hph-n"><span data-l="ar">٤</span><span data-l="en">4</span></span><b><span data-l="ar">الإطلاق</span><span data-l="en">Launch</span></b><small><span data-l="ar">المرحلة ٤</span><span data-l="en">Phase 4</span></small></div><div class="hph-g"><a class="hcard" href="#ch10" data-ch="10"><div class="hcard-top"><span class="hnum">10</span><span class="hst"></span></div><span class="hic">📣</span><b class="htt"><span data-l="ar">ميتا والإعلانات والتحسين</span><span data-l="en">Meta ads & optimization</span></b><p class="hds"><span data-l="ar">Business Suite وهيكل الحملة والمقاييس وقرار التكبير.</span><span data-l="en">Business Suite, campaign structure, metrics and when to scale.</span></p><div class="hft"><small><span data-l="ar">13 سؤال</span><span data-l="en">13 questions</span></small><i class="hbar"><i></i></i></div></a></div></div><a class="hfinal" href="#final"><span class="hic">★</span><span><b><span data-l="ar">الاختبار النهائي</span><span data-l="en">Final exam</span></b><small><span data-l="ar">20 سؤال من كل الفصول، بعد ما تخلّص الـ 10 فصول</span><span data-l="en">20 questions from every chapter, once all 10 are done</span></small></span><span class="hc-go"><span data-l="ar">←</span><span data-l="en">→</span></span></a></div>
   <a class="home-project" href="#project"><span style="font-size:1.8rem">🪜</span><b><span data-l="ar">سلم مشروعي: تابع كل خطوة في بناء متجرك</span><span data-l="en">My project ladder: track every step of building your store</span></b><span class="cta"><span data-l="ar">افتح</span><span data-l="en">Open</span></span></a>
 </section>
 
@@ -2035,7 +2078,7 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
   <div class="so so-compact">
     <div class="so-txt"><span class="so-badge"><span data-l="ar">عرض لطلبة الدبلوم</span><span data-l="en">Diploma student offer</span></span><b><span data-l="ar">هتسجل في Shopify؟ سجّل من لينك الدبلوم: 3 أيام مجانًا + 3 شهور بـ $1 للشهر بدل $32.</span><span data-l="en">Signing up to Shopify? Use the diploma link: 3 free days + 3 months at $1/month instead of $32.</span></b><small><span data-l="ar">هنفتح الحساب بالتفصيل في الفصل الرابع.</span><span data-l="en">We'll open the account step by step in chapter 4.</span> <a href="#ch4"><span data-l="ar">روح للفصل الرابع</span><span data-l="en">Go to chapter 4</span></a></small></div>
     <a class="so-cta" href="https://www.shopify.com/ae/ppc/website-builder?irclickid=UZcWgD3MvxyZW3A01cUqTXzqUkr3YgyQ2zUsy00&amp;irgwc=1&amp;partner=6429460&amp;affpt=excluded&amp;utm_channel=affiliates&amp;utm_source=6429460-impact&amp;utm_medium=cpa&amp;iradid=2980068" target="_blank" rel="noopener sponsored"><span data-l="ar">سجّل في Shopify من لينك الدبلوم ↗</span><span data-l="en">Sign up to Shopify with the diploma link ↗</span></a>
-    <p class="so-disc"><span data-l="ar">ده لينك أفلييت خاص بالمحاضر: بتاخد نفس العرض ومش بتدفع أي حاجة زيادة، والمحاضر بياخد عمولة من Shopify بتساعده يكمل يقدّم المحتوى.</span><span data-l="en">This is the instructor's affiliate link: you get the same offer at no extra cost, and the instructor earns a commission from Shopify that helps keep this content going.</span></p>
+    
   </div>
   <div class="rm-head">
     <div class="rm-title" dir="ltr">E-COMMERCE SHOPIFY</div>
@@ -2501,7 +2544,7 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
   </ol>
   <div class="so-tip">💡 <span data-l="ar"><b>نصيحة المحاضر:</b> بعد ما تسجل من اللينك، تقدر تفتح أكتر من متجر من نفس الحساب وتستفيد من العرض، حسب شروط Shopify وقت التسجيل. استغل الفترة دي تجرّب وتتعلم براحتك.</span><span data-l="en"><b>Instructor tip:</b> after signing up via the link, you can open more than one store from the same account and use the offer, subject to Shopify's terms at the time. Use this period to experiment and learn.</span></div>
   <a class="so-cta" href="https://www.shopify.com/ae/ppc/website-builder?irclickid=UZcWgD3MvxyZW3A01cUqTXzqUkr3YgyQ2zUsy00&amp;irgwc=1&amp;partner=6429460&amp;affpt=excluded&amp;utm_channel=affiliates&amp;utm_source=6429460-impact&amp;utm_medium=cpa&amp;iradid=2980068" target="_blank" rel="noopener sponsored"><span data-l="ar">سجّل في Shopify من لينك الدبلوم ↗</span><span data-l="en">Sign up to Shopify with the diploma link ↗</span></a>
-  <p class="so-disc"><span data-l="ar">ده لينك أفلييت خاص بالمحاضر: بتاخد نفس العرض ومش بتدفع أي حاجة زيادة، والمحاضر بياخد عمولة من Shopify بتساعده يكمل يقدّم المحتوى.</span><span data-l="en">This is the instructor's affiliate link: you get the same offer at no extra cost, and the instructor earns a commission from Shopify that helps keep this content going.</span><br><span data-l="ar">العرض والأسعار بتحددها Shopify، وممكن تختلف حسب الدولة ووقت التسجيل. هتشوف التفاصيل النهائية في صفحة التسجيل.</span><span data-l="en">Shopify sets the offer and prices, which can vary by country and sign-up date. You'll see the final details on the sign-up page.</span></p>
+  <p class="so-disc"><span data-l="ar">العرض والأسعار بتحددها Shopify، وممكن تختلف حسب الدولة ووقت التسجيل. هتشوف التفاصيل النهائية في صفحة التسجيل.</span><span data-l="en">Shopify sets the offer and prices, which can vary by country and sign-up date. You'll see the final details on the sign-up page.</span></p>
 </div>
 
 <div class="sec-head"><div class="en">SIGN UP</div><h2><span data-l="ar">الاشتراك في Shopify خطوة بخطوة</span><span data-l="en">Signing up to Shopify, step by step</span></h2></div>
@@ -3436,6 +3479,14 @@ function updateProgress(){
   document.querySelectorAll('#railList a[data-ch]').forEach(a=>{const r=S.quiz[a.dataset.ch];a.classList.toggle('done',!!(r&&r.best/r.total>=PASS));});
   ['pDone','pDoneMini'].forEach(i=>{if($(i))$(i).textContent=done;});
   ['pBar','pBarMini'].forEach(i=>{if($(i))$(i).style.width=(done*10)+'%';});
+
+  {let nx=0;for(let n=1;n<=10;n++){const r=S.quiz[n];if(!(r&&r.best/r.total>=PASS)){nx=n;break;}}
+  document.querySelectorAll('.hcard[data-ch]').forEach(c=>{const n=+c.dataset.ch,r=S.quiz[n];const ok=r&&r.best/r.total>=PASS;
+    c.classList.toggle('done',!!ok);c.classList.toggle('tried',!!r&&!ok);c.classList.toggle('next',n===nx);
+    c.querySelector('.hst').textContent=ok?tr(UI.done):(n===nx?tr({ar:'التالي',en:'Up next'}):(r?tr(UI.tried)+' '+r.best+'/'+r.total:tr(UI.notyet)));
+    c.querySelector('.hbar i').style.width=(r?Math.round(r.best/r.total*100):0)+'%';});
+  const hc=$('hCont');if(hc){if(nx){const card=document.querySelector('.hcard[data-ch="'+nx+'"]');hc.href='#ch'+nx;$('hContT').textContent=tr({ar:'الفصل '+nx+': ',en:'Chapter '+nx+': '})+card.querySelector('.htt [data-l="'+LANG+'"]').textContent;}
+    else{hc.href='#final';$('hContT').textContent=tr({ar:'خلّصت كل الفصول! ادخل الاختبار النهائي',en:'All chapters done! Take the final exam'});}}}
   document.querySelectorAll('.chcard[data-ch]').forEach(c=>{const r=S.quiz[c.dataset.ch];const ok=r&&r.best/r.total>=PASS;c.classList.toggle('done',!!ok);
     c.querySelector('.st').textContent=ok?tr(UI.done):(r?tr(UI.tried)+' '+r.best+'/'+r.total:tr(UI.notyet));});
 }
