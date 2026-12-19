@@ -65,6 +65,11 @@ export default function AuthenticatedLayout({ header, children }) {
                 active: 'admin.cycles.*',
             },
             {
+                href: route('admin.reels.index'),
+                label: 'الريلز',
+                active: 'admin.reels.*',
+            },
+            {
                 href: route('admin.subscription-plans.index'),
                 label: 'خطط الاشتراك',
                 active: 'admin.subscription-plans.*',

@@ -44,6 +44,13 @@ export default function SiteLayout({ children }) {
                         </Link>
 
                         <Link
+                            href={route('reels.index')}
+                            className="hidden text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white sm:inline"
+                        >
+                            ريلز
+                        </Link>
+
+                        <Link
                             href={route('pricing')}
                             className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                         >

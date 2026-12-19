@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\MaterialHtmlController as AdminMaterialHtmlContro
 use App\Http\Controllers\Admin\MaterialPageController as AdminMaterialPageController;
 use App\Http\Controllers\Admin\QuizController as AdminQuizController;
 use App\Http\Controllers\Admin\QuizQuestionController as AdminQuizQuestionController;
+use App\Http\Controllers\Admin\ReelController as AdminReelController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\SubscriptionPlanController as AdminSubscriptionPlanController;
 use App\Http\Controllers\CheckoutController;
@@ -40,6 +41,7 @@ use App\Http\Controllers\PricingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\QuizAttemptController;
+use App\Http\Controllers\ReelController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\SubscriptionSelectionController;
 use Illuminate\Support\Facades\Route;
@@ -67,6 +69,8 @@ Route::get('/materials/{material}/html-content/{path?}', [MaterialHtmlController
 
 Route::get('/cycles', [CycleController::class, 'index'])->name('cycles.index');
 Route::get('/cycles/{cycle:slug}', [CycleController::class, 'show'])->name('cycles.show');
+
+Route::get('/reels', [ReelController::class, 'index'])->name('reels.index');
 
 Route::get('/become-instructor', [InstructorApplicationController::class, 'create'])->name('instructor-application.create');
 Route::post('/become-instructor', [InstructorApplicationController::class, 'store'])->name('instructor-application.store');
@@ -162,6 +166,11 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
         Route::post('/cycles/{cycle}/materials', [AdminCycleMaterialController::class, 'store'])->name('cycle-materials.store');
         Route::delete('/cycle-materials/{cycleMaterial}', [AdminCycleMaterialController::class, 'destroy'])->name('cycle-materials.destroy');
+
+        Route::get('/reels', [AdminReelController::class, 'index'])->name('reels.index');
+        Route::post('/reels', [AdminReelController::class, 'store'])->name('reels.store');
+        Route::put('/reels/{reel}', [AdminReelController::class, 'update'])->name('reels.update');
+        Route::delete('/reels/{reel}', [AdminReelController::class, 'destroy'])->name('reels.destroy');
 
         Route::get('/instructor-applications', [AdminInstructorApplicationController::class, 'index'])->name('instructor-applications.index');
         Route::post('/instructor-applications/{instructorApplication}/approve', [AdminInstructorApplicationController::class, 'approve'])->name('instructor-applications.approve');
