@@ -96,10 +96,18 @@ class CatalogFeaturesTest extends TestCase
 
     public function test_unpublished_learning_path_is_not_publicly_visible(): void
     {
+        $admin = User::role('admin')->first();
         $path = LearningPath::first();
         $path->update(['is_published' => false]);
 
-        $this->get(route('learning-paths.show', $path->slug))->assertNotFound();
+        $this->actingAs($admin)->get(route('learning-paths.show', $path->slug))->assertNotFound();
+    }
+
+    public function test_learning_paths_index_shows_coming_soon_to_guests(): void
+    {
+        $this->get(route('learning-paths.index'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('ComingSoon'));
     }
 
     public function test_guest_can_submit_instructor_application_and_admin_can_approve_it(): void

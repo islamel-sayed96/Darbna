@@ -11,6 +11,13 @@ class ReelController extends Controller
 {
     public function index(): Response
     {
+        if (! auth()->user()?->hasRole('admin')) {
+            return Inertia::render('ComingSoon', [
+                'title' => 'ريلز',
+                'message' => 'بنجهز محتوى الريلز. تابعنا قريب!',
+            ]);
+        }
+
         $reels = Reel::where('is_published', true)
             ->orderBy('position')
             ->get()

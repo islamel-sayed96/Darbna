@@ -21,19 +21,32 @@ class ReelsTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_reels_index_page_renders_for_a_guest(): void
+    public function test_reels_index_page_shows_coming_soon_for_a_guest(): void
     {
         Reel::create(['type' => 'link', 'video_url' => 'https://youtu.be/aqz-KE-bpKQ', 'is_published' => true, 'position' => 1]);
 
-        $this->get(route('reels.index'))->assertOk();
+        $this->get(route('reels.index'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('ComingSoon'));
     }
 
-    public function test_only_published_reels_are_shown_publicly(): void
+    public function test_reels_index_shows_real_content_for_admin(): void
     {
+        $admin = User::role('admin')->first();
+        Reel::create(['type' => 'link', 'video_url' => 'https://youtu.be/aqz-KE-bpKQ', 'is_published' => true, 'position' => 1]);
+
+        $this->actingAs($admin)->get(route('reels.index'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Reels/Index'));
+    }
+
+    public function test_only_published_reels_are_shown_to_admin(): void
+    {
+        $admin = User::role('admin')->first();
         Reel::create(['title' => 'منشور', 'type' => 'link', 'video_url' => 'https://youtu.be/aqz-KE-bpKQ', 'is_published' => true, 'position' => 1]);
         Reel::create(['title' => 'مخفي', 'type' => 'link', 'video_url' => 'https://youtu.be/aqz-KE-bpKQ', 'is_published' => false, 'position' => 2]);
 
-        $response = $this->get(route('reels.index'));
+        $response = $this->actingAs($admin)->get(route('reels.index'));
 
         $response->assertInertia(fn ($page) => $page
             ->has('reels', 1)
@@ -118,6 +131,7 @@ class ReelsTest extends TestCase
 
     public function test_youtube_shorts_link_is_detected_for_embedding(): void
     {
+        $admin = User::role('admin')->first();
         Reel::create([
             'title' => 'شورتس',
             'type' => 'link',
@@ -126,7 +140,7 @@ class ReelsTest extends TestCase
             'position' => 1,
         ]);
 
-        $response = $this->get(route('reels.index'));
+        $response = $this->actingAs($admin)->get(route('reels.index'));
 
         $response->assertInertia(fn ($page) => $page
             ->where('reels.0.youtube_id', 'aqz-KE-bpKQ')

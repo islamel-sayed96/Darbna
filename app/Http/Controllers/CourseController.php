@@ -12,6 +12,13 @@ class CourseController extends Controller
 {
     public function index(Request $request): Response
     {
+        if (! auth()->user()?->hasRole('admin')) {
+            return Inertia::render('ComingSoon', [
+                'title' => 'تصفح الكورسات',
+                'message' => 'بنجهز بيانات الكورسات عشان تبقى جاهزة للتصفح والشراء. تابعنا قريب!',
+            ]);
+        }
+
         $courses = Course::query()
             ->where('status', 'published')
             ->with('instructor:id,name', 'category:id,name')
@@ -31,6 +38,13 @@ class CourseController extends Controller
 
     public function show(Course $course): Response
     {
+        if (! auth()->user()?->hasRole('admin')) {
+            return Inertia::render('ComingSoon', [
+                'title' => 'تصفح الكورسات',
+                'message' => 'بنجهز بيانات الكورسات عشان تبقى جاهزة للتصفح والشراء. تابعنا قريب!',
+            ]);
+        }
+
         abort_unless($course->status === 'published', 404);
 
         $course->load(['instructor:id,name,headline,bio', 'category:id,name', 'sections.lessons']);
