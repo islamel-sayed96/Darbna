@@ -1,0 +1,129 @@
+
+/* =================== TOPIC 3 · INSTAGRAM =================== */
+S.ig=Object.assign({mx:{mode:'a',v:['','','']},crop:'4:5',fq:{p:1,r:2,s:0},cb:{}},S.ig||{});S.read3=S.read3||{};
+const G=S.ig;let igPic=null; /* display-only, in memory */
+const igUserOK=u=>{u=String(u||'').trim();return /^[a-z0-9._]{3,30}$/.test(u)&&!/^\.|\.$|\.\./.test(u);};
+const tagsOf=s=>String(s||'').split(/\s+/).filter(Boolean);
+const tagOK=t=>/^#[\p{L}\p{N}_]+$/u.test(t);
+function mentionOK(){const m=String(G.mention||'').trim();return /^@[a-z0-9._]{3,30}$/.test(m)&&(!G.user||m.slice(1)===String(G.user).trim());}
+const IGC=[['Username',()=>igUserOK(G.user)],['Name',()=>!!String(G.name||'').trim()],['Profile pic',()=>!!igPic],['Category',()=>!!G.cat],['@ Mention',mentionOK],['Who & what',()=>String(G.value||'').trim().length>=25],['3 Hashtags',()=>{const t=tagsOf(G.tags);return t.length===3&&t.every(tagOK);}],['Link',()=>!!String(G.link||'').trim()],['Prefer not to say',()=>G.gender==='none'],['Suggestions on',()=>!!G.sug],['Contact',()=>EMAIL_OK(G.email)||PHONE_OK(G.wa)||PHONE_OK(G.phone)]];
+function renderIG(){const u=String(G.user||'').trim(),nm=String(G.name||'').trim(),ok=igUserOK(u);
+  const tags=tagsOf(G.tags),contact=EMAIL_OK(G.email)||PHONE_OK(G.wa)||PHONE_OK(G.phone);
+  const miss=t=>'<span class="miss">'+t+'</span>';
+  $('scr3').innerHTML='<div class="igp"><div class="bar1">'+ICON('lock')+'<span>'+esc(u||'username')+'</span>'+ICON('gear')+'</div>'+
+   '<div class="top"><div class="av" id="igAv">'+(igPic?'':esc((nm||u||'?').charAt(0).toUpperCase()))+'</div><div class="tr"><span class="nm2">'+(nm?esc(nm):miss('Name'))+'</span><div class="st"><div><b>120</b><small>posts</small></div><div><b>8.2K</b><small>followers</small></div><div><b>320</b><small>following</small></div></div></div></div>'+
+   '<div class="bio">'+(G.cat?'<span class="ct">'+esc(G.cat)+'</span>':miss('Category'))+
+   (G.mention?'<span class="mn">'+esc(G.mention)+'</span>':miss('@mention'))+
+   (G.value?'<span>'+esc(G.value)+'</span>':miss('Who you are · what you offer'))+
+   (tags.length?'<span class="ht">'+esc(tags.join(' '))+'</span>':miss('#hashtags'))+
+   (G.link?'<span class="lk">🔗 '+esc(G.link)+'</span>':miss('🔗 link'))+'</div>'+
+   '<div class="bt"><span>Edit profile</span><span>'+(contact?'Contact':'Share profile')+'</span><span>＋</span></div>'+
+   '<div class="hl3"><i></i><i></i><i></i><i></i><i></i></div><div class="grid">'+'<i></i>'.repeat(9)+'</div></div>';
+  if(igPic)$('igAv').style.backgroundImage='url("'+igPic+'")';
+  const res=IGC.map(c=>[c[0],c[1]()]),pct=Math.round(res.filter(r=>r[1]).length/res.length*100);
+  $('igScore').textContent=pct+'%';$('igBar').style.width=pct+'%';$('pvFabPct3').textContent=pct+'%';
+  $('igList').innerHTML=res.map(r=>'<li'+(r[1]?' class="ok"':'')+'>'+esc(r[0])+'</li>').join('');
+  const m=$('igUserMsg');if(!u){m.textContent='';}else if(ok){m.textContent='✓ '+T('يوزر نيم سليم','Valid username');m.style.color='var(--green)';}else{m.textContent=T('حروف إنجليزي صغيرة وأرقام و . و _ بس، من غير مسافات (3 – 30)','Lowercase letters, numbers, . and _ only, no spaces (3–30)');m.style.color='var(--red)';}
+  renderIgBio();renderIgContact();}
+function renderIgBio(){const o=$('igBioOut'),t=tagsOf(G.tags),v=String(G.value||'').trim();$('igValCount').textContent=v.length+' / 120';let c='mid',x;
+  if(!G.mention&&!v&&!t.length)x=T('املا الـ 3 أجزاء وشوف الـ BIO بيتكتب في الموبايل.','Fill the 3 parts and watch the BIO appear on the phone.');
+  else if(G.mention&&!mentionOK()){c='bad';x=G.user&&/^@/.test(G.mention)?T('الـ Mention لازم يكون نفس الـ Username بالظبط: @','The mention must match your username exactly: @')+G.user:T('ابدأ الـ Mention بـ @ وبعده اليوزر نيم.','Start the mention with @ followed by your username.');}
+  else if(t.length&&!t.every(tagOK)){c='bad';x=T('كل هاشتاج يبدأ بـ # ومن غير مسافات أو رموز.','Every hashtag starts with # with no spaces or symbols.');}
+  else if(t.length&&t.length!==3){x=T('خليهم 3 هاشتاجات بالظبط في الـ BIO (عندك ','Keep exactly 3 hashtags in the BIO (you have ')+t.length+').';}
+  else if(v&&v.length<25){x=T('وضّح أكتر: انت مين، بتعمل إيه، وبتقدّم إيه.','Say more: who you are, what you do and what you offer.');}
+  else if(mentionOK()&&v&&t.length===3){c='good';x=T('BIO مثالي ✓ Mention + جملة واضحة + 3 هاشتاجات.','Perfect BIO ✓ mention + clear sentence + 3 hashtags.');}
+  else x=T('كمّل الأجزاء الناقصة.','Complete the missing parts.');
+  o.className='verdict '+c;o.textContent=x;}
+function renderIgContact(){const o=$('igContactOut'),e=String(G.email||'').trim(),w=String(G.wa||'').trim(),p=String(G.phone||'').trim();let c='mid',x;
+  if(!e&&!w&&!p)x=T('ضيف إيميل أو رقم، وزرار Contact هيظهر في البروفايل.','Add an email or number and the Contact button appears on the profile.');
+  else if((w&&!PHONE_OK(w))||(p&&!PHONE_OK(p))){c='bad';x=T('الرقم لازم يبدأ بـ Country Code زي +971 أو +20.','Numbers must start with a country code like +971 or +20.');}
+  else if(e&&!EMAIL_OK(e)){c='bad';x=T('الإيميل مش مكتوب صح.','The email isn\'t valid.');}
+  else if(e&&!EMAIL_PRO(e)){x=T('شغال ✓ بس الأحسن إيميل على دومين البراند زي info@brand.com.','Works ✓ but a brand-domain email like info@brand.com is better.');}
+  else{c='good';x=T('ممتاز ✓ العميل يقدر يوصلك بضغطة.','Great ✓ customers can reach you in one tap.');}
+  o.className='verdict '+c;o.textContent=x;}
+function fillIG(){document.querySelectorAll('[data-ig]').forEach(i=>{i.value=G[i.dataset.ig]||'';});$('igSug').checked=!!G.sug;}
+document.addEventListener('input',e=>{const i=e.target.closest('[data-ig]');if(!i)return;let v=i.value;if(i.dataset.ig==='user'){v=v.toLowerCase().replace(/\s+/g,'');if(v!==i.value)i.value=v;}G[i.dataset.ig]=v;save();renderIG();if(i.dataset.ig==='user'||i.dataset.ig==='name')renderCap3();});
+document.addEventListener('change',e=>{const i=e.target.closest('select[data-ig]');if(!i)return;G[i.dataset.ig]=i.value;save();renderIG();});
+$('ig-pic').addEventListener('change',e=>{const f=e.target.files[0];if(f)shrink(f,320,d=>{igPic=d;renderIG();renderCap3();});});
+$('igSug').addEventListener('change',()=>{G.sug=$('igSug').checked;save();renderIG();renderSug();});
+function renderSug(){$('igSugFlow').classList.toggle('on',!!G.sug);}
+function renderGender(){pollSync('igGender',G.gender||'');const o=$('igGenderOut');if(!G.gender){o.className='verdict mid';o.textContent=T('انت براند… تختار إيه؟','You\'re a brand… which do you pick?');return;}
+  const ok=G.gender==='none';o.className='verdict '+(ok?'good':'bad');o.textContent=ok?T('صح ✓ بيحافظ على حيادية البراند واحترافيته.','Right ✓ it keeps the brand neutral and professional.'):T('للبراند الأفضل Prefer not to say: بيركّز على المحتوى والخدمات مش الشخص.','For a brand, Prefer not to say is best: it focuses on content and services, not a person.');}
+$('igGender').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.gender=b.dataset.v;save();renderGender();renderIG();});
+
+/* Creator or Business game */
+const CB=[[['هدفي أزوّد مبيعات المتجر بتاعي.','My goal is to grow my store\'s sales.'],'b'],[['أنا شخصية عامة وعايز أظهر لأكبر عدد من الناس.','I\'m a public figure and want to appear to as many people as possible.'],'c'],[['ناوي أعمل حملات إعلانية ممولة بمردود عالي.','I plan to run paid ad campaigns with a high return.'],'b'],[['عايز أعلى Organic Reach لمحتوى شخصي.','I want the highest organic reach for personal content.'],'c'],[['محتاج أدوات تحليل وتقارير متقدمة.','I need advanced analytics tools and reports.'],'b'],[['براند ملابس عايز يبني مشروع.','A clothing brand building a business.'],'b']];
+function renderCB(chk){$('igCB').innerHTML=CB.map((c,i)=>{const v=G.cb[i],cls=chk&&v?(v===c[1]?' right':' wrong'):'';return '<div class="yn-row'+cls+'" data-i="'+i+'"><span>'+esc(L(c[0]))+'</span>'+['c','b'].map(o=>'<button type="button" data-v="'+o+'" class="'+(v===o?'on':'')+'" aria-pressed="'+(v===o)+'">'+(o==='c'?'Creator':'Business')+'</button>').join('')+(chk&&v&&v!==c[1]?'<span class="why">'+(c[1]==='b'?T('الهدف بيزنس ومبيعات وإعلانات ← Business','Business goals, sales and ads → Business'):T('الهدف ظهور شخصي و Organic Reach ← Creator','Personal visibility and organic reach → Creator'))+'</span>':'')+'</div>';}).join('');}
+$('igCB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.cb[b.closest('.yn-row').dataset.i]=b.dataset.v;save();renderCB(false);$('igCBOut').textContent='';});
+$('igCBCheck').addEventListener('click',()=>{renderCB(true);const n=CB.filter((c,i)=>G.cb[i]===c[1]).length;const o=$('igCBOut');o.className='score '+(n===CB.length?'pass':'fail');o.textContent=n+' / '+CB.length+(n===CB.length?' ✓':'');});
+
+/* crop */
+let crURL=null;
+function renderCrop(){pollSync('crPick',G.crop);const f=$('crFrame');f.classList.toggle('r45',G.crop==='4:5');f.classList.toggle('r191',G.crop==='1.91:1');
+  const M={'1:1':[T('Square: مربع كلاسيكي ومناسب لأغلب البوستات.','Square: a classic fit for most posts.'),'mid'],'4:5':[T('Portrait: بياخد مساحة أكبر في الـ Feed… أفضل اختيار للظهور ✓','Portrait: takes the most space in the feed — the best choice for visibility ✓'),'good'],'1.91:1':[T('Landscape: بيظهر أصغر في الـ Feed، استخدمه لو الصورة عرضية فعلًا.','Landscape: looks smaller in the feed — use it only for truly wide photos.'),'mid']};
+  const m=M[G.crop]||M['4:5'];$('crOut').className='verdict '+m[1];$('crOut').textContent=m[0];}
+$('crPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.crop=b.dataset.v;save();renderCrop();});
+$('crFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(crURL)URL.revokeObjectURL(crURL);crURL=URL.createObjectURL(f);$('crFrame').style.backgroundImage='url("'+crURL+'")';$('crPh').hidden=true;});
+
+/* video check */
+function renderVQ(){const ty=$('vq-type').value,s=+$('vq-sec').value||0,d=$('vq-dim').value,f=$('vq-fmt').value,mb=+$('vq-mb').value||0,n=$('vq-name').value.trim().toLowerCase();
+  const want=ty==='reel'?'1080 × 1920':'1080 × 1080';
+  const c=[[T('المدة بين 30 و 90 ثانية','Duration 30–90 sec'),s>=30&&s<=90],[T('المقاس ','Size ')+want,d===want],['MP4',f==='MP4'],[T('الحجم أقل من 100MB','Under 100 MB'),mb>0&&mb<100],['Keyword_brandName.mp4',/^[a-z0-9]+([-_][a-z0-9]+)+\.mp4$/.test(n)&&!/(final|copy|video|img|untitled|whatsapp)/.test(n)]];
+  $('vqList').innerHTML=c.map(x=>'<li'+(x[1]?' class="ok"':'')+'>'+esc(x[0])+'</li>').join('');}
+['vq-type','vq-sec','vq-dim','vq-fmt','vq-mb','vq-name'].forEach(i=>{$(i).addEventListener('input',renderVQ);$(i).addEventListener('change',renderVQ);});
+
+/* caption builder */
+let capOpen=false;const CP=['hook','body','cta','kw','ht'];
+function renderCap3(){const v={};CP.forEach(k=>v[k]=$('cp3-'+k).value);G.cap=v;
+  const u=String(G.user||'').trim()||'yourbrand',hook=v.hook.trim(),body=v.body.trim(),cta=v.cta.trim(),kw=v.kw.trim(),ht=v.ht.trim();
+  $('cp3User').textContent=u;const av=$('cp3Av');av.textContent='';if(igPic){const im=document.createElement('img');im.src=igPic;im.alt='';av.append(im);}else av.textContent=u.slice(0,2);
+  const main=[hook,body,cta].filter(Boolean).join('\n'),tail=(kw||ht)?'\n.\n.\n.\n.\n'+[kw,ht].filter(Boolean).join('\n'):'';const full=main+tail;
+  const box=$('cp3Prev'),hs=t=>esc(t).replace(/(#[\p{L}\p{N}_]+)/gu,'<span class="ht">$1</span>');
+  if(!full){box.innerHTML='<span class="u">'+esc(u)+'</span><span class="mo">'+T('الكابشن هيظهر هنا…','Your caption appears here…')+'</span>';$('cp3More').hidden=true;}
+  else{const cut=[...full].length>115&&!capOpen,shown=cut?[...full].slice(0,115).join(''):full;
+    let h=hs(shown);if(hook&&shown.startsWith(hook))h='<span class="hk">'+hs(hook)+'</span>'+hs(shown.slice(hook.length));
+    box.innerHTML='<span class="u">'+esc(u)+'</span>'+h+(cut?'<span class="mo">… </span>':'');$('cp3More').hidden=[...full].length<=115;$('cp3More').textContent=capOpen?'less':'more';}
+  const tg=tagsOf(ht),hk=[...hook].length;$('cp3HookN').textContent=hk+' / 115';
+  const c=[[T('Hook في أول سطر','A hook on the first line'),hk>0],[T('الـ Hook أقل من 115 حرف (يبان قبل more)','Hook under 115 chars (shows before “more”)'),hk>0&&hk<=115],['CONTENT BODY',body.length>=20],['CTA',cta.length>0],['Keywords',kw.length>0],[T('الهاشتاجات صح وعددها مناسب','Valid hashtags, right number'),tg.length>=5&&tg.length<=30&&tg.every(tagOK)]];
+  $('cp3List').innerHTML=c.map(x=>'<li'+(x[1]?' class="ok"':'')+'>'+esc(x[0])+'</li>').join('');save();}
+CP.forEach(k=>$('cp3-'+k).addEventListener('input',renderCap3));
+$('cp3More').addEventListener('click',()=>{capOpen=!capOpen;renderCap3();});
+function fillCap3(){const v=G.cap||{};CP.forEach(k=>$('cp3-'+k).value=v[k]||'');}
+
+/* 30 hashtags mixer */
+const MX={a:[['Niche',10],['Industry',10],['Broad',10]],b:[['Topics',15],['Target Location',10],['Broad / Trends',5]]};
+function buildMx(){const m=MX[G.mx.mode]||MX.a;pollSync('mxMode',G.mx.mode);$('mxBox').innerHTML=m.map((g,i)=>'<div class="fld mxcol"><label for="mx'+i+'">'+g[0]+' · '+g[1]+'</label><textarea id="mx'+i+'" data-mx="'+i+'" dir="ltr" placeholder="#tag1 #tag2 …"></textarea><small id="mxN'+i+'" dir="ltr" style="text-align:end"></small></div>').join('');
+  m.forEach((g,i)=>$('mx'+i).value=G.mx.v[i]||'');renderMx();}
+let mxAll=[];
+function renderMx(){const m=MX[G.mx.mode]||MX.a,seen=new Set(),dup=new Set();let bad=0,over=0;mxAll=[];
+  m.forEach((g,i)=>{const t=tagsOf(G.mx.v[i]);let okN=0;t.forEach(x=>{if(!tagOK(x)){bad++;return;}const k=x.toLowerCase();if(seen.has(k)){dup.add(x);return;}seen.add(k);okN++;mxAll.push(x);});
+    if(okN>g[1])over++;const el=$('mxN'+i);el.innerHTML='<b>'+okN+'</b> / '+g[1];el.style.color=okN===g[1]?'var(--green)':okN>g[1]?'var(--red)':'';});
+  const n=mxAll.length;$('mxN').textContent=n+' / 30';$('mxBar').style.width=Math.min(100,n/30*100)+'%';const o=$('mxOut');let c='mid',x;
+  if(!n&&!bad)x=T('ابدأ اكتب هاشتاجات في كل مجموعة.','Start typing hashtags in each group.');
+  else if(bad){c='bad';x=T('فيه ','There are ')+bad+T(' هاشتاج غلط: لازم يبدأ بـ # ومن غير رموز.',' invalid hashtag(s): each must start with # and have no symbols.');}
+  else if(dup.size){c='bad';x=T('متكرر: ','Duplicated: ')+[...dup].join(' ');}
+  else if(n>30||over){c='bad';x=T('زيادة عن العدد! خليك في حدود كل مجموعة والإجمالي 30.','Too many! Keep to each group\'s count and 30 in total.');}
+  else if(n===30){c='good';x=T('ممتاز ✓ 30 هاشتاج متوزعين صح… انسخهم وحطهم في آخر الكابشن.','Great ✓ 30 well-split hashtags — copy them to the end of your caption.');}
+  else if(n>=25)x=T('قربت! (25 – 30 = أعلى Engagement Rate). كمّل المجموعات.','Almost there! (25–30 = the highest engagement rate). Complete the groups.');
+  else if(n>=9&&n<=11)x=T('ده الخيار الأول (9 – 11) ✓ ولو عايز انتشار أسرع كمّل لـ 25 – 30.','That\'s option 1 (9–11) ✓ — for faster spread, go up to 25–30.');
+  else x=T('كمّل… الهدف 30 متوزعين على المجموعات.','Keep going — the goal is 30 split across the groups.');
+  o.className='verdict '+c;o.textContent=x;}
+$('mxMode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.mx={mode:b.dataset.v,v:['','','']};save();buildMx();});
+$('mxBox').addEventListener('input',e=>{const t=e.target.closest('[data-mx]');if(!t)return;G.mx.v[+t.dataset.mx]=t.value;save();renderMx();});
+$('mxCopy').addEventListener('click',()=>{if(!mxAll.length)return;copyText(mxAll.join(' '),'mxMsg');});
+
+/* location levels */
+const LOC=[['country','globe','COUNTRY',['الدولة','Country'],'Egypt','marketing in Egypt'],['city','pin','CITY',['المدينة','City'],'Riyadh','real estate in Riyadh'],['town','home','TOWN',['البلد','Town'],'Dubai','restaurants in Dubai'],['region','layers','REGION',['المنطقة','Region'],'North Coast','beaches in North Coast'],['state','flag','STATE',['المحافظة / الولاية','State'],'California','photography in California'],['specific','target','SPECIFIC',['مكان محدد (منطقة – شارع – حي)','A specific place (area, street, district)'],'5th Settlement, New Cairo','gyms in 5th settlement']];
+function renderLoc(){const k=G.loc||'city';$('locPick').innerHTML=LOC.map(l=>'<button type="button" data-v="'+l[0]+'" class="'+(l[0]===k?'on':'')+'" aria-pressed="'+(l[0]===k)+'">'+ICON(l[1])+' '+l[2]+'</button>').join('');
+  const l=LOC.find(x=>x[0]===k)||LOC[1];$('locOut').innerHTML='<span class="lg">'+ICON(l[1])+'</span><div><b>'+l[2]+' · '+esc(L(l[3]))+'</b><p>'+T('مثال: ','Example: ')+'<b class="lat">'+esc(l[4])+'</b></p><p class="muted">'+T('عبارة البحث عن الهاشتاجات: ','Hashtag search phrase: ')+'<code>'+esc(l[5])+'</code></p></div>';}
+$('locPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.loc=b.dataset.v;save();renderLoc();});
+
+/* frequency */
+function renderFq(){const p=Math.max(0,+$('fq-p').value||0),r=Math.max(0,+$('fq-r').value||0),s=Math.max(0,+$('fq-s').value||0);G.fq={p,r,s};save();
+  const D=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],rd=new Set();for(let i=0;i<Math.min(r,7);i++)rd.add(Math.floor(i*7/Math.min(r,7)));
+  $('fqWeek').innerHTML=D.map((d,i)=>'<div><small>'+d+'</small>'+(p?'<span class="p">'+p+' Post</span>':'')+(rd.has(i)?'<span class="r">Reel'+(r>7&&i<r-7?' ×2':'')+'</span>':'')+(s?'<span class="s">'+s+' Story</span>':'')+'</div>').join('');
+  const bad=[];if(p<1||p>3)bad.push(T('Posts من 1 لـ 3 يوميًا','Posts 1–3 a day'));if(r<3||r>5)bad.push(T('Reels من 3 لـ 5 أسبوعيًا','Reels 3–5 a week'));if(s<1)bad.push(T('Story واحدة على الأقل يوميًا','At least 1 story a day'));
+  const o=$('fqOut');o.className='verdict '+(bad.length?'bad':'good');o.textContent=bad.length?T('ظبط: ','Adjust: ')+bad.join(' · '):T('خطة متوازنة ✓ Post + Reel + Story = وصول أكبر وتفاعل أعلى.','Balanced plan ✓ Post + Reel + Story = more reach and engagement.');}
+function fillFq(){$('fq-p').value=G.fq.p;$('fq-r').value=G.fq.r;$('fq-s').value=G.fq.s;}
+['fq-p','fq-r','fq-s'].forEach(i=>$(i).addEventListener('input',renderFq));
+function renderT3(){fillIG();renderIG();renderSug();renderGender();renderCB(false);renderCrop();renderVQ();fillCap3();renderCap3();buildMx();renderLoc();fillFq();renderFq();}
