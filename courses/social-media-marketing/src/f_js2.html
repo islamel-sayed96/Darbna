@@ -1,0 +1,137 @@
+
+/* =================== TOPIC 2 =================== */
+const P=S.post;
+let vidURL=null,imgThumb=null; /* display-only, in memory */
+const FLIP=[['flag','Facebook Page',['أنشأنا صفحة احترافية خطوة بخطوة.','We built a professional page step by step.']],['phone','Contact Info',['ضبطنا كل بيانات التواصل عشان العميل يوصلك بسهولة.','Set up every contact detail so customers reach you easily.']],['search','BrandSnag',['اتأكدنا إن الـ Username متاح قبل ما نختاره.','Checked the username is available before choosing it.']],['spark','ChatGPT',['Long Description و About Section ووصف يساعد في الـ SEO.','Long description, About section and an SEO-friendly description.']]];
+function renderFlip(){$('flip').innerHTML=FLIP.map((f,i)=>'<button type="button" class="fcard'+(S.flip[i]?' on':'')+'" data-i="'+i+'" aria-pressed="'+!!S.flip[i]+'"><span class="fi"><span class="fa">'+ICON(f[0])+'<span>'+esc(f[1])+'</span></span><span class="fb">'+esc(L(f[2]))+'</span></span></button>').join('');}
+$('flip').addEventListener('click',e=>{const b=e.target.closest('.fcard');if(!b)return;const i=b.dataset.i;S.flip[i]=!S.flip[i];save();b.classList.toggle('on',S.flip[i]);b.setAttribute('aria-pressed',!!S.flip[i]);});
+
+function pollSync(id,v){document.querySelectorAll('#'+id+' button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v);});}
+function renderDev(){pollSync('devPick',S.dev);const o=$('devOut');if(!S.dev){o.className='verdict mid';o.textContent=T('اختار جهاز.','Pick a device.');return;}
+  o.className='verdict '+(S.dev==='mobile'?'bad':'good');
+  o.textContent=S.dev==='laptop'?T('✓ اختيار ممتاز: شاشة كبيرة ورؤية واضحة وتحكم كامل في كل الأدوات.','✓ Great choice: big screen, clear view and full control of every tool.'):S.dev==='ipad'?T('✓ كويس جدًا: مرونة وسهولة تنقّل مع شاشة كفاية.','✓ Very good: flexible and portable with enough screen.'):T('✗ الموبايل مش بيظهر كل التفاصيل والأدوات في Meta Business Suite.','✗ Mobile doesn\'t show all the details and tools of Meta Business Suite.');}
+$('devPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dev=b.dataset.v;save();renderDev();});
+
+function renderTo(){pollSync('toPick',P.to||'');const o=$('toOut');if(!P.to){o.className='verdict mid';o.textContent=T('اختار المنصة.','Choose a platform.');return;}
+  o.className='verdict '+(P.to==='both'?'bad':'good');
+  o.textContent=P.to==='both'?T('⚠️ ينفع تختار الاتنين، بس لا يفضل نفس البوست على المنصتين في نفس اللحظة. خطط لكل منصة لوحدها.','⚠️ Possible, but it\'s not recommended to publish the same post on both at the same moment. Plan each platform separately.'):P.to==='fb'?T('✓ Facebook: صورة واحدة هتدّيك أعلى Organic Reach.','✓ Facebook: a single image gives the highest organic reach.'):T('✓ Instagram: كل ما زاد عدد الصور الأداء بيبقى أحسن.','✓ Instagram: more images usually perform better.');}
+$('toPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.to=b.dataset.v;save();renderTo();renderComp();});
+
+function renderQty(){const n=+P.n||1;$('qRange').value=n;$('qN').textContent=n;const tiles=k=>'<i style="animation-delay:'+(k*30)+'ms"></i>';
+  $('qFb').innerHTML=Array.from({length:n},(_,k)=>tiles(k)).join('');$('qIg').innerHTML=$('qFb').innerHTML;
+  $('qFbBar').style.width=Math.max(12,100-(n-1)*11)+'%';$('qIgBar').style.width=Math.min(100,28+(n-1)*9)+'%';
+  const o=$('qOut');o.className='verdict '+(n===1?'good':'mid');o.textContent=n===1?T('صورة واحدة: الأفضل لـ Facebook.','One image: best for Facebook.'):T(n+' صور: مناسب لـ Instagram، لكن Facebook مش بيحب كثرة الصور.',n+' images: suits Instagram, but Facebook doesn\'t like many images.');}
+$('qRange').addEventListener('input',()=>{P.n=+$('qRange').value;save();renderQty();renderComp();});
+
+/* image checker */
+const BADNAME=/^(img|dsc|image|photo|screenshot|whatsapp|pxl|mvimg|untitled|copy)[\W_]*\d*/i;
+function goodName(n){const s=String(n||'').toLowerCase();return /^[a-z0-9]+(-[a-z0-9]+)+\.(png|jpe?g|webp|mp4|webm|mov)$/.test(s)&&!BADNAME.test(s);}
+function fmtSize(b){return b>=1048576?(b/1048576).toFixed(2)+' MB':Math.round(b/1024)+' KB';}
+function imgChecks(m){return[['dim','Dimensions',m.w+' × '+m.h,m.w===1200&&m.h===1200],['size','Size',fmtSize(m.size),m.size<=1048576],['fmt','Format',(m.type||'').replace('image/','').toUpperCase()||'?',/png/i.test(m.type)],['name','File name',m.name,goodName(m.name)]];}
+function renderImg(){const m=P.img,box=$('imgInfo'),o=$('imgOut');if(!m){box.innerHTML='';o.className='verdict mid';o.textContent=T('مستني صورة.','Waiting for an image.');return;}
+  const c=imgChecks(m);box.innerHTML=c.map(x=>'<div class="'+(x[3]?'ok':'no')+'"><small>'+x[1]+'</small><b>'+esc(x[2])+'</b></div>').join('');
+  const tips=[];if(!c[0][3])tips.push(T('غيّر المقاس لـ 1200×1200 (ssizes.com للمقاسات)','Resize to 1200×1200 (ssizes.com for sizes)'));if(!c[1][3])tips.push(T('اضغطها بـ TinyPNG لأقل من 1MB','Compress under 1 MB with TinyPNG'));if(!c[2][3])tips.push(T('حوّلها PNG بـ Convertio','Convert to PNG with Convertio'));if(!c[3][3])tips.push(T('غيّر الاسم لـ keyword-brand (شوف Image SEO)','Rename to keyword-brand (see Image SEO)'));
+  o.className='verdict '+(tips.length?'bad':'good');o.textContent=tips.length?'✗ '+tips.join(' · '):T('✓ الصورة جاهزة للنشر!','✓ Image is ready to post!');}
+$('imgFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;shrink(f,520,(d,im)=>{imgThumb=d;P.img={w:im.naturalWidth||im.width,h:im.naturalHeight||im.height,size:f.size,type:f.type,name:f.name};P.mtype='image';if(goodName(f.name))P.fname=f.name;save();renderImg();renderComp();});});
+const drop=$('imgDrop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&/^image\//.test(f.type)){const dt=new DataTransfer();dt.items.add(f);$('imgFile').files=dt.files;$('imgFile').dispatchEvent(new Event('change'));}});
+
+/* SEO generator */
+const slug=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').trim().split(/[\s-]+/).filter(Boolean);
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function sgVals(){const b=($('sg-brand').value||'').trim()||'albyan',k=($('sg-kw').value||'').trim()||'gas heater indoor',v=($('sg-var').value||'').trim();
+  const file=[...slug(b),...slug(k),...slug(v)].join('-')+'.png';const alt=cap(b)+' '+k+(v?', '+v:'');return{b,k,v,file,alt};}
+function renderSg(){['brand','kw','var'].forEach(k=>{if(document.activeElement!==$('sg-'+k))$('sg-'+k).value=S.sg[k]||'';});const r=sgVals();$('sgFile').textContent=r.file;$('sgAlt').textContent=r.alt;}
+['brand','kw','var'].forEach(k=>$('sg-'+k).addEventListener('input',()=>{S.sg[k]=$('sg-'+k).value;save();renderSg();}));
+$('sgUse').addEventListener('click',()=>{const r=sgVals();P.fname=r.file;P.alt=r.alt;if(!P.brand)P.brand=r.b;save();renderComp();renderHt();const m=$('sgMsg');m.className='msg ok';m.textContent=T('✓ اتحط في الـ Create Post','✓ Added to Create Post');});
+$('sgCopy').addEventListener('click',()=>{const r=sgVals();copyText(r.file+'\n'+r.alt,'sgMsg');});
+
+/* google pipeline */
+let gpI=0;const gps=[...document.querySelectorAll('#gpipe .gp')];
+setInterval(()=>{if(cur!=='facebook-posts'||document.hidden)return;gps.forEach((g,i)=>g.classList.toggle('on',i===gpI));gpI=(gpI+1)%gps.length;},RM?4000:1300);
+
+/* video dims */
+let dimV='v';
+function renderDim(){pollSync('dimPick',dimV);const f=$('frm');const v=dimV==='v';f.style.width=(v?108:192)+'px';f.style.height=(v?192:108)+'px';f.textContent=v?'1080 × 1920':'1920 × 1080';
+  $('dimTxt').textContent=v?T('للجمهور اللي بيستخدم الموبايل: Reels · Stories · Shorts · TikTok','For mobile audiences: Reels · Stories · Shorts · TikTok'):T('للجمهور اللي بيستخدم الكمبيوتر: YouTube · Website · Facebook (Landscape) · Ads & Presentations','For desktop audiences: YouTube · Website · Facebook (Landscape) · Ads & Presentations');}
+$('dimPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dimV=b.dataset.v;renderDim();});
+
+/* video checker */
+function vidChecks(m){const dimOK=(m.w===1080&&m.h===1920)||(m.w===1920&&m.h===1080);return[['dur','Duration',Math.round(m.dur)+'s',m.dur>=30&&m.dur<=90],['dim','Dimensions',m.w+' × '+m.h,dimOK],['fmt','Format',(m.type||'').replace('video/','').toUpperCase()||'?',/mp4/i.test(m.type)],['size','Size',fmtSize(m.size),true],['name','File name',m.name,goodName(m.name)]];}
+function renderVid(){const m=P.vid,box=$('vidInfo'),o=$('vidOut');if(!m){box.innerHTML='';o.className='verdict mid';o.textContent=T('مستني فيديو.','Waiting for a video.');return;}
+  const c=vidChecks(m);box.innerHTML=c.map(x=>'<div class="'+(x[3]?'ok':'no')+'"><small>'+x[1]+'</small><b>'+esc(x[2])+'</b></div>').join('');
+  const tips=[];if(!c[0][3])tips.push(m.dur<30?T('قصير جدًا','Very short'):T('لو فيديو بيع، قصّره لـ 30–60 ثانية (TinyWow › Trim)','If it\'s a sales video, trim to 30–60s (TinyWow › Trim)'));if(!c[1][3])tips.push(T('استخدم 1080×1920 للموبايل أو 1920×1080 للأفقي','Use 1080×1920 for mobile or 1920×1080 for landscape'));if(!c[2][3])tips.push(T('حوّله MP4 (TinyWow › Video to MP4)','Convert to MP4 (TinyWow › Video to MP4)'));if(!c[4][3])tips.push(T('غيّر الاسم لـ keyword-brand','Rename to keyword-brand'));
+  o.className='verdict '+(tips.length?'bad':'good');o.textContent=tips.length?'✗ '+tips.join(' · '):T('✓ الفيديو جاهز!','✓ Video is ready!');}
+$('vidFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(vidURL)URL.revokeObjectURL(vidURL);vidURL=URL.createObjectURL(f);const v=document.createElement('video');v.preload='metadata';v.muted=true;
+  v.onloadedmetadata=()=>{P.vid={dur:v.duration||0,w:v.videoWidth,h:v.videoHeight,size:f.size,type:f.type,name:f.name};P.mtype='video';save();renderVid();renderComp();};
+  v.onerror=()=>{$('vidOut').className='verdict bad';$('vidOut').textContent=T('المتصفح مش قادر يقرا الفيديو ده.','The browser can\'t read this video.');};v.src=vidURL;});
+
+/* hook lab */
+const HOOKS=[['اكتشف السر الذي غيّر تجربتي تمامًا!','Discover the secret that completely changed my experience!'],['خطأ بسيط يكلفك خسارة عملائك يوميًا!','One small mistake is costing you customers every day!'],['3 خطوات تجعل حملاتك أكثر نجاحًا','3 steps that make your campaigns more successful']];
+function renderHooks(){$('hooks').innerHTML=HOOKS.map((h,i)=>'<button type="button" data-i="'+i+'">'+esc(L(h))+'</button>').join('');}
+$('hooks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=L(HOOKS[b.dataset.i]);const rest=(P.text||'').split('\n').slice(1).join('\n');P.text=h+(rest?'\n'+rest:'\n');$('cp-text').value=P.text;save();renderHook();renderComp();$('cp-text').focus();});
+function hookOK(t){t=String(t||'').trim();const first=t.split('\n')[0].trim();return t.length>=20&&first.length>=10&&first.length<=150;}
+function renderHook(){const t=P.text||'';if(document.activeElement!==$('cp-text'))$('cp-text').value=t;$('hlName').textContent=brandName();
+  $('cpCount').textContent=t.length+' '+T('حرف','characters')+' · '+T('أول 150 هما اللي بيظهروا','the first 150 are what people see');
+  const a=t.slice(0,150),b=t.slice(150);$('hlPrev').innerHTML=t?'<mark>'+esc(a)+'</mark>'+(b?'<span class="sm">… See more</span>':''):'<span class="muted">'+T('اكتب البوست…','Write your post…')+'</span>';
+  const o=$('hlOut');if(!t.trim()){o.className='verdict mid';o.textContent=T('ابدأ بـ Hook أو Headline في أول سطر.','Start with a hook or headline on the first line.');return;}
+  const first=t.split('\n')[0].trim();o.className='verdict '+(hookOK(t)?'good':'bad');
+  o.textContent=hookOK(t)?T('✓ أول سطر Hook قصير وبيظهر كامل قبل See More.','✓ The first line is a short hook that shows in full before See More.'):(first.length>150?T('✗ أول سطر أطول من 150 حرف؛ الـ Hook هيتقص.','✗ The first line is over 150 characters — the hook gets cut.'):T('✗ اكتب Hook أوضح في أول سطر (10 حروف على الأقل).','✗ Write a clearer hook on the first line (at least 10 characters).'));}
+$('cp-text').addEventListener('input',()=>{P.text=$('cp-text').value;save();renderHook();renderComp();});
+
+/* hashtags */
+function brandName(){return (P.brand||'').trim()||(S.pg.name||'').trim()||'Your Brand';}
+function parseTags(s){return String(s||'').split(/[\s,،]+/).map(x=>x.trim()).filter(Boolean).map(x=>'#'+x.replace(/^#+/,''));}
+const norm=s=>String(s||'').toLowerCase().replace(/^#/,'').replace(/[\s_\-]/g,'');
+function htState(){const tags=parseTags(P.tags),b=norm(P.brand||S.pg.name||''),n=tags.length,dup=new Set(tags.map(norm)).size!==n;
+  return{tags,b,c:[['count',['من 3 لـ 5 Hashtags ('+n+')','3 to 5 hashtags ('+n+')'],n>=3&&n<=5],['brand',['أول Hashtag = اسم البراند','1st hashtag = brand name'],!!b&&n>0&&norm(tags[0])===b],['dup',['من غير تكرار','No duplicates'],n>0&&!dup],['mix',['عربي + English (SEO)','Arabic + English (SEO)'],tags.some(t=>/[؀-ۿ]/.test(t))&&tags.some(t=>/[A-Za-z]/.test(t))]]};}
+function renderHt(){if(document.activeElement!==$('ht-brand'))$('ht-brand').value=P.brand||'';if(document.activeElement!==$('ht-in'))$('ht-in').value=P.tags||'';
+  const h=htState();$('htTags').innerHTML=h.tags.map((t,i)=>'<span class="'+(i===0&&h.c[1][2]?'brand':'')+(i>=5?' bad':'')+'">'+esc(t)+'</span>').join('');
+  $('htRules').innerHTML=h.c.map(x=>'<li class="'+(h.tags.length?(x[2]?'ok':'no'):'')+'"><b>'+(h.tags.length?(x[2]?'✓':'✗'):'•')+'</b>'+esc(L(x[1]))+'</li>').join('');}
+$('ht-brand').addEventListener('input',()=>{P.brand=$('ht-brand').value;save();renderHt();renderComp();renderHook();});
+$('ht-in').addEventListener('input',()=>{P.tags=$('ht-in').value;save();renderHt();renderComp();});
+
+/* frequency planner */
+const LIM={p:[0,6],r:[0,14],s:[0,10]};
+function renderFreq(){const f=S.freq;document.querySelectorAll('.stepper').forEach(st=>st.querySelector('output').textContent=f[st.dataset.f]);
+  const days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+  $('week').innerHTML=days.map((d,i)=>{const reels=reelsFor(i,f.r);let h='<div class="day"><b>'+d+'</b>';for(let k=0;k<f.p;k++)h+='<i class="p">Post</i>';for(let k=0;k<reels;k++)h+='<i class="r">Reel</i>';for(let k=0;k<f.s;k++)h+='<i class="s">Story</i>';return h+'</div>';}).join('');
+  const m=[];if(f.p<1||f.p>3)m.push(T('Posts: من 1 لـ 3 يوميًا','Posts: 1–3 a day'));if(f.r<3||f.r>5)m.push(T('Reels: من 3 لـ 5 أسبوعيًا','Reels: 3–5 a week'));if(f.s<1)m.push(T('Stories: على الأقل 1 يوميًا','Stories: at least 1 a day'));
+  const o=$('frOut');o.className='verdict '+(m.length?'bad':'good');o.textContent=m.length?'✗ '+m.join(' · '):T('✓ خطة متوازنة ومستمرة — الـ Consistency هي السر.','✓ A balanced, consistent plan — consistency is the secret.');}
+document.querySelectorAll('.stepper').forEach(st=>st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=st.dataset.f;S.freq[k]=Math.max(LIM[k][0],Math.min(LIM[k][1],S.freq[k]+ +b.dataset.d));save();renderFreq();}));
+function reelsFor(i,r){return Math.floor((i+1)*r/7)-Math.floor(i*r/7);}
+
+/* access game */
+const ACC=[[['شريكك في البيزنس وصاحب الصفحة معاك','Your business partner who co-owns the page'],'full',['شخص موثوق ومسؤول زيك: Full Control.','Trusted and responsible like you: Full Control.']],[['Freelancer هيرد على الرسايل بس','A freelancer who only replies to messages'],'part',['ادّيله صلاحية الرسايل بس.','Give only message permissions.']],[['Designer هينزل Posts بس','A designer who only publishes posts'],'part',['صلاحية المحتوى بس.','Content permission only.']],[['هتقفل المحل شهرين للتجديد وراجع','Closing the shop for 2 months for renovation, coming back'],'deact',['Deactivate: بتخفيها مؤقتًا وترجّعها.','Deactivate: hide it temporarily and bring it back.']],[['البراند قفل نهائي وعايز تمسح كل حاجة','The brand closed for good and you want everything gone'],'del',['Delete: نهائي ومش هترجع.','Delete: permanent, no way back.']]];
+const ACCOPT={full:'Full Control',part:'Partial access',deact:'Deactivate',del:'Delete'};
+function renderAcc(){$('accGame').innerHTML=ACC.map((a,i)=>{const opts=i<3?['full','part']:['deact','del'];return '<div class="yn-row" data-i="'+i+'"><span>'+esc(L(a[0]))+'</span>'+opts.map(o=>'<button type="button" data-v="'+o+'">'+ACCOPT[o]+'</button>').join('')+'<span class="why" hidden></span></div>';}).join('');syncYN('accGame',S.acc);$('accOut').textContent='';}
+$('accCheck').addEventListener('click',ynGame('accGame',S.acc,ACC,'accOut',4));
+
+/* composer + post score */
+function pChecks(){const vid=P.mtype==='video',m=vid?P.vid:P.img,h=htState(),n=+P.n||1;
+  const c=[['Post To',!!P.to],[T('منصة واحدة في المرة','One platform at a time'),!!P.to&&P.to!=='both'],['Media',!!m]];
+  if(vid&&m){const vc=vidChecks(m);c.push(['Duration 30–90s',vc[0][3]],['Video dimensions',vc[1][3]],['MP4',vc[2][3]],['Renamed file',goodName(P.fname||m.name)]);}
+  else{const ic=m?imgChecks(m):null;c.push([T('عدد الصور مناسب','Right image count'),P.to==='ig'?n>=2:n===1],['1200 × 1200',!!ic&&ic[0][3]],['≤ 1 MB',!!ic&&ic[1][3]],['PNG',!!ic&&ic[2][3]],['Renamed file',!!m&&goodName(P.fname||m.name)],['Alt Text',(P.alt||'').trim().length>=10]);}
+  c.push(['Hook ≤ 150',hookOK(P.text)],['3–5 Hashtags',h.c[0][2]],['#1 = Brand',h.c[1][2]],['Publishing type',!!P.ptype&&(P.ptype!=='schedule'||(!!P.date&&!!P.time))]);return c;}
+function renderComp(){const b=brandName(),vid=P.mtype==='video',n=+P.n||1,t=P.text||'',tags=parseTags(P.tags);
+  const media=vid&&P.vid?(vidURL?'<video src="'+vidURL+'" muted playsinline loop autoplay style="aspect-ratio:auto;max-height:260px"></video>':'<div class="ph2">'+ICON('video')+'</div>'):
+    (P.img||imgThumb?Array.from({length:Math.min(n,4)},(_,k)=>k===0&&imgThumb?'<img src="'+imgThumb+'" alt="'+esc(P.alt||'')+'">':'<div class="ph2">'+ICON('img')+'</div>').join(''):'<div style="padding:24px;text-align:center">'+ICON('img')+'<br><small>Photo / Video</small></div>');
+  const cols=vid?1:Math.min(n,4)>1?2:1;
+  const txt=t?esc(t.slice(0,150))+(t.length>150?'<span class="more">… See more</span>':''):'<span class="muted">What\'s on your mind?</span>';
+  const tg=tags.length?'\n'+tags.map(x=>'<span class="ht">'+esc(x)+'</span>').join(' '):'';
+  const opt=(k,ic,lab,sub)=>'<div class="'+(P.ptype===k?'on':'')+'" data-pt="'+k+'" role="button" tabindex="0">'+ICON(ic)+'<b>'+lab+'</b><small>'+sub+'</small></div>';
+  $('comp').innerHTML='<div class="ch"><b>Create post</b><span>'+ICON('x')+'</span></div>'+
+   '<div class="cs"><small>Post to</small><div class="pto"><label><input type="checkbox" data-to="fb"'+(P.to==='fb'||P.to==='both'?' checked':'')+'><svg class="ic" style="color:#0866FF"><use href="#i-fb"/></svg>'+esc(b)+'<small class="muted" style="margin-inline-start:auto">Facebook Page</small></label><label><input type="checkbox" data-to="ig"'+(P.to==='ig'||P.to==='both'?' checked':'')+'><svg class="ic" style="color:#DD2A7B"><use href="#i-ig"/></svg>@'+esc(norm(b)||'yourbrand')+'<small class="muted" style="margin-inline-start:auto">Instagram</small></label></div></div>'+
+   '<div class="cs"><small>Media</small><div class="cmedia" style="grid-template-columns:repeat('+cols+',1fr)">'+media+'</div>'+((P.fname||(P.img&&P.img.name))&&!vid?'<small class="muted lat">'+esc(P.fname||P.img.name)+(P.alt?' · alt: '+esc(P.alt):'')+'</small>':'')+(!vid&&n>1?'<small class="muted">'+n+' photos</small>':'')+'</div>'+
+   '<div class="cs"><small>Post details</small><div class="ctext">'+txt+tg+'</div></div>'+
+   '<div class="cs"><small>Publishing options</small><div class="ptype">'+opt('now','send','Publish now','')+opt('later','file','Finish later','Draft')+opt('schedule','cal','Schedule',P.ptype==='schedule'&&P.date?esc(P.date+' '+(P.time||'')):'')+'</div>'+
+   (P.ptype==='schedule'?'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input type="date" id="cp-date" value="'+esc(P.date||'')+'" aria-label="Date"><input type="time" id="cp-time" value="'+esc(P.time||'')+'" aria-label="Time"></div><button type="button" class="btn sm" id="cp-active">'+ICON('clock')+'Active Time</button>':'')+'</div>'+
+   '<div class="cpub">'+(P.ptype==='later'?'Save as draft':P.ptype==='schedule'?'Schedule':'Publish')+'</div>';
+  const c=pChecks(),ok=c.filter(x=>x[1]).length,pct=Math.round(ok/c.length*100);
+  $('psScore').textContent=pct+'%';$('psBar').style.width=pct+'%';$('pvFabPct2').textContent=pct+'%';
+  $('psList').innerHTML=c.map(x=>'<li class="'+(x[1]?'ok':'')+'">'+esc(x[0])+'</li>').join('');}
+$('comp').addEventListener('change',e=>{const c=e.target.closest('[data-to]');if(c){const fb=$('comp').querySelector('[data-to=fb]').checked,ig=$('comp').querySelector('[data-to=ig]').checked;P.to=fb&&ig?'both':fb?'fb':ig?'ig':'';save();renderTo();renderComp();return;}
+  if(e.target.id==='cp-date'||e.target.id==='cp-time'){P.date=$('cp-date').value;P.time=$('cp-time').value;save();renderComp();}});
+$('comp').addEventListener('click',e=>{const o=e.target.closest('[data-pt]');if(o){P.ptype=o.dataset.pt;save();renderComp();return;}
+  if(e.target.closest('#cp-active')){const d=new Date();d.setDate(d.getDate()+1);P.date=d.toISOString().slice(0,10);P.time='20:00';save();renderComp();}});
+$('comp').addEventListener('keydown',e=>{const o=e.target.closest('[data-pt]');if(o&&(e.key==='Enter'||e.key===' ')){e.preventDefault();o.click();}});
