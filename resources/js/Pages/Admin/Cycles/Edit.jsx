@@ -217,7 +217,7 @@ export default function Edit({ cycle, categories, materials }) {
     };
 
     const deleteCycleMaterial = (cycleMaterialId) => {
-        if (!confirm('تحذف المادة العلمية دي من السايكل؟')) return;
+        if (!confirm('تحذف المادة العلمية دي من المجموعة؟')) return;
         router.delete(
             route('admin.cycle-materials.destroy', cycleMaterialId),
             { preserveScroll: true },
@@ -228,7 +228,7 @@ export default function Edit({ cycle, categories, materials }) {
         <AuthenticatedLayout
             header={
                 <h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-                    إدارة السايكل: {cycle.title}
+                    إدارة المجموعة: {cycle.title}
                 </h2>
             }
         >
@@ -241,11 +241,11 @@ export default function Edit({ cycle, categories, materials }) {
                         className="space-y-5 rounded-lg bg-white p-6 shadow dark:bg-gray-800"
                     >
                         <h3 className="font-semibold text-gray-900 dark:text-white">
-                            بيانات السايكل
+                            بيانات المجموعة
                         </h3>
 
                         <div>
-                            <InputLabel htmlFor="title" value="اسم السايكل" />
+                            <InputLabel htmlFor="title" value="اسم المجموعة" />
                             <TextInput
                                 id="title"
                                 className="mt-1 block w-full"
@@ -264,7 +264,7 @@ export default function Edit({ cycle, categories, materials }) {
                         <div>
                             <InputLabel
                                 htmlFor="description"
-                                value="وصف السايكل"
+                                value="وصف المجموعة"
                             />
                             <textarea
                                 id="description"
@@ -339,7 +339,7 @@ export default function Edit({ cycle, categories, materials }) {
 
                     <div className="rounded-lg bg-white p-6 shadow dark:bg-gray-800">
                         <h3 className="mb-4 font-semibold text-gray-900 dark:text-white">
-                            محاضرات السايكل
+                            محاضرات المجموعة
                         </h3>
 
                         <ul className="space-y-1">
@@ -374,7 +374,7 @@ export default function Edit({ cycle, categories, materials }) {
 
                     <div className="rounded-lg bg-white p-6 shadow dark:bg-gray-800">
                         <h3 className="mb-4 font-semibold text-gray-900 dark:text-white">
-                            المواد العلمية المرفقة (مجانية لمسجلي السايكل)
+                            المواد العلمية المرفقة (مجانية لمسجلي المجموعة)
                         </h3>
 
                         <ul className="space-y-1">

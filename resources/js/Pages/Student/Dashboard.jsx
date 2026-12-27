@@ -107,13 +107,13 @@ export default function Dashboard({
                     <div>
                         <div className="mb-3 flex items-center justify-between">
                             <h3 className="font-semibold text-gray-900 dark:text-white">
-                                السايكلات بتاعتي
+                                المجموعات بتاعتي
                             </h3>
                             <Link
                                 href={route('cycles.index')}
                                 className="text-sm text-brand-600 hover:underline"
                             >
-                                تصفح المزيد من السايكلات
+                                تصفح المزيد من المجموعات
                             </Link>
                         </div>
 
@@ -132,7 +132,7 @@ export default function Dashboard({
 
                             {cycles.length === 0 && (
                                 <p className="text-sm text-gray-500">
-                                    لسه مسجلتش في أي سايكل.
+                                    لسه مسجلتش في أي مجموعة.
                                 </p>
                             )}
                         </div>

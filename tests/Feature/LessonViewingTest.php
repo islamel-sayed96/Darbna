@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Lesson;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,14 +65,23 @@ class LessonViewingTest extends TestCase
         $this->assertSame('dQw4w9WgXcQ', $lesson->video_id);
     }
 
-    public function test_guest_can_view_a_preview_lesson_but_not_a_locked_one(): void
+    public function test_guest_is_redirected_to_login_from_a_lesson(): void
+    {
+        [, $lesson] = $this->publishedCourseWithLesson(['is_preview' => true]);
+
+        $this->get(route('lessons.show', $lesson))->assertRedirect(route('login'));
+    }
+
+    public function test_logged_in_student_can_view_a_preview_lesson_but_not_a_locked_one(): void
     {
         [$course, $lesson] = $this->publishedCourseWithLesson(['is_preview' => false]);
+        $student = User::role('student')->first();
 
-        $this->get(route('lessons.show', $lesson))->assertRedirect(route('courses.show', $course->slug));
+        $this->actingAs($student)->get(route('lessons.show', $lesson))
+            ->assertRedirect(route('courses.show', $course->slug));
 
         $lesson->update(['is_preview' => true]);
-        $this->get(route('lessons.show', $lesson))->assertOk();
+        $this->actingAs($student)->get(route('lessons.show', $lesson))->assertOk();
     }
 
     public function test_enrolled_student_can_view_lesson_and_mark_it_complete(): void

@@ -22,11 +22,11 @@ export default function Create({ categories }) {
         <AuthenticatedLayout
             header={
                 <h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-                    سايكل جديد
+                    مجموعة جديدة
                 </h2>
             }
         >
-            <Head title="سايكل جديد" />
+            <Head title="مجموعة جديدة" />
 
             <div className="py-12">
                 <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -37,7 +37,7 @@ export default function Create({ categories }) {
                         <div>
                             <InputLabel
                                 htmlFor="title"
-                                value="اسم السايكل (مثال: سايكل أكتوبر 2026)"
+                                value="اسم المجموعة (مثال: مجموعة أكتوبر 2026)"
                             />
                             <TextInput
                                 id="title"
@@ -57,7 +57,7 @@ export default function Create({ categories }) {
                         <div>
                             <InputLabel
                                 htmlFor="description"
-                                value="وصف السايكل"
+                                value="وصف المجموعة"
                             />
                             <textarea
                                 id="description"
@@ -114,7 +114,7 @@ export default function Create({ categories }) {
                         </div>
 
                         <PrimaryButton disabled={processing}>
-                            إنشاء السايكل
+                            إنشاء المجموعة
                         </PrimaryButton>
                     </form>
                 </div>

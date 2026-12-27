@@ -5,7 +5,7 @@ export default function Footer() {
         { href: route('home'), label: 'الرئيسية' },
         { href: route('courses.index'), label: 'تصفح الكورسات' },
         { href: route('learning-paths.index'), label: 'مسارات التعلم' },
-        { href: route('pricing'), label: 'الأسعار' },
+        { href: route('pricing'), label: 'الاشتراكات' },
         { href: route('instructor-application.create'), label: 'انضم كمحاضر' },
         { href: route('terms'), label: 'الشروط والأحكام' },
         { href: route('privacy'), label: 'سياسة الخصوصية' },

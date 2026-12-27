@@ -61,7 +61,7 @@ export default function AuthenticatedLayout({ header, children }) {
             },
             {
                 href: route('admin.cycles.index'),
-                label: 'السايكلات',
+                label: 'المجموعات',
                 active: 'admin.cycles.*',
             },
             {

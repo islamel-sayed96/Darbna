@@ -6,12 +6,12 @@ import { Head, router, useForm } from '@inertiajs/react';
 const TYPE_LABELS = {
     course: 'كورس',
     material: 'مادة علمية',
-    cycle: 'سايكل',
+    cycle: 'مجموعة',
 };
 
 const CONTENT_CLASS_LABELS = {
     'App\\Models\\Material': 'مادة علمية',
-    'App\\Models\\Cycle': 'سايكل',
+    'App\\Models\\Cycle': 'مجموعة',
 };
 
 export default function Index({
@@ -74,7 +74,7 @@ export default function Index({
             <div className="py-12">
                 <div className="mx-auto max-w-3xl space-y-6 px-4 sm:px-6 lg:px-8">
                     <p className="text-sm text-gray-600 dark:text-gray-300">
-                        استخدم النموذج ده لفتح كورس أو مادة علمية أو سايكل
+                        استخدم النموذج ده لفتح كورس أو مادة علمية أو مجموعة
                         لطالب مباشرة من غير دفع — مثلًا لو فيه اتفاق خاص أو
                         دفع تم خارج الموقع.
                     </p>
@@ -214,7 +214,7 @@ export default function Index({
 
                     <div className="overflow-hidden rounded-lg bg-white shadow dark:bg-gray-800">
                         <div className="border-b border-gray-100 px-6 py-3 text-sm font-semibold text-gray-700 dark:border-gray-700 dark:text-gray-200">
-                            أكسيس المواد العلمية والسايكلات
+                            أكسيس المواد العلمية والمجموعات
                         </div>
                         <table className="w-full text-right text-sm">
                             <thead className="bg-gray-50 text-gray-500 dark:bg-gray-700 dark:text-gray-300">
@@ -268,7 +268,7 @@ export default function Index({
                                             className="px-6 py-10 text-center text-gray-500"
                                         >
                                             لسه مفيش أكسيس يدوي لمواد أو
-                                            سايكلات.
+                                            مجموعات.
                                         </td>
                                     </tr>
                                 )}

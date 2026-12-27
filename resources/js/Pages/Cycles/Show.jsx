@@ -49,7 +49,7 @@ export default function Show({ cycle, hasAccess }) {
 
                         {hasAccess ? (
                             <span className="rounded-md bg-green-100 px-4 py-2 text-sm font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-300">
-                                أنت مسجل في السايكل ده
+                                أنت مسجل في المجموعة دي
                             </span>
                         ) : (
                             canSelfPurchase && (
@@ -60,7 +60,7 @@ export default function Show({ cycle, hasAccess }) {
                                 >
                                     {purchasing
                                         ? 'جاري التحويل للدفع...'
-                                        : 'اشترك في السايكل'}
+                                        : 'اشترك في المجموعة'}
                                 </button>
                             )
                         )}
@@ -68,7 +68,7 @@ export default function Show({ cycle, hasAccess }) {
 
                     {!hasAccess && !auth.user && (
                         <p className="mt-2 text-sm text-amber-600">
-                            لو عندك صلاحية وصول للسايكل ده بالفعل،{' '}
+                            لو عندك صلاحية وصول للمجموعة دي بالفعل،{' '}
                             <button
                                 onClick={() =>
                                     router.visit(
@@ -90,7 +90,7 @@ export default function Show({ cycle, hasAccess }) {
 
                     {!hasAccess && auth.user && !canSelfPurchase && (
                         <p className="mt-2 text-sm text-amber-600">
-                            السايكل ده بيتسجل فيه الطلاب عن طريق الإدارة —
+                            المجموعة دي بيتسجل فيها الطلاب عن طريق الإدارة —
                             تواصل معانا للتسجيل.
                         </p>
                     )}
@@ -98,7 +98,7 @@ export default function Show({ cycle, hasAccess }) {
 
                 <div className="mt-8 rounded-lg bg-white p-8 shadow dark:bg-gray-800">
                     <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
-                        محاضرات السايكل
+                        محاضرات المجموعة
                     </h2>
 
                     <ul className="space-y-1">

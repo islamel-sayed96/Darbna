@@ -103,18 +103,101 @@ class CatalogFeaturesTest extends TestCase
         $this->actingAs($admin)->get(route('learning-paths.show', $path->slug))->assertNotFound();
     }
 
-    public function test_learning_paths_index_shows_coming_soon_to_guests(): void
+    public function test_learning_paths_index_requires_login(): void
     {
-        $this->get(route('learning-paths.index'))
+        $this->get(route('learning-paths.index'))->assertRedirect(route('login'));
+    }
+
+    public function test_learning_paths_index_shows_coming_soon_to_a_logged_in_student(): void
+    {
+        $student = User::role('student')->first();
+
+        $this->actingAs($student)->get(route('learning-paths.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page->component('ComingSoon'));
     }
 
-    public function test_guest_can_submit_instructor_application_and_admin_can_approve_it(): void
+    public function test_courses_index_requires_login(): void
+    {
+        $this->get(route('courses.index'))->assertRedirect(route('login'));
+    }
+
+    public function test_courses_index_shows_coming_soon_to_a_logged_in_student(): void
+    {
+        $student = User::role('student')->first();
+
+        $this->actingAs($student)->get(route('courses.index'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('ComingSoon'));
+    }
+
+    public function test_courses_index_shows_real_content_to_admin(): void
+    {
+        $admin = User::role('admin')->first();
+
+        $this->actingAs($admin)->get(route('courses.index'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Courses/Index'));
+    }
+
+    public function test_pricing_requires_login(): void
+    {
+        $this->get(route('pricing'))->assertRedirect(route('login'));
+    }
+
+    public function test_pricing_shows_coming_soon_to_a_logged_in_student(): void
+    {
+        $student = User::role('student')->first();
+
+        $this->actingAs($student)->get(route('pricing'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('ComingSoon'));
+    }
+
+    public function test_pricing_shows_real_content_to_admin(): void
+    {
+        $admin = User::role('admin')->first();
+
+        $this->actingAs($admin)->get(route('pricing'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Pricing/Index'));
+    }
+
+    public function test_become_instructor_form_requires_login(): void
+    {
+        $this->get(route('instructor-application.create'))->assertRedirect(route('login'));
+    }
+
+    public function test_become_instructor_shows_coming_soon_to_a_logged_in_student(): void
+    {
+        $student = User::role('student')->first();
+
+        $this->actingAs($student)->get(route('instructor-application.create'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('ComingSoon'));
+    }
+
+    public function test_a_student_cannot_submit_an_instructor_application(): void
+    {
+        $student = User::role('student')->first();
+
+        $this->actingAs($student)->post(route('instructor-application.store'), [
+            'name' => 'مرشح محاضر',
+            'email' => 'candidate@darbna.test',
+            'residence' => 'القاهرة، مصر',
+            'cv' => UploadedFile::fake()->create('cv.pdf', 200, 'application/pdf'),
+            'course_title' => 'أساسيات التسويق الرقمي',
+            'course_syllabus' => 'محاور الدورة: مقدمة، أدوات، تطبيق عملي.',
+        ])->assertNotFound();
+    }
+
+    public function test_admin_can_submit_an_instructor_application_and_approve_it(): void
     {
         Storage::fake('public');
 
-        $response = $this->post(route('instructor-application.store'), [
+        $admin = User::role('admin')->first();
+
+        $response = $this->actingAs($admin)->post(route('instructor-application.store'), [
             'name' => 'مرشح محاضر',
             'email' => 'candidate@darbna.test',
             'residence' => 'القاهرة، مصر',
@@ -129,7 +212,6 @@ class CatalogFeaturesTest extends TestCase
         $this->assertSame('pending', $application->status);
         Storage::disk('public')->assertExists($application->cv_path);
 
-        $admin = User::role('admin')->first();
         $this->actingAs($admin)->post(route('admin.instructor-applications.approve', $application))
             ->assertRedirect();
 
@@ -155,18 +237,33 @@ class CatalogFeaturesTest extends TestCase
         $this->assertNull($application->fresh()->created_user_id);
     }
 
+    public function test_homepage_requires_login(): void
+    {
+        $this->get(route('home'))->assertRedirect(route('login'));
+    }
+
+    public function test_a_logged_in_student_is_sent_to_their_dashboard(): void
+    {
+        $student = User::role('student')->first();
+
+        $this->actingAs($student)->get(route('home'))->assertRedirect(route('dashboard'));
+    }
+
     public function test_homepage_stats_are_hidden_below_the_500_student_threshold(): void
     {
-        $response = $this->get(route('home'));
+        $admin = User::role('admin')->first();
+
+        $response = $this->actingAs($admin)->get(route('home'));
         $response->assertOk();
         $response->assertInertia(fn ($page) => $page->where('stats', null));
     }
 
     public function test_homepage_stats_appear_once_500_students_are_reached(): void
     {
+        $admin = User::role('admin')->first();
         User::factory()->count(500)->create()->each(fn ($u) => $u->assignRole('student'));
 
-        $response = $this->get(route('home'));
+        $response = $this->actingAs($admin)->get(route('home'));
         $response->assertInertia(fn ($page) => $page->where('stats.students', fn ($count) => $count >= 500));
     }
 }

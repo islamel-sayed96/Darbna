@@ -15,7 +15,7 @@ export default function Show({ cycle, lecture, lectures, currentIndex }) {
                     href={route('cycles.show', cycle.slug)}
                     className="text-sm text-brand-600 hover:underline"
                 >
-                    &larr; الرجوع لصفحة السايكل: {cycle.title}
+                    &larr; الرجوع لصفحة المجموعة: {cycle.title}
                 </Link>
 
                 <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-4">
@@ -86,7 +86,7 @@ export default function Show({ cycle, lecture, lectures, currentIndex }) {
 
                     <div className="rounded-lg bg-white p-4 shadow dark:bg-gray-800 lg:col-span-1">
                         <h2 className="mb-2 font-semibold text-gray-900 dark:text-white">
-                            محاضرات السايكل
+                            محاضرات المجموعة
                         </h2>
                         <ul className="space-y-1">
                             {lectures.map((l) => (

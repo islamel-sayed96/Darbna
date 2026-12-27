@@ -1,628 +1,628 @@
 {
-  "_ApplicationLogo-BlBF7kpi.js": {
-    "file": "assets/ApplicationLogo-BlBF7kpi.js",
+  "_ApplicationLogo-CzvDZeqK.js": {
+    "file": "assets/ApplicationLogo-CzvDZeqK.js",
     "name": "ApplicationLogo",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_AuthenticatedLayout-T91mD0gv.js": {
-    "file": "assets/AuthenticatedLayout-T91mD0gv.js",
+  "_AuthenticatedLayout-Cg-wZr-F.js": {
+    "file": "assets/AuthenticatedLayout-Cg-wZr-F.js",
     "name": "AuthenticatedLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_ApplicationLogo-BlBF7kpi.js",
-      "_transition-C7k_l-Rg.js",
-      "_Flash-C5_jF976.js"
+      "_ApplicationLogo-CzvDZeqK.js",
+      "_transition-B7H0Cf89.js",
+      "_Flash-CpcVcksb.js"
     ]
   },
-  "_Flash-C5_jF976.js": {
-    "file": "assets/Flash-C5_jF976.js",
+  "_Flash-CpcVcksb.js": {
+    "file": "assets/Flash-CpcVcksb.js",
     "name": "Flash",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_GuestLayout-D_0Zyh0Y.js": {
-    "file": "assets/GuestLayout-D_0Zyh0Y.js",
+  "_GuestLayout-DvB3Hk1W.js": {
+    "file": "assets/GuestLayout-DvB3Hk1W.js",
     "name": "GuestLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_ApplicationLogo-BlBF7kpi.js"
+      "_ApplicationLogo-CzvDZeqK.js"
     ]
   },
-  "_InputError-DaINMqBW.js": {
-    "file": "assets/InputError-DaINMqBW.js",
+  "_InputError-B1cwd_ph.js": {
+    "file": "assets/InputError-B1cwd_ph.js",
     "name": "InputError",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_InputLabel-NwCbnWlr.js": {
-    "file": "assets/InputLabel-NwCbnWlr.js",
+  "_InputLabel-_Al6SFzo.js": {
+    "file": "assets/InputLabel-_Al6SFzo.js",
     "name": "InputLabel",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_PrimaryButton-CJDC8DnA.js": {
-    "file": "assets/PrimaryButton-CJDC8DnA.js",
+  "_PrimaryButton-QAHstMCN.js": {
+    "file": "assets/PrimaryButton-QAHstMCN.js",
     "name": "PrimaryButton",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_SiteLayout-M_GR7xkn.js": {
-    "file": "assets/SiteLayout-M_GR7xkn.js",
+  "_SiteLayout-BdvDkISa.js": {
+    "file": "assets/SiteLayout-BdvDkISa.js",
     "name": "SiteLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_ApplicationLogo-BlBF7kpi.js",
-      "_Flash-C5_jF976.js"
+      "_ApplicationLogo-CzvDZeqK.js",
+      "_Flash-CpcVcksb.js"
     ]
   },
-  "_TextInput-CCOqFM4P.js": {
-    "file": "assets/TextInput-CCOqFM4P.js",
+  "_TextInput-C2r_4b6P.js": {
+    "file": "assets/TextInput-C2r_4b6P.js",
     "name": "TextInput",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_transition-C7k_l-Rg.js": {
-    "file": "assets/transition-C7k_l-Rg.js",
+  "_transition-B7H0Cf89.js": {
+    "file": "assets/transition-B7H0Cf89.js",
     "name": "transition",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
   "resources/js/Pages/Admin/Categories/Index.jsx": {
-    "file": "assets/Index-R1FVwuev.js",
+    "file": "assets/Index-C-zCnEO4.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Categories/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Courses/Index.jsx": {
-    "file": "assets/Index-S_KRbTBU.js",
+    "file": "assets/Index-8OJSKmuC.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Courses/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Courses/Show.jsx": {
-    "file": "assets/Show-BMtofrwp.js",
+    "file": "assets/Show-DrjwKSyE.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Courses/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js"
     ]
   },
   "resources/js/Pages/Admin/Cycles/Create.jsx": {
-    "file": "assets/Create-9pEuZpXL.js",
+    "file": "assets/Create-CfGSf36U.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Cycles/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Cycles/Edit.jsx": {
-    "file": "assets/Edit-BpOnqh5U.js",
+    "file": "assets/Edit-mUFx7iN1.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Cycles/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Cycles/Index.jsx": {
-    "file": "assets/Index-DbFk8Bw6.js",
+    "file": "assets/Index-DS-fq1Ct.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Cycles/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Dashboard.jsx": {
-    "file": "assets/Dashboard-DBsxMHqN.js",
+    "file": "assets/Dashboard-TNZjc992.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Admin/Dashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Enrollments/Index.jsx": {
-    "file": "assets/Index-p7lBUoDE.js",
+    "file": "assets/Index-CXYI7BpC.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Enrollments/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/InstructorApplications/Index.jsx": {
-    "file": "assets/Index-CSmu2yFn.js",
+    "file": "assets/Index-Cplnjhfe.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/InstructorApplications/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Instructors/Create.jsx": {
-    "file": "assets/Create-BSEn-KIf.js",
+    "file": "assets/Create-BGRyaz20.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Instructors/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Instructors/Index.jsx": {
-    "file": "assets/Index-T41NHLP0.js",
+    "file": "assets/Index-B2nWthdD.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Instructors/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/LearningPaths/Index.jsx": {
-    "file": "assets/Index-BsEQ37uV.js",
+    "file": "assets/Index-DyYkIsJm.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/LearningPaths/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/LearningPaths/Show.jsx": {
-    "file": "assets/Show-BHGrhZyz.js",
+    "file": "assets/Show-D-Ds8R6j.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/LearningPaths/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_InputError-B1cwd_ph.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Materials/Create.jsx": {
-    "file": "assets/Create-D9FoSENx.js",
+    "file": "assets/Create-89h4evRc.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Materials/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Materials/Edit.jsx": {
-    "file": "assets/Edit-D4zpkhHJ.js",
+    "file": "assets/Edit-BBxNdxVj.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Materials/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Materials/Index.jsx": {
-    "file": "assets/Index-BM37Z0gM.js",
+    "file": "assets/Index-D5xEiQgp.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Materials/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Quizzes/Edit.jsx": {
-    "file": "assets/Edit-D4qOJaep.js",
+    "file": "assets/Edit-B7d10AbF.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Quizzes/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Reels/Index.jsx": {
-    "file": "assets/Index-C6Zt3cOp.js",
+    "file": "assets/Index-BFPISkPT.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Reels/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/Staff/Create.jsx": {
-    "file": "assets/Create-Bn0JdSS3.js",
+    "file": "assets/Create-DGvAM1Rw.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Staff/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Admin/Staff/Index.jsx": {
-    "file": "assets/Index-DEOASQNI.js",
+    "file": "assets/Index-02tZeC7i.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Staff/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Admin/SubscriptionPlans/Index.jsx": {
-    "file": "assets/Index-Bc7Ew_3F.js",
+    "file": "assets/Index-BaGErRuw.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/SubscriptionPlans/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Auth/ConfirmPassword.jsx": {
-    "file": "assets/ConfirmPassword-iPBQ0DEX.js",
+    "file": "assets/ConfirmPassword-BTkxL-5x.js",
     "name": "ConfirmPassword",
     "src": "resources/js/Pages/Auth/ConfirmPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js",
-      "_GuestLayout-D_0Zyh0Y.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js",
+      "_GuestLayout-DvB3Hk1W.js"
     ]
   },
   "resources/js/Pages/Auth/ForgotPassword.jsx": {
-    "file": "assets/ForgotPassword-BhzkRYey.js",
+    "file": "assets/ForgotPassword-BVI968f3.js",
     "name": "ForgotPassword",
     "src": "resources/js/Pages/Auth/ForgotPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_GuestLayout-D_0Zyh0Y.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_GuestLayout-DvB3Hk1W.js"
     ]
   },
   "resources/js/Pages/Auth/Login.jsx": {
-    "file": "assets/Login-COvPsDej.js",
+    "file": "assets/Login-DONW0XJy.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js",
-      "_GuestLayout-D_0Zyh0Y.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js",
+      "_GuestLayout-DvB3Hk1W.js"
     ]
   },
   "resources/js/Pages/Auth/Register.jsx": {
-    "file": "assets/Register-B_ubViSR.js",
+    "file": "assets/Register-CBTaGkAf.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js",
-      "_GuestLayout-D_0Zyh0Y.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js",
+      "_GuestLayout-DvB3Hk1W.js"
     ]
   },
   "resources/js/Pages/Auth/ResetPassword.jsx": {
-    "file": "assets/ResetPassword-CcHvJ8Ta.js",
+    "file": "assets/ResetPassword-BLx3JM9M.js",
     "name": "ResetPassword",
     "src": "resources/js/Pages/Auth/ResetPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js",
-      "_GuestLayout-D_0Zyh0Y.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js",
+      "_GuestLayout-DvB3Hk1W.js"
     ]
   },
   "resources/js/Pages/Auth/VerifyEmail.jsx": {
-    "file": "assets/VerifyEmail-DlmL6-hs.js",
+    "file": "assets/VerifyEmail-D5U3bBDN.js",
     "name": "VerifyEmail",
     "src": "resources/js/Pages/Auth/VerifyEmail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_GuestLayout-D_0Zyh0Y.js"
+      "_PrimaryButton-QAHstMCN.js",
+      "_GuestLayout-DvB3Hk1W.js"
     ]
   },
   "resources/js/Pages/ComingSoon.jsx": {
-    "file": "assets/ComingSoon-BGGyFdz9.js",
+    "file": "assets/ComingSoon-CbE3fYCo.js",
     "name": "ComingSoon",
     "src": "resources/js/Pages/ComingSoon.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Courses/Index.jsx": {
-    "file": "assets/Index-Cv6mYcuf.js",
+    "file": "assets/Index-rQf-_T-a.js",
     "name": "Index",
     "src": "resources/js/Pages/Courses/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Courses/Show.jsx": {
-    "file": "assets/Show-BV8v2XZI.js",
+    "file": "assets/Show-BPMKfXwa.js",
     "name": "Show",
     "src": "resources/js/Pages/Courses/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/CycleLectures/Show.jsx": {
-    "file": "assets/Show-BML4YCTw.js",
+    "file": "assets/Show-DJ3Xg9Go.js",
     "name": "Show",
     "src": "resources/js/Pages/CycleLectures/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Cycles/Index.jsx": {
-    "file": "assets/Index-BxJiW6h7.js",
+    "file": "assets/Index-C8gp1VuY.js",
     "name": "Index",
     "src": "resources/js/Pages/Cycles/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Cycles/Show.jsx": {
-    "file": "assets/Show-8fvXTuJs.js",
+    "file": "assets/Show-DtKRkuVU.js",
     "name": "Show",
     "src": "resources/js/Pages/Cycles/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Instructor/Courses/Create.jsx": {
-    "file": "assets/Create-B97Xg3xz.js",
+    "file": "assets/Create-Dc0TOeOd.js",
     "name": "Create",
     "src": "resources/js/Pages/Instructor/Courses/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Instructor/Courses/Edit.jsx": {
-    "file": "assets/Edit-be7Ysfmp.js",
+    "file": "assets/Edit-Dp6N1_tl.js",
     "name": "Edit",
     "src": "resources/js/Pages/Instructor/Courses/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_AuthenticatedLayout-T91mD0gv.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Instructor/Courses/Index.jsx": {
-    "file": "assets/Index-BguF4Ygl.js",
+    "file": "assets/Index-5Eh11GSU.js",
     "name": "Index",
     "src": "resources/js/Pages/Instructor/Courses/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Instructor/Dashboard.jsx": {
-    "file": "assets/Dashboard-Di0-dP8z.js",
+    "file": "assets/Dashboard-5EoY60xr.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Instructor/Dashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/InstructorApplication/Create.jsx": {
-    "file": "assets/Create-CLSbn5LF.js",
+    "file": "assets/Create-CqEWoBL_.js",
     "name": "Create",
     "src": "resources/js/Pages/InstructorApplication/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js",
-      "_SiteLayout-M_GR7xkn.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js",
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/LearningPaths/Index.jsx": {
-    "file": "assets/Index-D8U_Q9sC.js",
+    "file": "assets/Index-BVeT4VRc.js",
     "name": "Index",
     "src": "resources/js/Pages/LearningPaths/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/LearningPaths/Show.jsx": {
-    "file": "assets/Show-DYKxDoWb.js",
+    "file": "assets/Show-B-03dQ8Z.js",
     "name": "Show",
     "src": "resources/js/Pages/LearningPaths/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Legal/Privacy.jsx": {
-    "file": "assets/Privacy-BlkpPJmP.js",
+    "file": "assets/Privacy-CfMpPpOc.js",
     "name": "Privacy",
     "src": "resources/js/Pages/Legal/Privacy.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Legal/Terms.jsx": {
-    "file": "assets/Terms-r-61WmHr.js",
+    "file": "assets/Terms-OuV_eDSs.js",
     "name": "Terms",
     "src": "resources/js/Pages/Legal/Terms.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Lessons/Show.jsx": {
-    "file": "assets/Show-CU8ogzDN.js",
+    "file": "assets/Show-BE7c0NWQ.js",
     "name": "Show",
     "src": "resources/js/Pages/Lessons/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/MaterialPages/Show.jsx": {
-    "file": "assets/Show-C17jSK5y.js",
+    "file": "assets/Show-XORr0vk-.js",
     "name": "Show",
     "src": "resources/js/Pages/MaterialPages/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Materials/Index.jsx": {
-    "file": "assets/Index-TS1EcMgt.js",
+    "file": "assets/Index-AUWAdl9v.js",
     "name": "Index",
     "src": "resources/js/Pages/Materials/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Materials/Show.jsx": {
-    "file": "assets/Show-BXcNAlE0.js",
+    "file": "assets/Show-DMcwbJ__.js",
     "name": "Show",
     "src": "resources/js/Pages/Materials/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Pricing/Index.jsx": {
-    "file": "assets/Index-CanIXTzH.js",
+    "file": "assets/Index-CFoHaxzi.js",
     "name": "Index",
     "src": "resources/js/Pages/Pricing/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Profile/Edit.jsx": {
-    "file": "assets/Edit-D4tgHWgL.js",
+    "file": "assets/Edit-ytFMc0UI.js",
     "name": "Edit",
     "src": "resources/js/Pages/Profile/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js",
+      "_AuthenticatedLayout-Cg-wZr-F.js",
       "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
       "resources/js/Pages/Profile/Partials/UpdateAvatarForm.jsx",
       "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
@@ -630,119 +630,119 @@
     ]
   },
   "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx": {
-    "file": "assets/DeleteUserForm-BkfhxN0e.js",
+    "file": "assets/DeleteUserForm-DQX054nn.js",
     "name": "DeleteUserForm",
     "src": "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_transition-C7k_l-Rg.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_transition-B7H0Cf89.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdateAvatarForm.jsx": {
-    "file": "assets/UpdateAvatarForm-CAffZFqZ.js",
+    "file": "assets/UpdateAvatarForm-IOGO_uUl.js",
     "name": "UpdateAvatarForm",
     "src": "resources/js/Pages/Profile/Partials/UpdateAvatarForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_PrimaryButton-CJDC8DnA.js"
+      "_InputError-B1cwd_ph.js",
+      "_PrimaryButton-QAHstMCN.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx": {
-    "file": "assets/UpdatePasswordForm-BixCGhWn.js",
+    "file": "assets/UpdatePasswordForm-2pxA0HHX.js",
     "name": "UpdatePasswordForm",
     "src": "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_transition-C7k_l-Rg.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_transition-B7H0Cf89.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx": {
-    "file": "assets/UpdateProfileInformationForm-DYI2kA4J.js",
+    "file": "assets/UpdateProfileInformationForm-Cyuhp1u7.js",
     "name": "UpdateProfileInformationForm",
     "src": "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-DaINMqBW.js",
-      "_TextInput-CCOqFM4P.js",
-      "_transition-C7k_l-Rg.js",
-      "_PrimaryButton-CJDC8DnA.js",
-      "_InputLabel-NwCbnWlr.js"
+      "_InputError-B1cwd_ph.js",
+      "_TextInput-C2r_4b6P.js",
+      "_transition-B7H0Cf89.js",
+      "_PrimaryButton-QAHstMCN.js",
+      "_InputLabel-_Al6SFzo.js"
     ]
   },
   "resources/js/Pages/Quizzes/Result.jsx": {
-    "file": "assets/Result-DI1o2vM6.js",
+    "file": "assets/Result-B-E6RsJj.js",
     "name": "Result",
     "src": "resources/js/Pages/Quizzes/Result.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Quizzes/Take.jsx": {
-    "file": "assets/Take-pCEpjKRp.js",
+    "file": "assets/Take-D2UztxS-.js",
     "name": "Take",
     "src": "resources/js/Pages/Quizzes/Take.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Reels/Index.jsx": {
-    "file": "assets/Index-DIK1hg_q.js",
+    "file": "assets/Index-J4ErX_Yj.js",
     "name": "Index",
     "src": "resources/js/Pages/Reels/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/Pages/Student/Dashboard.jsx": {
-    "file": "assets/Dashboard-DwgFBlfE.js",
+    "file": "assets/Dashboard-B7tKfcol.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Student/Dashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Subscriptions/Select.jsx": {
-    "file": "assets/Select-DfmCN-Vo.js",
+    "file": "assets/Select-BCvz3-Nb.js",
     "name": "Select",
     "src": "resources/js/Pages/Subscriptions/Select.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-T91mD0gv.js"
+      "_AuthenticatedLayout-Cg-wZr-F.js"
     ]
   },
   "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-DbebHUDg.js",
+    "file": "assets/Welcome-DDteJ5Io.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_SiteLayout-M_GR7xkn.js"
+      "_SiteLayout-BdvDkISa.js"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-DJa05A0x.js",
+    "file": "assets/app-D1PLF01C.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,

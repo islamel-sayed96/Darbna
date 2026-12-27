@@ -47,33 +47,37 @@ use App\Http\Controllers\SubscriptionSelectionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', [HomeController::class, 'index'])->name('home');
-
 Route::get('/terms', fn () => Inertia::render('Legal/Terms'))->name('terms');
 Route::get('/privacy', fn () => Inertia::render('Legal/Privacy'))->name('privacy');
 
-Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
-Route::get('/courses/{course:slug}', [CourseController::class, 'show'])->name('courses.show');
-Route::get('/lessons/{lesson}', [LessonViewController::class, 'show'])->name('lessons.show');
-Route::get('/material-pages/{materialPage}', [MaterialPageController::class, 'show'])->name('material-pages.show');
-Route::get('/cycle-lectures/{cycleLecture}', [CycleLectureController::class, 'show'])->name('cycle-lectures.show');
-Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
-Route::get('/learning-paths', [LearningPathController::class, 'index'])->name('learning-paths.index');
-Route::get('/learning-paths/{learningPath:slug}', [LearningPathController::class, 'show'])->name('learning-paths.show');
+// Everything else needs a session — visitors are sent to log in first,
+// and a logged-in user lands on their own dashboard instead of here.
+Route::middleware('auth')->group(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/materials', [MaterialController::class, 'index'])->name('materials.index');
-Route::get('/materials/{material:slug}', [MaterialController::class, 'show'])->name('materials.show');
-Route::get('/materials/{material}/html-content/{path?}', [MaterialHtmlController::class, 'show'])
-    ->where('path', '.*')
-    ->name('materials.html-content');
+    Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+    Route::get('/courses/{course:slug}', [CourseController::class, 'show'])->name('courses.show');
+    Route::get('/lessons/{lesson}', [LessonViewController::class, 'show'])->name('lessons.show');
+    Route::get('/material-pages/{materialPage}', [MaterialPageController::class, 'show'])->name('material-pages.show');
+    Route::get('/cycle-lectures/{cycleLecture}', [CycleLectureController::class, 'show'])->name('cycle-lectures.show');
+    Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
+    Route::get('/learning-paths', [LearningPathController::class, 'index'])->name('learning-paths.index');
+    Route::get('/learning-paths/{learningPath:slug}', [LearningPathController::class, 'show'])->name('learning-paths.show');
 
-Route::get('/cycles', [CycleController::class, 'index'])->name('cycles.index');
-Route::get('/cycles/{cycle:slug}', [CycleController::class, 'show'])->name('cycles.show');
+    Route::get('/materials', [MaterialController::class, 'index'])->name('materials.index');
+    Route::get('/materials/{material:slug}', [MaterialController::class, 'show'])->name('materials.show');
+    Route::get('/materials/{material}/html-content/{path?}', [MaterialHtmlController::class, 'show'])
+        ->where('path', '.*')
+        ->name('materials.html-content');
 
-Route::get('/reels', [ReelController::class, 'index'])->name('reels.index');
+    Route::get('/cycles', [CycleController::class, 'index'])->name('cycles.index');
+    Route::get('/cycles/{cycle:slug}', [CycleController::class, 'show'])->name('cycles.show');
 
-Route::get('/become-instructor', [InstructorApplicationController::class, 'create'])->name('instructor-application.create');
-Route::post('/become-instructor', [InstructorApplicationController::class, 'store'])->name('instructor-application.store');
+    Route::get('/reels', [ReelController::class, 'index'])->name('reels.index');
+
+    Route::get('/become-instructor', [InstructorApplicationController::class, 'create'])->name('instructor-application.create');
+    Route::post('/become-instructor', [InstructorApplicationController::class, 'store'])->name('instructor-application.store');
+});
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'redirect'])->name('dashboard');

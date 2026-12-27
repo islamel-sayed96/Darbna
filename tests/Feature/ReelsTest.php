@@ -21,11 +21,17 @@ class ReelsTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_reels_index_page_shows_coming_soon_for_a_guest(): void
+    public function test_reels_index_requires_login(): void
     {
+        $this->get(route('reels.index'))->assertRedirect(route('login'));
+    }
+
+    public function test_reels_index_page_shows_coming_soon_for_a_logged_in_student(): void
+    {
+        $student = User::role('student')->first();
         Reel::create(['type' => 'link', 'video_url' => 'https://youtu.be/aqz-KE-bpKQ', 'is_published' => true, 'position' => 1]);
 
-        $this->get(route('reels.index'))
+        $this->actingAs($student)->get(route('reels.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page->component('ComingSoon'));
     }

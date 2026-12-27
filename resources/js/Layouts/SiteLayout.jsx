@@ -40,7 +40,7 @@ export default function SiteLayout({ children }) {
                             href={route('cycles.index')}
                             className="hidden text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white sm:inline"
                         >
-                            السايكلات
+                            المجموعات
                         </Link>
 
                         <Link
@@ -54,7 +54,7 @@ export default function SiteLayout({ children }) {
                             href={route('pricing')}
                             className="text-sm font-medium text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                         >
-                            الأسعار
+                            الاشتراكات
                         </Link>
 
                         {auth.user ? (

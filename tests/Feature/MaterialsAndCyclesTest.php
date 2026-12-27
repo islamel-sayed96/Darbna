@@ -78,11 +78,23 @@ class MaterialsAndCyclesTest extends TestCase
     {
         $material = $this->makeMaterial();
         $cycle = $this->makeCycle();
+        $student = User::role('student')->first();
 
-        $this->get(route('materials.index'))->assertOk();
-        $this->get(route('materials.show', $material))->assertOk();
-        $this->get(route('cycles.index'))->assertOk();
-        $this->get(route('cycles.show', $cycle))->assertOk();
+        $this->actingAs($student)->get(route('materials.index'))->assertOk();
+        $this->actingAs($student)->get(route('materials.show', $material))->assertOk();
+        $this->actingAs($student)->get(route('cycles.index'))->assertOk();
+        $this->actingAs($student)->get(route('cycles.show', $cycle))->assertOk();
+    }
+
+    public function test_materials_and_cycles_require_login(): void
+    {
+        $material = $this->makeMaterial();
+        $cycle = $this->makeCycle();
+
+        $this->get(route('materials.index'))->assertRedirect(route('login'));
+        $this->get(route('materials.show', $material))->assertRedirect(route('login'));
+        $this->get(route('cycles.index'))->assertRedirect(route('login'));
+        $this->get(route('cycles.show', $cycle))->assertRedirect(route('login'));
     }
 
     public function test_free_material_is_accessible_to_anyone(): void
@@ -299,7 +311,7 @@ class MaterialsAndCyclesTest extends TestCase
         $lecture = $cycle->lectures()->first();
 
         $this->get(route('cycle-lectures.show', $lecture))
-            ->assertRedirect(route('login', ['redirect' => route('cycles.show', $cycle)]));
+            ->assertRedirect(route('login'));
     }
 
     public function test_cycle_lecture_recording_can_be_a_zoom_link_instead_of_youtube(): void
@@ -524,7 +536,7 @@ class MaterialsAndCyclesTest extends TestCase
         $material->update(['html_path' => $dir]);
 
         $this->get(route('materials.html-content', $material))
-            ->assertRedirect(route('login', ['redirect' => route('materials.show', $material)]));
+            ->assertRedirect(route('login'));
     }
 
     public function test_student_with_access_can_view_a_materials_interactive_html_page_and_its_assets(): void

@@ -12,11 +12,20 @@ class InstructorApplicationController extends Controller
 {
     public function create(): Response
     {
+        if (! auth()->user()?->hasRole('admin')) {
+            return Inertia::render('ComingSoon', [
+                'title' => 'انضم كمحاضر',
+                'message' => 'الانضمام كمحاضر هيتفتح قريب. تابعنا!',
+            ]);
+        }
+
         return Inertia::render('InstructorApplication/Create');
     }
 
     public function store(Request $request): RedirectResponse
     {
+        abort_unless(auth()->user()?->hasRole('admin'), 404);
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255'],

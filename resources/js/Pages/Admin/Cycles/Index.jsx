@@ -3,7 +3,7 @@ import { Head, Link, router } from '@inertiajs/react';
 
 export default function Index({ cycles }) {
     const destroy = (cycle) => {
-        if (!confirm(`تحذف سايكل "${cycle.title}"؟`)) return;
+        if (!confirm(`تحذف مجموعة "${cycle.title}"؟`)) return;
         router.delete(route('admin.cycles.destroy', cycle.id));
     };
 
@@ -11,11 +11,11 @@ export default function Index({ cycles }) {
         <AuthenticatedLayout
             header={
                 <h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-                    السايكلات (دفعات المحاضرات)
+                    المجموعات (دفعات المحاضرات)
                 </h2>
             }
         >
-            <Head title="السايكلات" />
+            <Head title="المجموعات" />
 
             <div className="py-12">
                 <div className="mx-auto max-w-5xl space-y-4 px-4 sm:px-6 lg:px-8">
@@ -24,7 +24,7 @@ export default function Index({ cycles }) {
                             href={route('admin.cycles.create')}
                             className="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-500"
                         >
-                            + سايكل جديد
+                            + مجموعة جديدة
                         </Link>
                     </div>
 
@@ -83,7 +83,7 @@ export default function Index({ cycles }) {
 
                         {cycles.length === 0 && (
                             <p className="text-sm text-gray-500">
-                                لسه مفيش سايكلات.
+                                لسه مفيش مجموعات.
                             </p>
                         )}
                     </div>

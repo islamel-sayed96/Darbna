@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\LearningPath;
 use App\Models\LessonProgress;
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -20,8 +21,12 @@ class HomeController extends Controller
      */
     private const MIN_STUDENTS_FOR_STATS = 500;
 
-    public function index(): Response
+    public function index(): Response|RedirectResponse
     {
+        if (auth()->check() && ! auth()->user()->hasRole('admin')) {
+            return redirect()->route('dashboard');
+        }
+
         // whereHas (not the role() scope) so a fresh database with no
         // "student" role row yet just counts zero instead of throwing.
         $studentsCount = User::whereHas('roles', fn ($q) => $q->where('name', 'student'))->count();
