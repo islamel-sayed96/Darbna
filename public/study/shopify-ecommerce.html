@@ -1679,10 +1679,10 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
 
 /* ch2 criteria */
 .c7{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.c7 button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 8px;font:700 .85rem var(--font-body);transition:transform .15s,border-color .15s}
+.c7 button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;font:700 .85rem var(--font-body);line-height:1.3;white-space:nowrap;color:var(--ink);transition:transform .15s,border-color .15s}
 .c7 button:hover,.c7 button:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
 .c7 button:focus-visible{outline:2px solid var(--gold)}
-.c7 button span{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 .75rem var(--font-mono)}
+.c7 button .c7n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:800 .75rem var(--font-mono)}
 .cr2{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"h h" "b v";column-gap:16px;scroll-margin-top:80px}
 .cr2 > .cr-h{grid-area:h}
 .cr2 > .cr-b{grid-area:b;min-width:0}
@@ -1869,6 +1869,33 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
 }
 
 .mt-bars .bar{display:block}
+
+/* v3 responsive polish */
+.mt-bars > div{flex:1 1 180px;min-width:0}
+.mt-bars .bar{flex:1 1 auto;width:auto;min-width:50px}
+.mt-tx{min-width:0}
+.mt-box .mt-bars > div{flex:none;width:min(320px,100%)}
+@media (max-width:1180px){
+  .cr2{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "v" "b"}
+  .cr2 > .cv{position:static;margin:0 14px 12px}
+  .cv{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .cv > *{flex:1 1 150px;min-width:0}
+  .cv > .cv-cap{flex-basis:100%}
+  .cv-arr{flex:0 0 auto}
+  .cv svg.trend{max-width:320px}
+}
+@media (max-width:640px){
+  .cv{flex-direction:column;align-items:stretch}
+  .cv > *{flex:none}
+  .cv-arr{transform:none}
+  .c4-head{grid-template-columns:minmax(0,1fr);text-align:center}
+  .c4-head > div:first-child{width:110px;margin:0 auto}
+  .c4-data{justify-content:center}
+  .mt-strip{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+  .mt-bars{flex-direction:column;gap:8px;width:100%}
+  .mt-bars > div{flex:none;width:100%}
+  .c7 button{font-size:.8rem;padding:5px 12px 5px 6px}
+}
 </style>
 
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -2526,7 +2553,7 @@ mark{background:var(--accent-soft);color:var(--accent-dark);padding:0 6px;border
 <div class="tip"><span class="kicker"><span data-l="ar">قاعدة مهمة</span><span data-l="en">Key rule</span></span><p data-l="ar">لازم يكون عندك <b>ليستة من 10 منتجات مختلفة، ولكل منتج 3 فيديوهات</b>، عشان تقدر تجرّب وتبدّل لو منتج فشل. دي المهمة الأساسية للفصل، وهتلاقيها تحت.</p><p data-l="en">Keep a <b>list of 10 different products, each with 3 videos</b>, so you can test and swap if one fails. That's this chapter's main task; you'll find it below.</p></div>
 
 <div class="sec-head"><div class="en">WINNING PRODUCT CRITERIA</div><h2><span data-l="ar">المواصفات السبعة للمنتج الرابح</span><span data-l="en">The seven traits of a winning product</span></h2><p data-l="ar">كل مواصفة فيها: يعني إيه، ليه مهمة، إزاي تتأكد منها، ومثال كويس وتاني وحش.</p><p data-l="en">Each trait covers what it means, why it matters, how to check it, and a good and a bad example.</p></div>
-<div class="c7 rv"><button type="button" data-goto="cr-1"><span>1</span><span data-l="ar">بيحل مشكلة</span><span data-l="en">Solves a problem</span></button><button type="button" data-goto="cr-2"><span>2</span><span data-l="ar">ترندي</span><span data-l="en">Trending</span></button><button type="button" data-goto="cr-3"><span>3</span><span data-l="ar">قابل للتطوير</span><span data-l="en">Room to improve</span></button><button type="button" data-goto="cr-4"><span>4</span><span data-l="ar">هامش ربح كويس</span><span data-l="en">Healthy margin</span></button><button type="button" data-goto="cr-5"><span>5</span><span data-l="ar">جودة حقيقية</span><span data-l="en">Real quality</span></button><button type="button" data-goto="cr-6"><span>6</span><span data-l="ar">شحن سهل</span><span data-l="en">Ships easily</span></button><button type="button" data-goto="cr-7"><span>7</span><span data-l="ar">من غير كهربا</span><span data-l="en">No electronics</span></button></div>
+<div class="c7 rv"><button type="button" data-goto="cr-1"><b class="c7n">1</b><span data-l="ar">بيحل مشكلة</span><span data-l="en">Solves a problem</span></button><button type="button" data-goto="cr-2"><b class="c7n">2</b><span data-l="ar">ترندي</span><span data-l="en">Trending</span></button><button type="button" data-goto="cr-3"><b class="c7n">3</b><span data-l="ar">قابل للتطوير</span><span data-l="en">Room to improve</span></button><button type="button" data-goto="cr-4"><b class="c7n">4</b><span data-l="ar">هامش ربح كويس</span><span data-l="en">Healthy margin</span></button><button type="button" data-goto="cr-5"><b class="c7n">5</b><span data-l="ar">جودة حقيقية</span><span data-l="en">Real quality</span></button><button type="button" data-goto="cr-6"><b class="c7n">6</b><span data-l="ar">شحن سهل</span><span data-l="en">Ships easily</span></button><button type="button" data-goto="cr-7"><b class="c7n">7</b><span data-l="ar">من غير كهربا</span><span data-l="en">No electronics</span></button></div>
 <div class="crit-list"><article class="cr cr2 rv" id="cr-1">
   <header class="cr-h"><span class="num">01</span><i class="ic" data-ic="bulb"></i><h4><span data-l="ar">بيحل مشكلة حقيقية</span><span data-l="en">Solves a real problem</span></h4></header>
   <div class="cv" aria-hidden="true"><span class="cv-cap"><span data-l="ar">من المشكلة للبيعة</span><span data-l="en">From problem to sale</span></span><div class="cv-flow"><span class="cv-em">😩</span><span data-l="ar">شعر القطط مالي الكنبة</span><span data-l="en">Cat hair all over the sofa</span></div><div class="cv-arr">▼</div><div class="cv-flow"><span class="cv-em">🧹</span><span data-l="ar">رولر بيشيله في ثواني</span><span data-l="en">A roller clears it in seconds</span></div><div class="cv-arr">▼</div><div class="cv-flow"><span class="cv-em">🤩</span><span data-l="ar">العميل بيشتري فورًا</span><span data-l="en">The customer buys right away</span></div></div>
