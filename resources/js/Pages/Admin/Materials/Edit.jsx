@@ -6,6 +6,91 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 
+function ThumbnailForm({ material }) {
+    const [file, setFile] = useState(null);
+    const [processing, setProcessing] = useState(false);
+    const [error, setError] = useState('');
+
+    const submit = (e) => {
+        e.preventDefault();
+        if (!file) return;
+
+        const formData = new FormData();
+        formData.append('file', file);
+
+        setProcessing(true);
+        setError('');
+        router.post(
+            route('admin.materials.thumbnail.store', material.id),
+            formData,
+            {
+                preserveScroll: true,
+                forceFormData: true,
+                onFinish: () => setProcessing(false),
+                onSuccess: () => setFile(null),
+                onError: (errors) => setError(errors.file ?? ''),
+            },
+        );
+    };
+
+    const remove = () => {
+        if (!confirm('تحذف صورة الغلاف؟')) return;
+        router.delete(route('admin.materials.thumbnail.destroy', material.id), {
+            preserveScroll: true,
+        });
+    };
+
+    return (
+        <div className="rounded-lg bg-white p-6 shadow dark:bg-gray-800">
+            <h3 className="mb-2 font-semibold text-gray-900 dark:text-white">
+                صورة الغلاف
+            </h3>
+            <p className="mb-4 text-sm text-gray-500">
+                صورة تدل على محتوى المادة بتظهر في كارت المادة وصفحتها —
+                بتجذب الطالب أكتر من مجرد عنوان. المقاس الأفضل تقريبًا
+                16:9.
+            </p>
+
+            {material.thumbnail_path ? (
+                <div className="flex items-center gap-4">
+                    <img
+                        src={`/storage/${material.thumbnail_path}`}
+                        alt=""
+                        className="h-20 w-36 rounded-md object-cover ring-1 ring-black/10"
+                    />
+                    <button
+                        onClick={remove}
+                        className="text-xs text-red-600 hover:underline"
+                    >
+                        حذف
+                    </button>
+                </div>
+            ) : (
+                <p className="text-sm text-gray-500">
+                    لسه مفيش صورة غلاف مرفوعة.
+                </p>
+            )}
+
+            <form onSubmit={submit} className="mt-4 flex items-end gap-2">
+                <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="block flex-1 text-sm text-gray-700 dark:text-gray-200"
+                    onChange={(e) => setFile(e.target.files[0] ?? null)}
+                />
+                <button
+                    type="submit"
+                    disabled={processing || !file}
+                    className="rounded-md border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-60 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+                >
+                    {processing ? 'جاري الرفع...' : 'رفع'}
+                </button>
+            </form>
+            {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+        </div>
+    );
+}
+
 function InteractiveHtmlForm({ material }) {
     const [file, setFile] = useState(null);
     const [processing, setProcessing] = useState(false);
@@ -313,6 +398,8 @@ export default function Edit({ material, categories, courses }) {
                             حفظ التعديلات
                         </PrimaryButton>
                     </form>
+
+                    <ThumbnailForm material={material} />
 
                     <InteractiveHtmlForm material={material} />
 

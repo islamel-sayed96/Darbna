@@ -14,7 +14,11 @@ class ReelController extends Controller
         if (! auth()->user()?->hasRole('admin')) {
             return Inertia::render('ComingSoon', [
                 'title' => 'ريلز',
-                'message' => 'بنجهز محتوى الريلز. تابعنا قريب!',
+                'message' => 'محتوى سريع وممتع في الطريق إليك.',
+                'points' => [
+                    'نصائح وأفكار في دقايق معدودة',
+                    'محتوى يتجدد باستمرار',
+                ],
             ]);
         }
 

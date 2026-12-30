@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\LearningPathController as AdminLearningPathContro
 use App\Http\Controllers\Admin\MaterialController as AdminMaterialController;
 use App\Http\Controllers\Admin\MaterialHtmlController as AdminMaterialHtmlController;
 use App\Http\Controllers\Admin\MaterialPageController as AdminMaterialPageController;
+use App\Http\Controllers\Admin\MaterialThumbnailController as AdminMaterialThumbnailController;
 use App\Http\Controllers\Admin\QuizController as AdminQuizController;
 use App\Http\Controllers\Admin\QuizQuestionController as AdminQuizQuestionController;
 use App\Http\Controllers\Admin\ReelController as AdminReelController;
@@ -144,6 +145,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
         Route::post('/materials/{material}/html', [AdminMaterialHtmlController::class, 'store'])->name('materials.html.store');
         Route::delete('/materials/{material}/html', [AdminMaterialHtmlController::class, 'destroy'])->name('materials.html.destroy');
+
+        Route::post('/materials/{material}/thumbnail', [AdminMaterialThumbnailController::class, 'store'])->name('materials.thumbnail.store');
+        Route::delete('/materials/{material}/thumbnail', [AdminMaterialThumbnailController::class, 'destroy'])->name('materials.thumbnail.destroy');
 
         Route::post('/materials/{material}/pages', [AdminMaterialPageController::class, 'store'])->name('material-pages.store');
         Route::put('/material-pages/{materialPage}', [AdminMaterialPageController::class, 'update'])->name('material-pages.update');

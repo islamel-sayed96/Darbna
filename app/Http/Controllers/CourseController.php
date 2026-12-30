@@ -13,10 +13,7 @@ class CourseController extends Controller
     public function index(Request $request): Response
     {
         if (! auth()->user()?->hasRole('admin')) {
-            return Inertia::render('ComingSoon', [
-                'title' => 'تصفح الكورسات',
-                'message' => 'بنجهز بيانات الكورسات عشان تبقى جاهزة للتصفح والشراء. تابعنا قريب!',
-            ]);
+            return $this->comingSoon();
         }
 
         $courses = Course::query()
@@ -39,10 +36,7 @@ class CourseController extends Controller
     public function show(Course $course): Response
     {
         if (! auth()->user()?->hasRole('admin')) {
-            return Inertia::render('ComingSoon', [
-                'title' => 'تصفح الكورسات',
-                'message' => 'بنجهز بيانات الكورسات عشان تبقى جاهزة للتصفح والشراء. تابعنا قريب!',
-            ]);
+            return $this->comingSoon();
         }
 
         abort_unless($course->status === 'published', 404);
@@ -58,6 +52,19 @@ class CourseController extends Controller
             'course' => $course,
             'isEnrolled' => $isEnrolled,
             'hasActiveSubscription' => $user ? $user->hasAccessToCourse($course) : false,
+        ]);
+    }
+
+    private function comingSoon(): Response
+    {
+        return Inertia::render('ComingSoon', [
+            'title' => 'تصفح الكورسات',
+            'message' => 'بنصمم تشكيلة كورسات تستاهل وقتك، بمحتوى عملي ومحاضرين حقيقيين. خليك معانا.',
+            'points' => [
+                'كورسات متخصصة من محاضرين حقيقيين',
+                'محتوى عملي خطوة بخطوة',
+                'متابعة تقدمك أول بأول',
+            ],
         ]);
     }
 }

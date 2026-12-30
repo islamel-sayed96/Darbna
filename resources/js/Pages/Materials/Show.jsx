@@ -1,3 +1,4 @@
+import MaterialCover from '@/Components/MaterialCover';
 import SiteLayout from '@/Layouts/SiteLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
@@ -84,7 +85,7 @@ export default function Show({ material, hasAccess }) {
                                     >
                                         {purchasing
                                             ? 'جاري التحويل للدفع...'
-                                            : 'اشترِ المادة الآن'}
+                                            : 'اشترك في المادة'}
                                     </button>
                                 )
                             )}
@@ -107,8 +108,8 @@ export default function Show({ material, hasAccess }) {
                             />
                         ) : (
                             <div className="flex h-64 items-center justify-center p-8 text-center text-sm text-gray-500">
-                                محتوى المادة مقفول — اشترِ المادة الأول عشان
-                                تقدر تشوفه.
+                                محتوى المادة مقفول — اشترك في المادة الأول
+                                عشان تقدر تشوفه.
                             </div>
                         )}
                     </div>
@@ -122,56 +123,60 @@ export default function Show({ material, hasAccess }) {
             <Head title={material.title} />
 
             <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
-                <div className="rounded-lg bg-white p-8 shadow dark:bg-gray-800">
-                    <p className="text-sm text-brand-600">
-                        {material.category?.name ?? 'عام'}
-                    </p>
-                    <h1 className="mt-1 text-3xl font-bold text-gray-900 dark:text-white">
-                        {material.title}
-                    </h1>
-                    {material.course && (
-                        <p className="mt-2 text-sm text-gray-500">
-                            ملحقة بكورس:{' '}
-                            <Link
-                                href={route(
-                                    'courses.show',
-                                    material.course.slug,
-                                )}
-                                className="text-brand-600 hover:underline"
-                            >
-                                {material.course.title}
-                            </Link>
+                <div className="overflow-hidden rounded-lg bg-white shadow dark:bg-gray-800">
+                    <MaterialCover material={material} className="h-56 w-full" />
+
+                    <div className="p-8">
+                        <p className="text-sm text-brand-600">
+                            {material.category?.name ?? 'عام'}
                         </p>
-                    )}
-
-                    <p className="mt-4 text-gray-700 dark:text-gray-300">
-                        {material.description}
-                    </p>
-
-                    <div className="mt-6 flex items-center gap-4">
-                        <span className="text-2xl font-bold text-brand-600">
-                            {isFree
-                                ? 'مجانية'
-                                : `${material.price} ${material.currency}`}
-                        </span>
-
-                        {hasAccess ? (
-                            <span className="rounded-md bg-green-100 px-4 py-2 text-sm font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-300">
-                                المادة مفتوحة ليك
-                            </span>
-                        ) : (
-                            !isFree && (
-                                <button
-                                    onClick={purchase}
-                                    disabled={purchasing}
-                                    className="rounded-md bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
+                        <h1 className="mt-1 text-3xl font-bold text-gray-900 dark:text-white">
+                            {material.title}
+                        </h1>
+                        {material.course && (
+                            <p className="mt-2 text-sm text-gray-500">
+                                ملحقة بكورس:{' '}
+                                <Link
+                                    href={route(
+                                        'courses.show',
+                                        material.course.slug,
+                                    )}
+                                    className="text-brand-600 hover:underline"
                                 >
-                                    {purchasing
-                                        ? 'جاري التحويل للدفع...'
-                                        : 'اشترِ المادة الآن'}
-                                </button>
-                            )
+                                    {material.course.title}
+                                </Link>
+                            </p>
                         )}
+
+                        <p className="mt-4 text-gray-700 dark:text-gray-300">
+                            {material.description}
+                        </p>
+
+                        <div className="mt-6 flex items-center gap-4">
+                            <span className="text-2xl font-bold text-brand-600">
+                                {isFree
+                                    ? 'مجانية'
+                                    : `${material.price} ${material.currency}`}
+                            </span>
+
+                            {hasAccess ? (
+                                <span className="rounded-md bg-green-100 px-4 py-2 text-sm font-semibold text-green-700 dark:bg-green-900/40 dark:text-green-300">
+                                    المادة مفتوحة ليك
+                                </span>
+                            ) : (
+                                !isFree && (
+                                    <button
+                                        onClick={purchase}
+                                        disabled={purchasing}
+                                        className="rounded-md bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
+                                    >
+                                        {purchasing
+                                            ? 'جاري التحويل للدفع...'
+                                            : 'اشترك في المادة'}
+                                    </button>
+                                )
+                            )}
+                        </div>
                     </div>
                 </div>
 

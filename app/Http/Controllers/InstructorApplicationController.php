@@ -15,7 +15,11 @@ class InstructorApplicationController extends Controller
         if (! auth()->user()?->hasRole('admin')) {
             return Inertia::render('ComingSoon', [
                 'title' => 'انضم كمحاضر',
-                'message' => 'الانضمام كمحاضر هيتفتح قريب. تابعنا!',
+                'message' => 'باب الانضمام كمحاضر هيتفتح قريب.',
+                'points' => [
+                    'شارك خبرتك مع طلاب حقيقيين',
+                    'أدوات بسيطة لإنشاء كورساتك',
+                ],
             ]);
         }
 

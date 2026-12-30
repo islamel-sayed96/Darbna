@@ -13,7 +13,11 @@ class PricingController extends Controller
         if (! auth()->user()?->hasRole('admin')) {
             return Inertia::render('ComingSoon', [
                 'title' => 'الاشتراكات',
-                'message' => 'بنجهز خطط الاشتراك. تابعنا قريب!',
+                'message' => 'بنجهز خطط اشتراك تناسب رحلتك التعليمية.',
+                'points' => [
+                    'خطط مرنة حسب احتياجك',
+                    'وصول متدرج يكبر مع تقدمك',
+                ],
             ]);
         }
 

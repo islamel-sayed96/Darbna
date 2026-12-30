@@ -61,7 +61,7 @@ class PurchaseController extends Controller
         $payable = $payment->payable;
         $routeName = $payable instanceof Material ? 'materials.show' : 'cycles.show';
 
-        return redirect()->route($routeName, $payable)->with('success', 'تم الشراء بنجاح! المحتوى مفتوح دلوقتي.');
+        return redirect()->route($routeName, $payable)->with('success', 'تم الاشتراك بنجاح! المحتوى مفتوح دلوقتي.');
     }
 
     public function cancel(Payment $payment): RedirectResponse
