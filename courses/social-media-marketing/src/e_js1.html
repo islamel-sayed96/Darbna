@@ -1,0 +1,174 @@
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='darbna-smm-v1';
+let S={pg:{},ab:{},read:{},read2:{},read3:{},read4:{},quiz:null,quiz2:null,quiz3:null,quiz4:null,cat:{},pro:{},posts:{},ck:{},polls:{},hw:null,hw2:null,hw3:null,hw4:null,asks:[],post:{n:1,ptype:''},flip:{},dev:'',acc:{},freq:{p:1,r:3,s:1},sg:{},lang:'ar'};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o);S.post=Object.assign({n:1,ptype:''},o.post||{});S.freq=Object.assign({p:1,r:3,s:1},o.freq||{});}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let LANG=S.lang==='en'?'en':'ar';
+const T=(ar,en)=>LANG==='en'?en:ar;
+const L=x=>Array.isArray(x)?(LANG==='en'?x[1]:x[0]):x;
+const ICON=n=>'<svg class="ic"><use href="#i-'+n+'"/></svg>';
+function md(s){return esc(s).replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g,'<a class="hl" href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/&amp;amp;/g,'&amp;');}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- i18n ---------- */
+function applyStatic(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-en]').forEach(el=>{if(el._ar==null)el._ar=el.innerHTML;el.innerHTML=LANG==='en'?md(el.dataset.en):el._ar;});
+  document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',b.dataset.lang===LANG);b.setAttribute('aria-pressed',b.dataset.lang===LANG);});}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(LANG===b.dataset.lang)return;LANG=b.dataset.lang;S.lang=LANG;save();applyStatic();renderAll();}));
+
+/* ---------- sections + progress ---------- */
+const SECS1=[['intro','flag','Introduction'],['create','edit','Create Page'],['design','img','Page Design'],['contact','phone','Contact Info'],['basic','info','Basic Info'],['legal','shield','Privacy & Legal'],['username','link','Username'],['about','file','About Section'],['content','spark','Content & Growth'],['trust','heart','Trust & Algorithm'],['metrics','chart','Metrics'],['launch','rocket','Launch']];
+const SECS2=[['recap','target','Recap & Goal'],['mbs','laptop','Meta Business Suite'],['map','layers','Post Creation Map'],['postto','send','Post To'],['media','img','Media'],['images','ruler','Images'],['seo','search','Image SEO'],['video','video','Video'],['content','pen','Content'],['hashtags','hash','Hashtags'],['publish','cal','Publishing'],['access','key','Page Access']];
+const SECS3=[['intro','ig','Instagram for Business'],['profile','user','Edit Profile & Username'],['bio','pen','The Perfect BIO'],['suggest','users','Account Suggestions'],['link','link','Link FB & Business'],['contact','phone','Contact Info'],['post','img','Post To & Media'],['video','video','Video'],['caption','edit','Caption · 115'],['hashtags','hash','Hashtags Strategy'],['location','pin','Location'],['publish','cal','Publishing & Frequency']];
+const SECS4=[['where','target','Where to run ads'],['campaign','rocket','Campaign vs Ads'],['structure','layers','Campaign Structure'],['builder','edit','Campaign Builder'],['variables','chart','Budget & Variables'],['portfolio','brief','Business Portfolio'],['settings','gear','Portfolio Settings'],['whatsapp','wa','WhatsApp Accounts'],['adaccount','key','Create Ad Account'],['currency','coin','Currency & Payment'],['industry','tag','Account per Industry'],['manager','rocket','Open Ads Manager']];
+const TOP={1:{secs:SECS1,read:'read',quiz:'quiz',hw:'hw',toc:'toc1',pre:'s-',quizId:'quiz1',taskId:'task1'},2:{secs:SECS2,read:'read2',quiz:'quiz2',hw:'hw2',toc:'toc2',pre:'p-',quizId:'quiz2',taskId:'task2'},3:{secs:SECS3,read:'read3',quiz:'quiz3',hw:'hw3',toc:'toc3',pre:'ig-',quizId:'quiz3',taskId:'task3'},4:{secs:SECS4,read:'read4',quiz:'quiz4',hw:'hw4',toc:'toc4',pre:'bp-',quizId:'quiz4',taskId:'task4'}};
+const VN={'facebook-page':1,'facebook-posts':2,'instagram':3,'business-portfolio':4},TN={1:'Facebook Page',2:'Facebook Posts',3:'Instagram',4:'Business Portfolio'};
+function renderToc(n){const t=TOP[n];$(t.toc).innerHTML='<h4>'+T('أقسام الـ Topic','Sections')+'</h4>'+t.secs.map(s=>'<a href="#'+t.pre+s[0]+'" data-s="'+s[0]+'"><span class="ti">'+ICON(s[1])+'</span><span class="tx">'+esc(s[2])+'</span><span class="ok">'+ICON('check')+'</span></a>').join('')+
+  '<a href="#'+t.quizId+'" data-s="quiz"><span class="ti">'+ICON('star')+'</span><span class="tx">Quiz</span><span class="ok">'+ICON('check')+'</span></a><a href="#'+t.taskId+'" data-s="task"><span class="ti">'+ICON('upload')+'</span><span class="tx">Task</span><span class="ok">'+ICON('check')+'</span></a>';}
+function passed(n){const q=S[TOP[n].quiz];return !!(q&&q.best/q.total>=0.6);}
+function prog(n){const t=TOP[n],r=S[t.read]||{};const k=t.secs.filter(s=>r[s[0]]).length+(passed(n)?1:0)+(S[t.hw]?1:0);return Math.round(k/(t.secs.length+2)*100);}
+function updateProgress(){[1,2,3,4].forEach(n=>{const p=prog(n),t=TOP[n];$('tBar'+n).style.width=p+'%';$('tPct'+n).textContent=p+'%';$('t'+n+'Bar').style.width=p+'%';$('t'+n+'Pct').textContent=p+'%';
+    document.querySelectorAll('#'+t.toc+' a').forEach(a=>{const k=a.dataset.s;a.classList.toggle('done',k==='quiz'?passed(n):k==='task'?!!S[t.hw]:!!(S[t.read]||{})[k]);});});
+  const all=Math.round((prog(1)+prog(2)+prog(3)+prog(4))/4);$('navRing').style.setProperty('--p',all);$('navPct').textContent=all+'%';}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const k=e.target.dataset.s,toc=e.target.closest('.topic').querySelector('.toc');
+  toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===k));const on=toc.querySelector('a.on');if(on&&window.innerWidth<=900)on.scrollIntoView({block:'nearest',inline:'center'});});},{rootMargin:'-30% 0px -60% 0px'});
+const endIo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const sec=e.target.closest('.sec'),n=VN[sec.closest('[data-view]').dataset.view]||1,k=sec.dataset.s,rk=TOP[n].read;S[rk]=S[rk]||{};if(!S[rk][k]){S[rk][k]=1;save();updateProgress();}});},{threshold:0});
+document.querySelectorAll('.sec[data-s]').forEach(s=>{io.observe(s);const m=document.createElement('span');m.setAttribute('aria-hidden','true');s.append(m);endIo.observe(m);});
+['quiz1','task1','quiz2','task2','quiz3','task3','quiz4','task4'].forEach(id=>{const el=$(id);el.dataset.s=id.slice(0,-1);io.observe(el);});
+const rvIo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIo.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>RM?el.classList.add('in'):rvIo.observe(el));
+
+/* ---------- routing ---------- */
+const VIEWS=['home','facebook-page','facebook-posts','instagram','business-portfolio'];let cur='';
+function route(){const h=decodeURIComponent(location.hash.slice(1));let v='home',anchor=null;
+  if(VIEWS.includes(h))v=h;else if(h&&document.getElementById(h)){const el=$(h);const vw=el.closest('.view');v=vw?vw.dataset.view:'home';anchor=el;}
+  const changed=v!==cur;cur=v;document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.view!==v);
+  const nv=(v==='home'&&h==='about-me')?'about':v;
+  document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===nv;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  document.title=v==='home'?'Social Media Marketing':v==='facebook-page'?'Facebook Page · Topic 01':v==='instagram'?'Instagram for Business · Topic 03':v==='business-portfolio'?'Meta Business Portfolio · Topic 04':'Facebook Posts · Topic 02';
+  document.querySelectorAll('.preview.open').forEach(p=>p.classList.remove('open'));
+  if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView());else if(changed||VIEWS.includes(h))window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){$(o.dataset.open).classList.add('open');return;}const c=e.target.closest('[data-close]');if(c)$(c.dataset.close).classList.remove('open');});
+
+/* ---------- hero ---------- */
+const GL=[['like','#0866FF'],['heart','#F33E58'],['wow','#F7B928'],['star','#7A3CFF']];
+function spawn(){const box=$('floaters');if(!box||cur!=='home'||document.hidden||box.childElementCount>10)return;const g=GL[Math.floor(Math.random()*GL.length)],d=document.createElement('span');d.className='fl';d.style.background=g[1];d.style.left=(10+Math.random()*80)+'%';d.style.setProperty('--x',(Math.random()*120-60)+'px');d.style.setProperty('--d',(3.5+Math.random()*2.5)+'s');d.innerHTML='<svg><use href="#g-'+g[0]+'"/></svg>';box.append(d);d.addEventListener('animationend',()=>d.remove());}
+if(!RM)setInterval(spawn,700);
+let liked=false;$('likeBtn').addEventListener('click',()=>{liked=!liked;$('likeBtn').classList.toggle('liked',liked);$('likeCnt').textContent=liked?'1,285':'1,284';if(liked&&!RM)for(let i=0;i<5;i++)setTimeout(spawn,i*120);});
+$('likeBtn').style.cursor='pointer';
+const cIo=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;cIo.unobserve(e.target);const el=e.target,to=+el.dataset.to;if(RM){el.textContent=to;return;}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});});
+
+/* ---------- lightbox ---------- */
+let lbList=[],lbI=0;
+function lbShow(){const im=lbList[lbI];$('lbImg').src=im.src;$('lbImg').alt=im.alt;$('lbCnt').textContent=(lbI+1)+' / '+lbList.length;$('lbPrev').hidden=$('lbNext').hidden=lbList.length<2;}
+document.addEventListener('click',e=>{const f=e.target.closest('[data-zoom]');if(!f)return;const sec=f.closest('.sec')||document;lbList=[...sec.querySelectorAll('[data-zoom] img')];lbI=lbList.indexOf(f.querySelector('img'));$('lb').hidden=false;lbShow();$('lbClose').focus();});
+$('lbClose').addEventListener('click',()=>$('lb').hidden=true);
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))$('lb').hidden=true;});
+$('lbPrev').addEventListener('click',()=>{lbI=(lbI-1+lbList.length)%lbList.length;lbShow();});
+$('lbNext').addEventListener('click',()=>{lbI=(lbI+1)%lbList.length;lbShow();});
+document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')$('lb').hidden=true;if(e.key==='ArrowRight')$((LANG==='ar'?'lbPrev':'lbNext')).click();if(e.key==='ArrowLeft')$((LANG==='ar'?'lbNext':'lbPrev')).click();});
+document.querySelectorAll('[data-zoom]').forEach(f=>{f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f.click();}});const c=document.createElement('figcaption');c.innerHTML=ICON('search')+'<span>Zoom</span>';f.append(c);});
+
+/* =================== TOPIC 1 =================== */
+const CATS=['','Clothing (Brand)','Restaurant','Education','Digital creator','Marketing agency','Beauty salon','Real estate','Personal coach','Shopping & retail','Lawyer & law firm','Medical & health'];
+let imgP=null,imgC=null; /* display-only: kept in memory, never saved or sent */
+const UN=v=>{const s=String(v||'');return{en:/^[A-Za-z0-9._]*$/.test(s)&&/[A-Za-z]/.test(s),sp:!/\s/.test(s),sc:/^[A-Za-z0-9]*$/.test(s),lo:s===s.toLowerCase(),len:s.length>=5&&s.length<=15,brand:(()=>{const n=String(S.pg.name||'').toLowerCase().replace(/[^a-z0-9]/g,'');return n.length>0&&n===s.toLowerCase();})()};};
+function unOK(v){const r=UN(v);return v&&r.en&&r.sp&&r.sc&&r.lo&&r.len;}
+const PHONE_OK=v=>/^\+\d[\d\s-]{6,}$/.test(String(v||'').trim());
+const FREE=/@(gmail|yahoo|hotmail|outlook|icloud|live)\./i;
+const EMAIL_OK=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'').trim());
+const EMAIL_PRO=v=>EMAIL_OK(v)&&!FREE.test(v);
+const CHECKS=[['Page Name',p=>!!(p.name||'').trim()],['Category',p=>!!p.cat],['Bio',p=>(p.bio||'').trim().length>=20],['Profile Picture',()=>!!imgP],['Cover Photo',()=>!!imgC],['Address',p=>!!(p.addr||'').trim()],
+ ['Phone + Country Code',p=>PHONE_OK(p.phone)],['Business Email',p=>EMAIL_PRO(p.email)],['Website',p=>!!(p.web||'').trim()],['Hours',p=>!!p.hours],['Username',p=>unOK(p.user)],['About',p=>(p.about||'').trim().length>=150]];
+function renderPhone(){const p=S.pg,name=(p.name||'').trim(),u=(p.user||'').trim(),ok=unOK(u);
+  const row=(ic,v,miss)=>'<div class="prow'+(v?'':' miss')+'"><i>'+ic+'</i><span>'+esc(v||miss)+'</span></div>';
+  $('scr').innerHTML='<div class="fbbar"><b>facebook</b><span><i></i><i></i></span></div>'+
+   '<div class="pcov" id="pcov">'+(imgC?'':'Cover Photo')+'</div><div class="pav" id="pav">'+(imgP?'':esc((name||'?').charAt(0).toUpperCase()))+'</div>'+
+   '<div class="pname">'+esc(name||'Your Page Name')+(ok?'<svg style="width:16px;height:16px"><use href="#g-verified"/></svg>':'')+'</div><div class="pcat">'+esc(p.cat||'Category')+'</div>'+
+   '<div class="purl'+(ok?'':' bad')+'">facebook.com/'+(ok?esc(u):'profile.php?id=61557280039917')+'</div>'+
+   '<div class="pbtns"><span>👍 Follow</span><span>💬 Message</span></div>'+
+   '<div class="pblk"><h5>Intro</h5>'+(p.bio?'<div style="text-align:center">'+esc(p.bio)+'</div>':'<div class="prow miss">Add a Bio</div>')+
+   row('🏷',p.cat?'Page · '+p.cat:'','Page · Category')+row('📍',p.addr,'Address')+row('📞',p.phone,'Phone')+row('✉️',p.email,'Email')+row('🔗',p.web,'Website')+row('🕘',p.hours,'Hours')+row('💲',p.price&&p.price!=='?'?'Price range · '+p.price:(p.price==='?'?'Price range · Unspecified':''),'Price range')+
+   (p.serv?row('🛎',p.serv,''):'')+(p.lang?row('🌐',p.lang,''):'')+
+   '</div>'+((p.about||'').trim()?'<div class="pblk"><h5>About</h5><div style="white-space:pre-line">'+esc(p.about.trim().slice(0,320))+(p.about.length>320?'…':'')+'</div></div>':'')+
+   ((p.imp||'').trim()?'<div class="pblk"><h5>Privacy &amp; Legal Info</h5><div style="white-space:pre-line">'+esc(p.imp.trim().slice(0,255))+'</div></div>':'')+'<div class="pblk"><h5>Posts</h5><div class="prow miss">Your first post ✍️</div></div><div style="height:16px"></div>';
+  if(imgC)$('pcov').style.backgroundImage='url("'+imgC+'")';if(imgP)$('pav').style.backgroundImage='url("'+imgP+'")';
+  const pct=Math.round(CHECKS.filter(c=>c[1](p)).length/CHECKS.length*100);
+  $('pgScore').textContent=pct+'%';$('pgBar').style.width=pct+'%';$('pvFabPct').textContent=pct+'%';
+  $('pgList').innerHTML=CHECKS.map(c=>'<li class="'+(c[1](p)?'ok':'')+'">'+esc(c[0])+'</li>').join('');}
+function renderImp(){if(!$('pg-imp'))return;const v=(S.pg.imp||'').trim(),n=v.length,nm=(S.pg.name||'').trim(),o=$('impOut');
+  $('impCount').textContent=n+' / 255';$('impCount').style.color=n>255?'var(--red)':'';
+  $('impPrev').textContent=v||'—';$('impPrev').className=v?'':'muted';const w=(S.pg.web||'').trim();$('impPriv').textContent=w?w.replace(/\/$/,'')+'/privacy':'—';
+  let c='mid',t;
+  if(!n)t=T('اكتب الـ Intro الإنجليزي المختصر لصفحتك، وشوفه بيظهر في الإعدادات.','Write your page\'s short English intro and watch it appear in the settings.');
+  else if(/[\u0600-\u06FF]/.test(v)){c='bad';t=T('الـ Impression بيتكتب بالإنجليزي.','The impression is written in English.');}
+  else if(n>255){c='bad';t=T('طويل! ده Intro مختصر مش الـ About كله، خليه تحت 255 حرف.','Too long! It\'s a short intro, not the whole About. Keep it under 255.');}
+  else if(n<40||v.split(/\s+/).length<7){t=T('قصير شوية، وضّح انتو مين وبتقدموا إيه ولمين.','A bit short: say who you are, what you offer and for whom.');}
+  else if(nm&&!v.toLowerCase().includes(nm.toLowerCase())){t=T('كويس! جرّب تذكر اسم البراند «'+nm+'» جوه الجملة.','Good! Try mentioning the brand name “'+nm+'” in it.');}
+  else{c='good';t=T('ممتاز ✓ مختصر وبالإنجليزي وبيعرّف بالبراند. حطه في Privacy & Legal Info ← Add Impression.','Great ✓ short, in English and introduces the brand. Paste it in Privacy & Legal Info → Add Impression.');}
+  o.className='verdict '+c;o.textContent=t;}
+function fillBuilder(){document.querySelectorAll('[data-pg]').forEach(i=>{i.value=S.pg[i.dataset.pg]||'';});counts();}
+function counts(){$('bioCount').textContent=(S.pg.bio||'').length+' / 255 · '+T('خليها جملة أو اتنين','keep it to one or two sentences');const a=(S.pg.about||'').trim().length;$('aboutCount').textContent=a+' '+T('حرف','characters')+(a<150?T(' · اكتب 150 حرف على الأقل',' · write at least 150'):' · ✓');}
+document.addEventListener('input',e=>{const i=e.target.closest('[data-pg]');if(!i)return;S.pg[i.dataset.pg]=i.value;save();counts();renderPhone();if(i.dataset.pg==='user'||i.dataset.pg==='name')renderUser();if(['phone','email','addr','web'].includes(i.dataset.pg))contactVerdict();if(i.dataset.pg==='name')renderComp();if(i.dataset.pg==='imp'||i.dataset.pg==='name'||i.dataset.pg==='web')renderImp();});
+document.addEventListener('change',e=>{const i=e.target.closest('select[data-pg]');if(!i)return;S.pg[i.dataset.pg]=i.value;save();renderPhone();});
+function shrink(file,max,cb){const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL('image/jpeg',.8),im);};im.onerror=()=>URL.revokeObjectURL(u);im.src=u;}
+$('up-prof').addEventListener('change',e=>{const f=e.target.files[0];if(f)shrink(f,320,d=>{imgP=d;renderPhone();});});
+$('up-cov').addEventListener('change',e=>{const f=e.target.files[0];if(f)shrink(f,900,d=>{imgC=d;renderPhone();});});
+function contactVerdict(){const p=S.pg,m=[];
+  if(p.phone)m.push(PHONE_OK(p.phone)?T('✓ الرقم فيه Country Code','✓ Number has the country code'):T('✗ الرقم لازم يبدأ بـ Country Code زي +971 أو +20','✗ Start with the country code, e.g. +971 or +20'));
+  if(p.email)m.push(!EMAIL_OK(p.email)?T('✗ الإيميل مكتوب غلط','✗ Email looks wrong'):(EMAIL_PRO(p.email)?T('✓ Business Email على دومين البراند','✓ Business email on your brand domain'):T('✗ Gmail/Yahoo مش احترافي؛ استخدم info@yourbrand.com','✗ Gmail/Yahoo isn\'t professional — use info@yourbrand.com')));
+  if(p.addr&&/online\s*store/i.test(p.addr))m.push(T('✓ Online Store: كتبت ONLINE STORE','✓ Online store: you wrote ONLINE STORE'));
+  const o=$('contactOut');o.textContent=m.join(' · ')||T('املا البيانات وأنا هقولك احترافية ولا لأ.','Fill the fields and I\'ll tell you if they\'re professional.');o.className='verdict '+(m.some(x=>x[0]==='✗')?'bad':(m.length?'good':'mid'));}
+
+const CG=[[['مطعم كشري في وسط البلد','A koshary restaurant downtown'],'Restaurant'],[['براند تيشيرتات بيبيع أونلاين','A T-shirt brand selling online'],'Clothing (Brand)'],[['أكاديمية كورسات برمجة','A coding courses academy'],'Education'],[['مكتب محاماة','A law office'],'Lawyer & law firm'],[['صالون تجميل حريمي','A women\'s beauty salon'],'Beauty salon'],[['مدرّب جيم أونلاين','An online gym coach'],'Personal coach']];
+function renderCat(){$('pg-cat').innerHTML=CATS.map(c=>'<option value="'+esc(c)+'">'+(c||T('— اختار —','— choose —'))+'</option>').join('');$('pg-cat').value=S.pg.cat||'';
+  $('catGame').innerHTML=CG.map((c,i)=>'<div class="pk" data-i="'+i+'"><p>'+esc(L(c[0]))+'</p><select aria-label="'+esc(L(c[0]))+'">'+CATS.map(x=>'<option value="'+esc(x)+'"'+((S.cat[i]||'')===x?' selected':'')+'>'+(x||T('اختار…','Choose…'))+'</option>').join('')+'</select><div class="m"></div></div>').join('');$('catOut').textContent='';}
+$('catGame').addEventListener('change',e=>{const s=e.target.closest('select');if(s){S.cat[s.closest('.pk').dataset.i]=s.value;save();}});
+$('catCheck').addEventListener('click',()=>{let ok=0;document.querySelectorAll('#catGame .pk').forEach(d=>{const i=+d.dataset.i,g=S.cat[i]===CG[i][1];if(g)ok++;d.classList.toggle('right',g);d.classList.toggle('wrong',!g);d.querySelector('.m').textContent=g?'✓':T('الأنسب: ','Best: ')+CG[i][1];});
+  const o=$('catOut');o.className='score '+(ok>=5?'pass':'fail');o.textContent=ok+' / '+CG.length+(ok===CG.length?' 🎯':'');});
+
+const PRO=[['info@framezone.com','y',['إيميل على دومين البراند.','Email on the brand domain.']],['zomiezone2025@gmail.com','n',['Gmail شخصي، مش احترافي.','Personal Gmail — not professional.']],['+971 50 123 4567','y',['فيه Country Code.','Has the country code.']],['0501234567','n',['من غير Country Code، العميل برّه البلد مش هيعرف يتصل.','No country code — customers abroad can\'t call.']],['facebook.com/zomiezone','y',['Username نضيف وسهل يتحفظ.','Clean, memorable username.']],['facebook.com/profile.php?id=61557…','n',['لسه ID، محتاج Username.','Still an ID — needs a username.']],['Zomie Zone 🔥🔥 Best Shop','n',['اسم الصفحة = اسم البراند بس.','Page name should be the brand name only.']],['Zomie Zone','y',['اسم البراند بالظبط.','Exactly the brand name.']]];
+function renderPro(){$('proGame').innerHTML=PRO.map((p,i)=>'<div class="yn-row" data-i="'+i+'"><code>'+esc(p[0])+'</code><button type="button" data-v="y">✓ Professional</button><button type="button" data-v="n">✗ '+T('مش احترافي','Not professional')+'</button><span class="why" hidden></span></div>').join('');syncYN('proGame',S.pro);$('proOut').textContent='';}
+function syncYN(id,st){document.querySelectorAll('#'+id+' .yn-row').forEach(r=>r.querySelectorAll('button').forEach(b=>{const on=st[r.dataset.i]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}));}
+function ynGame(id,st,data,outId,pass){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.yn-row');st[r.dataset.i]=b.dataset.v;save();r.classList.remove('right','wrong');syncYN(id,st);});
+  return ()=>{let ok=0;document.querySelectorAll('#'+id+' .yn-row').forEach(r=>{const i=+r.dataset.i,g=st[i]===data[i][1];if(g)ok++;r.classList.toggle('right',g);r.classList.toggle('wrong',!g);const w=r.querySelector('.why');w.hidden=false;w.textContent=L(data[i][2]);});
+    const o=$(outId);o.className='score '+(ok>=pass?'pass':'fail');o.textContent=ok+' / '+data.length;};}
+$('proCheck').addEventListener('click',ynGame('proGame',S.pro,PRO,'proOut',7));
+
+function renderUser(){const u=S.pg.user||'',r=UN(u);
+  const R=[['en',['بالإنجليزي','English letters']],['sp',['من غير مسافات','No spaces']],['sc',['No Special Characters','No special characters']],['lo',['Small letters','Small letters']],['len',['من 5 لـ 15 حرف ('+u.length+')','5–15 characters ('+u.length+')']],['brand',['نفس اسم الصفحة','Same as the page name']]];
+  $('userRules').innerHTML=R.map(x=>'<li class="'+(u?(r[x[0]]?'ok':'no'):'')+'"><b>'+(u?(r[x[0]]?'✓':'✗'):'•')+'</b>'+esc(L(x[1]))+'</li>').join('');
+  const ok=unOK(u);$('userUrl').className='url'+(ok?' ok':'');$('userUrl').innerHTML=ok?'facebook.com/<b>'+esc(u)+'</b>':'facebook.com/profile.php?id=<b>61557280039917</b>';}
+
+function renderPrompt(){const a=S.ab,v=k=>(a[k]||'').trim();
+  const t='Write a long, professional "About" description for a '+(v('type')||'digital marketing agency')+' called "'+((S.pg.name||'').trim()||'ALBYAN')+'" that provides '+(v('offer')||'digital marketing courses')+'.\nInclude: History ('+(v('hist')||'when and where it started')+'), Vision ('+(v('vis')||'where it wants to be')+'), Mission ('+(v('mis')||'what it does for customers')+'), Values ('+(v('val')||'its principles')+') and a short Contacts line.\nStart with a 2-sentence summary I can use as the page impression. Then write the full description in English, leave two empty lines, and add the same description in Arabic.';
+  $('abPrompt').textContent=t;return t;}
+document.querySelectorAll('[data-ab]').forEach(i=>{i.value=S.ab[i.dataset.ab]||'';i.addEventListener('input',()=>{S.ab[i.dataset.ab]=i.value;save();renderPrompt();});});
+async function copyText(t,msgId){const m=$(msgId);try{await navigator.clipboard.writeText(t);m.textContent=T('اتنسخ ✓','Copied ✓');m.className='msg ok';}catch(e){m.textContent=T('النسخ مش متاح هنا؛ ظلّل النص وانسخه بإيدك.','Copy isn\'t available here — select the text and copy it.');m.className='msg err';}}
+$('abCopy').addEventListener('click',()=>copyText(renderPrompt(),'abMsg'));
+
+const PG=[[{t:['🎉 خصم 20٪ على كل التيشيرتات لحد الخميس.\nالمقاسات من S لـ XXL · الشحن لكل المحافظات.\nاطلب من الرسايل 👇','🎉 20% off all T-shirts until Thursday.\nSizes S to XXL · shipping to every city.\nOrder via messages 👇']},{t:['أهلا بيكم يا جماعة في صفحتنا الجديدة اللي إحنا فرحانين بيها جدا جدا وعندنا حاجات كتير حلوة هتعجبكم وأسعار كويسة وعروض وحاجات كتير ابقوا تابعونا وشيروا الصفحة…','Hello everyone and welcome to our new page that we are so so happy about and we have lots of nice things you will love and good prices and offers and lots more so follow us and share the page…']},0,['الأول: فكرة واحدة واضحة، قصير، وفيه معلومة مفيدة وخطوة جاية.','The first: one clear idea, short, useful info and a next step.']],
+ [{t:['3 غلطات بتبوّظ صورة المنتج على الموبايل:\n1. الإضاءة من ورا\n2. الخلفية زحمة\n3. الصورة مش في النص\nاحفظ البوست ده 📌','3 mistakes that ruin product photos on mobile:\n1. Backlight\n2. Busy background\n3. Off-centre subject\nSave this post 📌']},{t:['نحن الأفضل. نحن الأفضل. نحن الأفضل.\nتابعونا.','We are the best. We are the best. We are the best.\nFollow us.']},0,['الأول: مفيد للعميل حتى لو مشتراش، فبيتحفظ ويتشير.','The first: useful even if they don\'t buy — so it gets saved and shared.']],
+ [{t:['الكورس الجديد هيبدأ قريب إن شاء الله، تفاصيل كتير جاية، وخلّيكوا متابعين عشان هنقول كل حاجة بعدين.','The new course starts soon, lots of details coming, stay tuned because we will tell you everything later.']},{t:['📚 كورس Facebook Ads يبدأ السبت 10 مساءً\n4 محاضرات أونلاين · 1500 جنيه\nاحجز مكانك من الرسايل','📚 Facebook Ads course starts Saturday 10 PM\n4 online sessions · EGP 1,500\nBook your seat via messages']},1,['التاني: المعلومة كاملة (إمتى، بكام، أعمل إيه) في سطور قليلة.','The second: complete info (when, price, what to do) in a few lines.']]];
+function renderPosts(){$('postGame').innerHTML=PG.map((g,i)=>'<div><div class="pair">'+[0,1].map(j=>{const st=S.posts[i]==null?'':(j===g[2]?' right':(S.posts[i]===j?' wrong':''));return '<button type="button" class="fbpost'+st+'" data-i="'+i+'" data-j="'+j+'"><span class="hd"><i></i><span>Zomie Zone<small>Just now · 🌍</small></span></span><p>'+esc(L(g[j].t))+'</p></button>';}).join('')+'</div>'+(S.posts[i]!=null?'<p class="pair-why">'+(S.posts[i]===g[2]?'✓ ':'✗ ')+esc(L(g[3]))+'</p>':'')+'</div>').join('');
+  const n=Object.keys(S.posts).length,ok=PG.filter((g,i)=>S.posts[i]===g[2]).length;$('postOut').textContent=n?ok+' / '+PG.length:'';$('postOut').className='score '+(ok===n?'pass':'fail');}
+$('postGame').addEventListener('click',e=>{const b=e.target.closest('.fbpost');if(!b)return;S.posts[b.dataset.i]=+b.dataset.j;save();renderPosts();});
+
+function calcM(){const r=Math.max(0,+$('m-reach').value||0),im=Math.max(0,+$('m-imp').value||0),en=Math.max(0,+$('m-eng').value||0),o=$('mOut');
+  if(!r){$('o-er').textContent='—';$('o-fq').textContent='—';$('o-pk').textContent='—';o.className='verdict mid';o.textContent=T('اكتب الـ Reach الأول.','Enter the Reach first.');return;}
+  const er=en/r*100,fq=im/r;$('o-er').textContent=er.toFixed(1)+'%';$('o-fq').textContent=fq.toFixed(1);
+  if(im<r){$('o-pk').textContent='⚠️';o.className='verdict bad';o.textContent=T('الـ Impressions مينفعش تبقى أقل من الـ Reach: كل شخص وصله المحتوى شافه مرة على الأقل.','Impressions can\'t be lower than Reach: everyone reached saw it at least once.');return;}
+  $('o-pk').textContent=er>=5?'🔥':er>=1?'👍':'😐';o.className='verdict '+(er>=5?'good':er>=1?'mid':'bad');
+  o.textContent=(er>=5?T('تفاعل قوي: المحتوى ده لمس الناس، كرر الفكرة.','Strong engagement — this content resonated, repeat the idea.'):er>=1?T('تفاعل معقول: جرّب Hook أقوى أو سؤال للجمهور.','Decent engagement — try a stronger hook or ask a question.'):T('التفاعل ضعيف: راجع الفكرة والصورة وأول سطر.','Weak engagement — review the idea, the image and the first line.'))+(fq>3?T(' والـ Frequency عالية: وسّع الجمهور.',' Frequency is high — widen the audience.'):'');}
+['m-reach','m-imp','m-eng'].forEach(i=>$(i).addEventListener('input',calcM));
+
+const CK=[['اسم الصفحة = اسم البراند','Page name = brand name'],['Category مناسب','Right category'],['Bio قصير وواضح','Short, clear bio'],['Logo واضح كـ Profile Picture','Clear logo as profile picture'],['Cover بيقول انت بتقدّم إيه','Cover says what you offer'],['Address أو ONLINE STORE + ZIP CODE','Address or ONLINE STORE + ZIP CODE'],['Phone بـ Country Code','Phone with country code'],['Business Email + Website + Social Links','Business email + website + social links'],['Hours و Services و Languages','Hours, services, languages'],['Privacy & Legal Info + Add Impression','Privacy & Legal Info + Add Impression'],['Username موحّد (اتأكدت منه على BrandSnag)','Unified username (checked on BrandSnag)'],['About: English ثم عربي','About: English, then Arabic'],['Invite Friends + أول Posts','Invite friends + first posts']];
+function renderCK(){$('checklist').innerHTML=CK.map((c,i)=>'<li><label><input type="checkbox" data-ck="'+i+'"'+(S.ck[i]?' checked':'')+'> <span>'+esc(L(c))+'</span></label></li>').join('');ckBar();}
+function ckBar(){$('ckBar').style.width=(Object.values(S.ck).filter(Boolean).length/CK.length*100)+'%';}
+$('checklist').addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;S.ck[c.dataset.ck]=c.checked;save();ckBar();});

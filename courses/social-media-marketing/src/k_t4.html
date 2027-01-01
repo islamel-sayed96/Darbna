@@ -1,0 +1,300 @@
+<!-- ======================== TOPIC 4 ======================== -->
+<div class="wrap view" data-view="business-portfolio" hidden>
+<div class="topic">
+  <nav class="toc" aria-label="Sections" id="toc4"></nav>
+
+  <main class="lesson">
+    <div class="cover bpc">
+      <div>
+        <span class="chip"><svg class="ic"><use href="#i-brief"/></svg>Topic 04</span>
+        <h1>Meta Business Portfolio<br><span style="font-weight:400;opacity:.9">Campaign Structure &amp; Ad Accounts</span></h1>
+        <p data-en="Before any ad: understand how a campaign is built, found your company inside Meta (Business Portfolio), create an ad account with the right currency, and open Ads Manager. As you learn, build your campaign and watch its tree grow beside you.">قبل أي إعلان: هنفهم الحملة الإعلانية متقسمة إزاي، ونأسس شركتك جوه Meta (الـ Business Portfolio)، ونعمل Ad Account بالعملة الصح، ونفتح Ads Manager. وانت بتتعلم، ابني الكامبين بتاعتك وشوف شجرتها بتكبر جنبك.</p>
+        <div class="cprog"><span>Progress</span><div class="bar"><i id="tBar4"></i></div><span class="lat" id="tPct4">0%</span></div>
+      </div>
+      <div class="bpart" aria-hidden="true">
+        <div class="ba-top"><svg class="ic"><use href="#i-brief"/></svg></div>
+        <div class="ba-row">
+          <div class="ba-n"><span><svg class="ic"><use href="#i-fb"/></svg></span><span><svg class="ic"><use href="#i-ig"/></svg></span><span><svg class="ic"><use href="#i-wa"/></svg></span></div>
+          <div class="ba-n m"><span><svg class="ic"><use href="#i-key"/></svg></span><span><svg class="ic"><use href="#i-rocket"/></svg></span></div>
+          <div class="ba-n"><span><svg class="ic"><use href="#i-users"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1 -->
+    <section class="sec rv" id="bp-where" data-s="where">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-target"/></svg></span><div><span class="k">01 · Start here</span><h2 data-en="Where do you create a paid campaign?">بتعمل الحملة الممولة منين؟</h2></div></div>
+      <p class="lead" data-en="Want to sponsor something or run a paid campaign — where do you go? On the page we created together you'll find a **Create ads** button, and under any post a **Boost / Create ads** button too.">لو حابب تعمل Sponsor أو حملة إعلانية ممولة… بتروح فين؟ في الصفحة اللي أنشأناها سوا هتلاقي زرار <b class="lat">Create ads</b>، وتحت أي بوست برضه هتلاقي <b class="lat">Boost / Create ads</b>.</p>
+      <div class="where3">
+        <div class="wh no"><div class="wh-m"><span class="wh-pg"><i></i><i></i><i></i></span><span class="wh-b">Create ads</span></div><b data-en="Page button">زرار الصفحة</b><small data-en="Quick, but no advanced options.">سريع، بس مفيهوش Advanced options.</small></div>
+        <div class="wh no"><div class="wh-m"><span class="wh-post"><i></i><i></i></span><span class="wh-b">Boost post</span></div><b data-en="Under a post">تحت البوست</b><small data-en="Same limits: few controls.">نفس المشكلة: تحكم قليل.</small></div>
+        <div class="wh yes"><div class="wh-m"><span class="wh-am"><i></i><i></i><i></i><i></i></span><span class="wh-b">Ads Manager</span></div><b>Ads Manager</b><small data-en="Every advanced option — this is where we work.">كل الـ Advanced options… وده اللي هنشتغل منه.</small></div>
+      </div>
+      <div class="tool">
+        <h3><span class="tg">Quick check</span><span data-en="Where will you build your campaign?">هتعمل الكامبين بتاعتك منين؟</span></h3>
+        <div class="poll" id="whPick"></div>
+        <div class="verdict mid" id="whOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="sec rv" id="bp-campaign" data-s="campaign">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-rocket"/></svg></span><div><span class="k">02 · Mindset</span><h2>Campaign vs Ads</h2></div></div>
+      <p class="lead" data-en="An important idea to put in your mindset: **there's no such thing as “paid ads” — we build ad campaigns.** The ad is only the final message the customer sees.">مصطلح مهم جدًا تحطه في الـ Mindset بتاعتك: <b>مفيش حاجة اسمها إعلانات ممولة… احنا بنعمل حملات إعلانية.</b> الإعلان هو بس الرسالة النهائية اللي العميل بيشوفها.</p>
+      <div class="media">
+        <div class="bill" aria-hidden="true">
+          <div class="bl-c"><span class="bl-t">Campaign</span>
+            <div class="bl-chips"><span><svg class="ic"><use href="#i-target"/></svg>Objective</span><span><svg class="ic"><use href="#i-cal"/></svg>Schedule</span><span><svg class="ic"><use href="#i-coin"/></svg>Budget</span><span><svg class="ic"><use href="#i-users"/></svg>Ad sets</span></div>
+            <div class="bl-board"><div class="bl-ad"><i></i><b></b><s></s></div><div class="bl-leg"><i></i><i></i></div></div>
+            <div class="bl-road"></div>
+            <div class="bl-more"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="col">
+          <h3 data-en="The billboard example">مثال البانر على الكوبري</h3>
+          <p data-en="Driving over a bridge you see a huge billboard with an amazing design and say “wow, nice ad”. That's the **final message** that reached you as a customer — but to reach you, it was **one part of an ad campaign**.">وانت معدّي على كوبري هتلاقي بانر طويل عريض، تصميمه تحفة… فتقول: الله، حلو الإعلان ده! لأن دي <b>الرسالة النهائية</b> اللي وصلتلك كعميل. لكن الإعلان ده عشان يوصلك كان <b>جزء من حملة إعلانية</b>.</p>
+          <ul class="pts">
+            <li data-en="The ad is a drop in the sea of the campaign.">الإعلان نقطة في بحر الحملة الإعلانية.</li>
+            <li data-en="One campaign can hold **more than one ad**.">الحملة الواحدة ممكن يبقى فيها <b>أكتر من إعلان</b>.</li>
+            <li data-en="Each ad has a **schedule and a budget** tied to the campaign.">كل إعلان ليه <b>Schedule وBudget</b> مرتبطين بالحملة.</li>
+            <li data-en="All your work and effort revolves around the **campaign**.">كل شغلك ومجهودك بيدور حوالين الـ <b>Campaign</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="sec rv" id="bp-structure" data-s="structure">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-layers"/></svg></span><div><span class="k">03 · The core</span><h2>Campaign Structure</h2></div></div>
+      <p class="lead" data-en="Every ad campaign is split into **3 levels**. Picture it with me:">أي حملة إعلانية بتكون متقسمة على <b>3 مستويات</b>… تعالى نرسمها في خيالنا:</p>
+      <div class="ctr" aria-hidden="true">
+        <div class="ctr-l c1"><span class="ctr-n">1</span><b>Campaign</b><small>Objective</small></div>
+        <div class="ctr-k"><i></i><i></i></div>
+        <div class="ctr-row"><div class="ctr-l c2"><span class="ctr-n">2</span><b>Ad set</b><small>🇪🇬 Egypt</small></div><div class="ctr-l c2"><span class="ctr-n">2</span><b>Ad set</b><small>🇦🇪 UAE</small></div></div>
+        <div class="ctr-k four"><i></i><i></i><i></i><i></i></div>
+        <div class="ctr-row four"><div class="ctr-l c3"><svg class="ic"><use href="#i-img"/></svg><b>Ad</b></div><div class="ctr-l c3"><svg class="ic"><use href="#i-video"/></svg><b>Ad</b></div><div class="ctr-l c3"><svg class="ic"><use href="#i-img"/></svg><b>Ad</b></div><div class="ctr-l c3"><svg class="ic"><use href="#i-video"/></svg><b>Ad</b></div></div>
+      </div>
+      <div class="grid3">
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-target"/></svg></span>1 · Objective</h4><p data-en="Can one campaign achieve more than one goal? **No.** I go to make a campaign to do one specific thing — e.g. sales → the objective is **Sales**.">هل الحملة تقدر تحقق أكتر من هدف؟ <b>لأ.</b> أنا رايح أعمل Campaign عشان حاجة معينة… مثلًا مبيعات، يبقى الهدف <b class="lat">Sales</b>.</p></div>
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-users"/></svg></span>2 · Ad sets</h4><p data-en="Inside one campaign you can have **several ad sets (segments)**: one targets Egypt, another targets the UAE. Totally allowed.">جوه الحملة الواحدة ينفع يبقى فيه <b>أكتر من Ad set (Segment)</b>: واحدة بتستهدف مصر، والتانية بتستهدف الإمارات. متاح عادي.</p></div>
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-img"/></svg></span>3 · Ads</h4><p data-en="Each segment gets an ad — and not just one: someone who loves images sees the image ad, someone who loves video sees the video ad.">كل Segment ليها إعلان… ومش إعلان واحد برضه: اللي بيحب الصور يطلعله إعلان الصورة، واللي بيحب الفيديو يطلعله إعلان الفيديو.</p></div>
+      </div>
+      <div class="tip red"><b><svg class="ic"><use href="#i-alert"/></svg><span data-en="The most dangerous thing">أخطر حاجة في حق نفسك</span></b><p data-en="Targeting **only one segment**. Your marketing plan should hold more than one segment — and each one gets a **different message**, in its own language and its own currency.">إنك تحدد <b>استهداف واحد بس</b>. الـ Marketing Plan بتاعتك المفروض يكون فيها أكتر من Segment… وكل واحدة ليها <b>رسالة مختلفة</b> بلغتها وبعملتها.</p></div>
+      <div class="tool">
+        <h3><span class="tg">Game</span><span data-en="Which level does it belong to?">ده في أنهي مستوى؟</span></h3>
+        <p class="hint" data-en="Pick Campaign, Ad set or Ad for each item.">اختار Campaign أو Ad set أو Ad لكل جملة.</p>
+        <div class="lvg" id="lvGame"></div>
+        <div class="verdict mid" id="lvOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="sec rv" id="bp-builder" data-s="builder">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-edit"/></svg></span><div><span class="k">04 · Build it</span><h2>Campaign Builder</h2></div></div>
+      <p class="lead" data-en="First set **one objective** for the campaign, then choose **more than one segment**, and give each segment its message and its ads. Watch the tree beside you.">أول حاجة تعمل هدف للحملة، وبعدين تختار <b>أكتر من Segment</b>، وكل Segment تحطلها رسالتها وإعلاناتها. وبص على الشجرة اللي جنبك.</p>
+      <div class="tool">
+        <h3><span class="tg">Live</span><span data-en="Build your campaign">ابني الكامبين بتاعتك</span></h3>
+        <div class="lbl">1 · Objective <small class="muted" data-en="(one only)">(هدف واحد بس)</small></div>
+        <div class="objs" id="bObj"></div>
+        <div class="lbl">2 · Ad sets</div>
+        <div class="asets" id="bSets"></div>
+        <div class="btns"><button type="button" class="btn sm" id="bAdd"><svg class="ic"><use href="#i-users"/></svg><span data-en="Add an ad set">ضيف Ad set</span></button><button type="button" class="btn sm" id="bReset"><svg class="ic"><use href="#i-swap"/></svg><span data-en="Start over">ابدأ من الأول</span></button></div>
+        <div class="lbl">3 · Budget</div>
+        <div class="grid2">
+          <div class="fld"><label for="bBud" data-en="Total budget">إجمالي الميزانية</label><input id="bBud" type="number" min="0" step="100" dir="ltr"></div>
+          <div class="fld"><label for="bDays" data-en="Days">عدد الأيام</label><input id="bDays" type="number" min="1" max="90" dir="ltr"></div>
+        </div>
+        <div class="bsum" id="bSum"></div>
+        <div class="verdict mid" id="bOut" aria-live="polite"></div>
+      </div>
+      <div class="tip blue"><b><svg class="ic"><use href="#i-bulb"/></svg><span data-en="Works on any platform">التقسيمة دي تنفع في أي منصة</span></b><p data-en="Some countries don't use certain platforms — but with the same structure (Objective → Ad sets → Ads) you can work on more than one platform.">فيه دول مش بتستخدم منصات معينة… بس بنفس التقسيمة (Objective ← Ad sets ← Ads) تقدر تشتغل على أكتر من Platform.</p></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="sec rv" id="bp-variables" data-s="variables">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-chart"/></svg></span><div><span class="k">05 · Budget &amp; Variables</span><h2 data-en="Where does the highest return come from?">أعلى مردود بييجي منين؟</h2></div></div>
+      <p class="lead" data-en="Say I sponsor with **10,000 EGP for 10 days**. I want the highest possible return from that money — and it comes from **variables**: the many segments and ads I created. Who guarantees the ad works in Saudi? It might not — but it might work in Egypt.">مثلًا هعمل Sponsor بـ <b class="lat">10,000 EGP لمدة 10 أيام</b>. عايز أطلع منهم أعلى مردود ممكن… وده بييجي بالـ <b>Variables</b>: المتغيرات الكتير اللي عملتها. إيش ضمنّي إن الإعلان هيجيب في السعودية؟ ممكن ميجيبش… بس يجيب في مصر.</p>
+      <div class="tool">
+        <h3><span class="tg">Simulator</span><span data-en="Run a test, then let the winners take the budget">شغّل تجربة… وبعدين خلّي الفايز ياخد الميزانية</span></h3>
+        <div class="sim" id="simBox"></div>
+        <div class="btns"><button type="button" class="btn pri" id="simRun"><svg class="ic"><use href="#i-play"/></svg><span data-en="Run 3-day test">شغّل تجربة 3 أيام</span></button><button type="button" class="btn" id="simShift" disabled><svg class="ic"><use href="#i-swap"/></svg><span data-en="Shift budget to winners">حوّل الميزانية للفايزين</span></button></div>
+        <div class="verdict mid" id="simOut" aria-live="polite"></div>
+      </div>
+      <div class="media">
+        <div class="col">
+          <h3 data-en="Too many segments for you?">الـ Segments كتير عليك؟</h3>
+          <p data-en="No problem — focus on **one country**, e.g. Egypt, and ask: who cares about you more — **Cairo, Alexandria, or other governorates**? You don't have to target all of Egypt.">مفيش مشكلة، ركّز على <b>دولة واحدة</b> ولتكن مصر، واسأل: مين بيهتم بيك أكتر؟ <b>القاهرة ولا الإسكندرية ولا محافظات تانية؟</b> مش لازم تستهدف مصر كلها.</p>
+        </div>
+        <div class="focus" aria-hidden="true">
+          <div class="fc-c">🇪🇬 Egypt</div>
+          <div class="fc-k"><i></i><i></i><i></i></div>
+          <div class="fc-r"><span>Cairo</span><span>Alexandria</span><span>Governorates</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="sec rv" id="bp-portfolio" data-s="portfolio">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-brief"/></svg></span><div><span class="k">06 · Your company inside Meta</span><h2>Meta Business Portfolio</h2></div></div>
+      <p class="lead" data-en="Where do you do all this? You opened the Facebook page and found nothing. You need to knock on Meta's door and say: “I want to do business.” → **Meta Business Portfolio** is the company you found inside Meta — and from it you run every campaign.">طب أعمل الكلام ده كله فين؟ فتحت صفحة الفيس وملقتش حاجة! محتاج تخبط على باب Meta وتقولها: «أنا عايز أعمل بيزنس». ← <b class="lat">Meta Business Portfolio</b> هي الشركة اللي بتأسسها جوه Meta… ومنها بتعمل كل الحملات الإعلانية.</p>
+      <div class="org" aria-hidden="true">
+        <div class="og-top"><svg class="ic"><use href="#i-brief"/></svg><b>Business Portfolio</b></div>
+        <div class="og-k"><i></i><i></i><i></i></div>
+        <div class="og-row">
+          <div class="og-d s"><b>Sales</b><div class="og-c"><span><svg class="ic"><use href="#i-fb"/></svg>Page</span><span><svg class="ic"><use href="#i-ig"/></svg>IG</span><span><svg class="ic"><use href="#i-wa"/></svg>WA</span></div></div>
+          <div class="og-d m"><b>Marketing</b><div class="og-c v"><span><svg class="ic"><use href="#i-key"/></svg>Ad accounts</span><span><svg class="ic"><use href="#i-rocket"/></svg>Ads Manager</span></div></div>
+          <div class="og-d h"><b>HR</b><div class="og-c"><span><svg class="ic"><use href="#i-users"/></svg>People</span></div></div>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-tag"/></svg></span>Sales</h4><p data-en="The most famous department: the selling tools you appear with in front of customers — **Facebook, Instagram, WhatsApp**. They see you, so they can buy from you.">أشهر قسم في أي شركة: الأدوات البيعية اللي بتظهر بيها قدام العملاء… <b class="lat">Facebook · Instagram · WhatsApp</b>. يشوفوك فيقدروا يشتروا منك.</p></div>
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-rocket"/></svg></span>Marketing</h4><p data-en="Where you build your campaigns: **Ad accounts**, then **Ads Manager** (the ad manager). To make a campaign: found the company → Marketing → Ad accounts → Ads Manager.">هنا بتعمل حملاتك: <b class="lat">Ad accounts</b> (الحسابات الإعلانية) وبعدها <b class="lat">Ads Manager</b> (مدير الإعلانات). عشان تعمل Campaign: تأسس الشركة ← Marketing ← Ad accounts ← Ads Manager.</p></div>
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-users"/></svg></span>HR</h4><p data-en="Hiring: add the people who work with you, or remove someone — the team working in the company.">التعيينات: تضيف الناس اللي شغالين معاك، أو تفصل حد… يعني التيم اللي شغال في الشركة.</p></div>
+      </div>
+      <div class="tool">
+        <h3><span class="tg">Game</span><span data-en="Which department?">أنهي قسم؟</span></h3>
+        <div class="lvg" id="dpGame"></div>
+        <div class="verdict mid" id="dpOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="sec rv" id="bp-settings" data-s="settings">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-gear"/></svg></span><div><span class="k">07 · Let's start</span><h2 data-en="Open your portfolio &amp; settings">افتح الـ Portfolio والإعدادات</h2></div></div>
+      <div class="steps">
+        <div class="step"><b>Facebook Page</b><small data-en="Open your page.">افتح صفحة الفيس.</small></div>
+        <div class="step"><b><a class="hl" href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite</a></b><small data-en="Open the suite.">افتح الـ Suite.</small></div>
+        <div class="step"><b data-en="Left menu">القائمة الشمال</b><small data-en="The options list on the left.">خانة الاختيارات ناحية الشمال.</small></div>
+        <div class="step"><b>Business portfolio</b><small data-en="Your portfolio appears here.">هتلاقي الـ Portfolio بتاعتك.</small></div>
+        <div class="step"><b>⚙ Settings</b><small data-en="The gear icon opens its settings.">علامة الترس بتفتح الإعدادات.</small></div>
+        <div class="step"><b>Pages</b><small data-en="Your linked page is here.">هتلاقي الصفحة المربوطة.</small></div>
+      </div>
+      <div class="media">
+        <div class="setm" aria-hidden="true">
+          <div class="sm-side"><div class="sm-h"><svg class="ic"><use href="#i-brief"/></svg><span></span></div><span><svg class="ic"><use href="#i-users"/></svg>People</span><span class="on"><svg class="ic"><use href="#i-flag"/></svg>Pages</span><span><svg class="ic"><use href="#i-ig"/></svg>Instagram</span><span><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</span><span><svg class="ic"><use href="#i-key"/></svg>Ad accounts</span></div>
+          <div class="sm-main"><div class="sm-top"><b>Pages</b><span class="sm-add">Add ▾<span class="sm-dd"><i>Add existing</i><i>Request access</i><i>Create new</i></span></span></div>
+            <div class="sm-row"><span class="sm-av">FZ</span><span class="sm-tx"><b>Frame Zone</b><small>Page</small></span><span class="sm-rm">Remove</span></div>
+            <div class="sm-row"><span class="sm-av b">BK</span><span class="sm-tx"><b>Bakery Café</b><small>Page</small></span><span class="sm-rm">Remove</span></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-info"/></svg></span><span data-en="Created automatically">بتتعمل لوحدها</span></h4><p data-en="As soon as you link any page to Instagram, Meta **creates a portfolio for you**. You yourself can create **only one** — so if the Create button doesn't work for you, that's why.">بمجرد ما تربط أي صفحة بـ Instagram، Meta <b>بتكريتلك Portfolio لوحدها</b>. وانت شخصيًا متقدرش تكريت غير <b>واحدة بس</b> بنفسك… عشان كده لو زرار الـ Create مش شغال عندك.</p></div>
+          <div class="grid2">
+            <div class="card"><h4>Remove</h4><p data-en="Take a page out of your company.">تطلّع صفحة برّه شركتك.</p></div>
+            <div class="card yes"><h4>Add → Add existing</h4><p data-en="Add a page you're an admin on.">تضيف صفحة انت Admin عليها.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="tool">
+        <h3><span class="tg">Think</span><span data-en="Will Meta create a new portfolio?">Meta هتعمل Portfolio جديدة؟</span></h3>
+        <p data-en="I made a **Facebook-only** page, moved it into the portfolio I created, and **then** went back and linked Instagram to it.">عملت صفحة فيس <b>بس</b>، ونقلتها في الـ Portfolio اللي أنا عملتها، و<b>بعدها</b> رجعت للصفحة وربطت Instagram.</p>
+        <div class="poll" id="pfPick"></div>
+        <div class="verdict mid" id="pfOut" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="sec rv" id="bp-whatsapp" data-s="whatsapp">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-wa"/></svg></span><div><span class="k">08 · Sales accounts</span><h2>WhatsApp Accounts</h2></div></div>
+      <p class="lead" data-en="Why link more than one WhatsApp number? Because you have more than one client and more than one page — some outside the country — so each page links to its own WhatsApp. **WhatsApp accounts → Add.**">ليه محتاج أربط أكتر من WhatsApp في الـ Portfolio؟ لأن عندي أكتر من عميل وأكتر من صفحة، ومنهم برّه الدولة… فأربط كل صفحة بالواتس الخاص بيها. <b class="lat">WhatsApp accounts → Add</b>.</p>
+      <div class="tool">
+        <h3><span class="tg">Route</span><span data-en="Send each segment to the right number">وصّل كل Segment بالرقم الصح</span></h3>
+        <div class="wrt" id="waBox"></div>
+        <div class="verdict mid" id="waOut" aria-live="polite"></div>
+      </div>
+      <div class="tip"><b><svg class="ic"><use href="#i-alert"/></svg><span data-en="Condition">شرط</span></b><p data-en="The WhatsApp numbers **must be inside your portfolio**.">لازم أرقام الـ WhatsApp <b>تكون عندك في الـ Portfolio بتاعتك</b>.</p></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="sec rv" id="bp-adaccount" data-s="adaccount">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-key"/></svg></span><div><span class="k">09 · Marketing</span><h2 data-en="Create an Ad Account">اعمل Ad Account</h2></div></div>
+      <p class="lead" data-en="To reach **Ads Manager** you first need an **Ad account**, and before that a **Business portfolio**. In settings: **Ad accounts → Add** — at first it's empty.">عشان توصل لـ <b class="lat">Ads Manager</b> محتاج الأول <b class="lat">Ad account</b>، وقبلها <b class="lat">Business portfolio</b>. من الإعدادات: <b class="lat">Ad accounts → Add</b>… أول ما تدخل مش هتلاقي أي حاجة.</p>
+      <div class="grid2">
+        <div class="card yes"><h4><span class="ci"><svg class="ic"><use href="#i-spark"/></svg></span>Create a new account</h4><p data-en="A brand-new ad account inside your portfolio. **We always create.**">حساب إعلاني جديد جوه الـ Portfolio بتاعتك. <b>احنا دايمًا بنكريت.</b></p></div>
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-link"/></svg></span>Claim an existing account</h4><p data-en="You already have an ad account? Claim brings it into your portfolio.">لو عندك حساب إعلاني جاهز… الـ Claim بيجيبه ويحطه في الـ Portfolio بتاعتك.</p></div>
+      </div>
+      <div class="tool">
+        <h3><span class="tg">Practice</span>Create New Ad Account</h3>
+        <p class="hint" data-en="A practice copy of the real window — nothing is created or sent.">نسخة تدريب من الشاشة الحقيقية… مفيش حاجة بتتعمل أو بتتبعت.</p>
+        <div class="wiz" id="wiz"></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="sec rv" id="bp-currency" data-s="currency">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-coin"/></svg></span><div><span class="k">10 · Currency &amp; Payment</span><h2 data-en="Which currency? Always the cheaper">أنهي عملة؟ دايمًا الأرخص</h2></div></div>
+      <p class="lead" data-en="In theory you pick any currency you like — but in practice **we pay in dollars**, because the central bank converts it. So either work in your **local currency** or in **US dollars**.">نظريًا بتختار العملة اللي انت عايزها… لكن عمليًا <b>احنا بندفع بالدولار</b>، عشان البنك المركزي بيحوّله لدولار. فيا إما تشتغل بـ <b class="lat">Local currency</b> يا إما بالدولار الأمريكي.</p>
+      <div class="grid2">
+        <div class="card yes"><h4><span class="ci"><svg class="ic"><use href="#i-coin"/></svg></span><span data-en="1 unit worth less than $1">قيمتها أقل من الدولار</span></h4><p data-en="→ work in your **local currency** (e.g. EGP, AED, SAR).">← اشتغل بـ <b>العملة المحلية</b> (زي EGP · AED · SAR).</p></div>
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-coin"/></svg></span><span data-en="1 unit worth more than $1">قيمتها أعلى من الدولار</span></h4><p data-en="→ work in **USD** (e.g. KWD, EUR, GBP).">← اشتغل بـ <b class="lat">USD</b> (زي KWD · EUR · GBP).</p></div>
+      </div>
+      <div class="tool">
+        <h3><span class="tg">Calculator</span><span data-en="Cost per action, in dollars">سعر الـ Action بالدولار</span></h3>
+        <div class="grid2">
+          <div class="fld"><label for="cuSel" data-en="Currency">العملة</label><select id="cuSel"></select></div>
+          <div class="fld"><label for="cuAmt" data-en="Cost per message / purchase">سعر الرسالة / عملية الشراء</label><input id="cuAmt" type="number" min="0" step="0.5" value="20" dir="ltr"></div>
+        </div>
+        <div class="cuout" id="cuOut"></div>
+        <small class="muted" data-en="Approximate rates for practice only — check today's rate.">أسعار تقريبية للتدريب بس… راجع سعر النهارده.</small>
+      </div>
+      <div class="tip"><b><svg class="ic"><use href="#i-bulb"/></svg><span data-en="Why it matters">ليه ده مهم؟</span></b><p data-en="It affects the price of every customer **action**. A message for 20 AED is a tiny number for Facebook — but for you it's a big one. And pick a currency **you can actually pay with**: in some countries you can't pay ads in hard currency.">بيفرق في سعر الـ <b class="lat">Action</b> بتاع كل عميل. رسالة بـ 20 درهم رقم صغير جدًا بالنسبة لفيسبوك… بس بالنسبالك رقم كبير أوي. واختار عملة <b>تقدر تدفع بيها فعلًا</b>، لأن في بعض الدول مش هتعرف تدفع للإعلان بالعملة الصعبة.</p></div>
+      <h3>Add payment info</h3>
+      <div class="steps">
+        <div class="step"><b>Add payment info</b><small data-en="Add the way you'll pay.">ضيف وسيلة الدفع.</small></div>
+        <div class="step"><b>Country · Currency · Time zone</b><small data-en="Already chosen → Next.">اخترناهم قبل كده ← Next.</small></div>
+        <div class="step"><b>Payment method</b><small data-en="Choose your card or method.">اختار الكارت أو الوسيلة.</small></div>
+        <div class="step"><b>Tax ID → Skip</b><small data-en="No registered company? Skip.">مش مأسس شركة؟ Skip.</small></div>
+      </div>
+      <div class="verdict good" data-en="✓ Now you have an ad account in Ads Manager, inside your Business Portfolio — and you did all of this so you can build a campaign.">✓ كده عندك حساب إعلاني موجود في Ads Manager جوه الـ Business Portfolio بتاعتك… وكل ده عشان تقدر تعمل Campaign.</div>
+    </section>
+
+    <!-- 11 -->
+    <section class="sec rv" id="bp-industry" data-s="industry">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-tag"/></svg></span><div><span class="k">11 · Correct vs Better</span><h2 data-en="One ad account per industry">Ad account لكل Industry</h2></div></div>
+      <div class="grid2">
+        <div class="card"><h4><span class="ci"><svg class="ic"><use href="#i-check"/></svg></span><span data-en="Correct">الصح</span></h4><p data-en="One ad account for all your campaigns. Allowed? Yes. Wrong? Not wrong.">حساب إعلاني واحد تعمل منه كل الحملات. متاح؟ آه. غلط؟ مش غلط.</p></div>
+        <div class="card yes"><h4><span class="ci"><svg class="ic"><use href="#i-star"/></svg></span><span data-en="Better">الأصح</span></h4><p data-en="An ad account for **each industry** you work in — because the account's **algorithm** feeds on data from the same field.">حساب إعلاني لكل <b class="lat">Industry</b> انت شغال عليها… لأن الحساب ليه <b>Algorithm</b> بيتغذى على معلومات نفس المجال.</p></div>
+      </div>
+      <p data-en="I'm a marketing agency with **20 clients**, 5 of them in clothing. Best move: one ad account called **Clothing** for all clothing campaigns. If 3 campaigns succeed, the 4th will succeed too — each good campaign brings better quality to the next.">أنا Marketing Agency ماسك <b>20 عميل</b>، منهم 5 شغالين في الملابس. أفضل حاجة: حساب إعلاني واحد اسمه <b class="lat">Clothing</b> أعمل منه كل حملات الملابس. لو 3 كامبينات نجحوا… الرابعة هتنجح برضه، لأن كل كامبين جايبة كواليتي كويسة بتخلّي اللي بعدها أحسن.</p>
+      <div class="tool">
+        <h3><span class="tg">Sort</span><span data-en="Put each client in the right ad account">حط كل عميل في الحساب الإعلاني الصح</span></h3>
+        <div class="ind" id="indBox"></div>
+        <div class="verdict mid" id="indOut" aria-live="polite"></div>
+      </div>
+      <div class="tip blue"><b><svg class="ic"><use href="#i-bulb"/></svg><span data-en="Even better">وأحسن كمان</span></b><p data-en="Separate **Business Portfolios**, each with its own ad accounts.">إنك تعمل <b class="lat">Business Portfolios</b> مختلفة، وكل واحدة فيها الحسابات الإعلانية بتاعتها.</p></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="sec rv" id="bp-manager" data-s="manager">
+      <div class="sh"><span class="si"><svg class="ic"><use href="#i-rocket"/></svg></span><div><span class="k">12 · Go</span><h2>Open Ads Manager</h2></div></div>
+      <h3 data-en="How we got here">وصلنا لهنا إزاي؟</h3>
+      <div class="steps">
+        <div class="step"><b>Business portfolio</b><small data-en="Your company inside Meta.">شركتك جوه Meta.</small></div>
+        <div class="step"><b>⚙ Settings</b><small data-en="Its settings.">الإعدادات بتاعتها.</small></div>
+        <div class="step"><b>Ad accounts</b><small data-en="The ad accounts list.">قائمة الحسابات الإعلانية.</small></div>
+        <div class="step"><b data-en="Choose the account">اختار الحساب</b><small data-en="E.g. Real estate or Clothing.">مثلًا العقارات أو الملابس.</small></div>
+        <div class="step"><b>Open in Ads Manager</b><small data-en="And it opens.">وهيفتح.</small></div>
+        <div class="step"><b>Create</b><small data-en="Start the campaign.">ابدأ الكامبين.</small></div>
+      </div>
+      <div class="tool">
+        <h3><span class="tg">Practice</span><span data-en="Create → choose a campaign objective">Create ← اختار هدف الحملة</span></h3>
+        <p class="hint" data-en="Only **one** objective. Your choice syncs with the builder above.">هدف <b>واحد بس</b>. اختيارك بيتزامن مع الـ Builder اللي فوق.</p>
+        <div class="amg" id="amg"></div>
+      </div>
+      <div class="formula"><span><svg class="ic"><use href="#i-brief"/></svg>Portfolio</span><i>→</i><span><svg class="ic"><use href="#i-key"/></svg>Ad account</span><i>→</i><span><svg class="ic"><use href="#i-target"/></svg>Campaign</span><i>→</i><span><svg class="ic"><use href="#i-users"/></svg>Ad sets</span><i>→</i><b><svg class="ic"><use href="#i-img"/></svg>Ads</b></div>
+    </section>
+
+    <section class="box" id="quiz4"></section>
+    <section class="box" id="task4"></section>
+    <section class="box ask" data-p="business-portfolio" id="ask4"></section>
+    <div class="thanks"><h2>Thank You!</h2><p data-en="Now you know where campaigns live and how they're built. Next: we go inside Ads Manager and launch the campaign itself.">دلوقتي عرفت الحملات بتتعمل فين ومتقسمة إزاي. الجاي: هندخل جوه Ads Manager ونطلق الكامبين نفسها.</p><a class="btn" href="#home">Home</a></div>
+  </main>
+
+  <aside class="preview" id="preview4" aria-label="Preview">
+    <button type="button" class="btn sm pv-close" data-close="preview4"><svg class="ic"><use href="#i-x"/></svg>Close</button>
+    <div class="ctree" id="cTree"></div>
+    <div class="strength"><div class="row"><span>Campaign Score</span><b class="lat" id="bpScore">0%</b></div><div class="bar"><i id="bpBar"></i></div><ul id="bpList"></ul></div>
+  </aside>
+  <button type="button" class="btn glow pv-fab" data-open="preview4"><svg class="ic"><use href="#i-layers"/></svg><span data-en="Your campaign">الكامبين</span> <span class="lat" id="pvFabPct4"></span></button>
+</div>
+</div>

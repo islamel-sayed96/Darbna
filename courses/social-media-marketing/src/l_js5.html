@@ -1,0 +1,187 @@
+
+/* =================== BALANCED GRIDS: no step is ever left alone on its own row =================== */
+const BAL=[['.steps',170],['.phsteps',150],['.path',150],['.axes',170],['.ci6',170],['.mapig',200],['.where3',170],['.asets',250],['.topics',290]];
+const balRO=new ResizeObserver(es=>es.forEach(e=>bal(e.target)));
+function bal(el){const n=el.children.length,W=el.clientWidth;if(!n||!W)return;const g=parseFloat(getComputedStyle(el).columnGap)||12,m=+el.dataset.bmin||160;
+  const max=Math.max(1,Math.min(n,Math.floor((W+g)/(m+g))));let c=Math.ceil(n/Math.ceil(n/max));while(c>1&&n%c===1)c--;
+  const v='repeat('+c+',minmax(0,1fr))';if(el.style.gridTemplateColumns!==v)el.style.gridTemplateColumns=v;}
+function balAll(){BAL.forEach(([s,m])=>document.querySelectorAll(s).forEach(el=>{el.dataset.bmin=m;if(!el._bal){el._bal=1;balRO.observe(el);}bal(el);}));}
+
+/* =================== TOPIC 4 · META BUSINESS PORTFOLIO =================== */
+S.bp=Object.assign({wh:'',lv:{},dp:{},pf:'',wa:{},ind:{},cu:'AED',amt:20,obj:'',sets:[{seg:'EG',lang:'eg',ads:['img']}],bud:10000,days:10,sim:0},S.bp||{});
+S.bp.acc=Object.assign({step:0,name:'',tz:'',cur:'',usage:'',agree:false,done:false},S.bp.acc||{});S.read4=S.read4||{};
+const B=S.bp;let amgOpen=false;
+const SEG={EG:['🇪🇬','Egypt','مصر','EGP','eg'],AE:['🇦🇪','UAE','الإمارات','AED','gulf'],SA:['🇸🇦','Saudi Arabia','السعودية','SAR','gulf'],KW:['🇰🇼','Kuwait','الكويت','KWD','gulf'],CAI:['🏙️','Cairo','القاهرة','EGP','eg'],ALX:['🌊','Alexandria','الإسكندرية','EGP','eg']};
+const LANGS={eg:['عربي مصري','Egyptian Arabic'],gulf:['عربي خليجي','Gulf Arabic'],en:['English','English']};
+const langOK=s=>SEG[s.seg]&&(SEG[s.seg][4]==='eg'?s.lang==='eg':s.lang==='gulf'||s.lang==='en');
+const ADT={img:['img','Image'],vid:['video','Video'],car:['layers','Carousel']};
+const OBJ=[['awareness','eye','Awareness',['الناس تعرفك وتفتكرك.','Get people to know and remember you.']],['traffic','cursor','Traffic',['زيارات للموقع أو الصفحة.','Visits to your site or page.']],['engagement','heart','Engagement',['رسايل، تفاعل، مشاهدات.','Messages, engagement, views.']],['leads','file','Leads',['بيانات عملاء مهتمين.','Contact details of interested people.']],['app','mobile','App promotion',['تحميلات للأبلكيشن.','App installs.']],['sales','tag','Sales',['مبيعات وعمليات شراء.','Sales and purchases.']]];
+const objName=()=>{const o=OBJ.find(x=>x[0]===B.obj);return o?o[2]:'';};
+const CU={EGP:['Egyptian Pound',1/48],AED:['UAE Dirham',1/3.6725],SAR:['Saudi Riyal',1/3.75],QAR:['Qatari Riyal',1/3.64],KWD:['Kuwaiti Dinar',3.26],JOD:['Jordanian Dinar',1.41],EUR:['Euro',1.15],GBP:['British Pound',1.33],USD:['US Dollar',1]};
+const TZ=['Africa/Cairo','Asia/Dubai','Asia/Riyadh','Asia/Kuwait','Asia/Qatar','Asia/Amman'];
+const curNow=()=>B.acc.cur||'EGP';
+const fmtN=v=>Math.round(v).toLocaleString('en-US');
+const dupSeg=()=>{const s=B.sets.map(x=>x.seg);return s.some((v,i)=>s.indexOf(v)!==i);};
+
+/* ---- generic sort game ---- */
+function sortGame(box,out,items,opts,store,doneMsg){const st=B[store];
+  $(box).innerHTML=items.map((it,i)=>'<div class="lv-r"><span>'+esc(L(it[0]))+'</span><div class="lv-b" role="group">'+opts.map((o,j)=>{const on=st[i]===j,cls=on?(j===it[1]?' ok':' no'):'';return '<button type="button" data-g="'+store+'" data-i="'+i+'" data-j="'+j+'" class="'+cls.trim()+'" aria-pressed="'+on+'">'+esc(L(o))+'</button>';}).join('')+'</div></div>').join('');
+  const ans=items.filter((_,i)=>st[i]!=null).length,ok=items.filter((it,i)=>st[i]===it[1]).length,o=$(out);
+  if(!ans){o.className='verdict mid';o.textContent=T('اختار إجابة لكل سطر.','Pick an answer for each line.');}
+  else if(ok===items.length){o.className='verdict good';o.textContent='✓ '+ok+' / '+items.length+' · '+L(doneMsg);}
+  else{o.className='verdict '+(ans===items.length?'bad':'mid');o.textContent=ok+' / '+items.length+(ans<items.length?T(' · كمّل',' · keep going'):T(' · صحّح الأحمر',' · fix the red ones'));}}
+const LV=[[['الهدف: Sales','Objective: Sales'],0],[['مصر · عربي مصري · جنيه','Egypt · Egyptian Arabic · EGP'],1],[['صورة المنتج مع الكابشن','A product photo with its caption'],2],[['ينفع منه واحد بس في الحملة','Only ONE allowed per campaign'],0],[['الإمارات كـ Segment','The UAE as a segment'],1],[['فيديو 15 ثانية','A 15-second video'],2]];
+const LVO=['Campaign','Ad set','Ad'];
+const DP=[[['صفحة الفيسبوك','Facebook Page'],0],[['حساب Instagram','Instagram account'],0],[['رقم WhatsApp','WhatsApp number'],0],[['Ad account','Ad account'],1],[['Ads Manager','Ads Manager'],1],[['تضيف حد في التيم','Add a team member'],2],[['تشيل حد من الشركة','Remove someone'],2]];
+const DPO=['Sales','Marketing','HR'];
+function renderLv(){sortGame('lvGame','lvOut',LV,LVO,'lv',['فاهم التقسيمة كويس.','You get the structure.']);}
+function renderDp(){sortGame('dpGame','dpOut',DP,DPO,'dp',['عارف كل قسم بيعمل إيه.','You know what each department does.']);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;B[b.dataset.g][b.dataset.i]=+b.dataset.j;save();b.dataset.g==='lv'?renderLv():renderDp();});
+
+/* ---- polls ---- */
+const WH=[['page',['زرار Create ads في الصفحة','The page\'s Create ads button']],['boost',['Boost تحت البوست','Boost under a post']],['am',['Ads Manager','Ads Manager']]];
+function renderWh(){$('whPick').innerHTML=WH.map(w=>'<button type="button" data-wh="'+w[0]+'" class="'+(B.wh===w[0]?'on':'')+'" aria-pressed="'+(B.wh===w[0])+'">'+esc(L(w[1]))+'</button>').join('');const o=$('whOut');
+  if(!B.wh){o.className='verdict mid';o.textContent=T('اختار…','Choose…');}else if(B.wh==='am'){o.className='verdict good';o.textContent=T('✓ صح! Ads Manager فيه كل الـ Advanced options اللي هتحتاجها.','✓ Right! Ads Manager has every advanced option you\'ll need.');}
+  else{o.className='verdict bad';o.textContent=T('موجود ومتاح… بس مفيهوش الـ Advanced options اللي الحملة محتاجاها.','It exists — but it lacks the advanced options a campaign needs.');}}
+const PF=[['yes',['آه، هتعمل Portfolio جديدة','Yes, a new portfolio']],['no',['لأ، هتربط الـ IG بنفس الصفحة اللي في الـ Portfolio','No, it links IG to the page already in your portfolio']]];
+function renderPf(){$('pfPick').innerHTML=PF.map(w=>'<button type="button" data-pf="'+w[0]+'" class="'+(B.pf===w[0]?'on':'')+'" aria-pressed="'+(B.pf===w[0])+'">'+esc(L(w[1]))+'</button>').join('');const o=$('pfOut');
+  if(!B.pf){o.className='verdict mid';o.textContent=T('فكّر واختار.','Think, then choose.');}else if(B.pf==='no'){o.className='verdict good';o.textContent=T('✓ بالظبط: Meta مش هتعمل Portfolio جديدة، وهتربط الـ Instagram بالصفحة اللي ربطتها بالـ Portfolio.','✓ Exactly: Meta won\'t create a new portfolio; it links Instagram to the page you already put in your portfolio.');}
+  else{o.className='verdict bad';o.textContent=T('لأ… الصفحة موجودة أصلًا في الـ Portfolio بتاعتك، فـ Meta بتربط الـ Instagram فيها ومش بتعمل جديدة.','No — the page is already in your portfolio, so Meta links Instagram there instead of creating a new one.');}}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wh]');if(a){B.wh=a.dataset.wh;save();renderWh();return;}const p=e.target.closest('[data-pf]');if(p){B.pf=p.dataset.pf;save();renderPf();}});
+
+/* ---- WhatsApp router ---- */
+const WA=[['SA','+966 5• ••• ••••'],['EG','+20 10• ••• ••••'],['AE','+971 5• ••• ••••']];
+function renderWa(){$('waBox').innerHTML=WA.map((w,i)=>'<div class="wr-r"><span class="wr-s">'+SEG[w[0]][0]+' '+esc(L([SEG[w[0]][2],SEG[w[0]][1]]))+' <small>Segment</small></span><i aria-hidden="true">→</i><select data-wa="'+w[0]+'" aria-label="WhatsApp '+SEG[w[0]][1]+'"><option value="">'+T('اختار الرقم','Choose a number')+'</option>'+WA.map(x=>'<option value="'+x[0]+'"'+(B.wa[w[0]]===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><span class="wr-k">'+(B.wa[w[0]]?(B.wa[w[0]]===w[0]?'✓':'✗'):'')+'</span></div>').join('');waVerdict();}
+function waVerdict(){const n=WA.filter(w=>B.wa[w[0]]).length,ok=WA.filter(w=>B.wa[w[0]]===w[0]).length,o=$('waOut');
+  if(!n){o.className='verdict mid';o.textContent=T('اختار رقم لكل Segment.','Choose a number for each segment.');}
+  else if(ok===WA.length){o.className='verdict good';o.textContent=T('✓ كل عميل بيكلم رقم بلده: السعودي للسعودي والمصري للمصري.','✓ Every customer talks to a local number: Saudi to Saudi, Egypt to Egypt.');}
+  else{o.className='verdict '+(n===WA.length?'bad':'mid');o.textContent=T('الـ Segment السعودي يروح للرقم السعودي… وهكذا.','The Saudi segment goes to the Saudi number — and so on.');}
+  document.querySelectorAll('#waBox .wr-r').forEach((r,i)=>{const w=WA[i][0];r.className='wr-r'+(B.wa[w]?(B.wa[w]===w?' ok':' no'):'');r.querySelector('.wr-k').textContent=B.wa[w]?(B.wa[w]===w?'✓':'✗'):'';});}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-wa]');if(!s)return;B.wa[s.dataset.wa]=s.value;save();waVerdict();});
+
+/* ---- builder ---- */
+function renderObj(){$('bObj').innerHTML=OBJ.map(o=>'<button type="button" class="ob'+(B.obj===o[0]?' on':'')+'" data-obj="'+o[0]+'" aria-pressed="'+(B.obj===o[0])+'">'+ICON(o[1])+'<b>'+o[2]+'</b></button>').join('');}
+function renderSets(){$('bSets').innerHTML=B.sets.map((s,i)=>{const sg=SEG[s.seg]||SEG.EG,ok=langOK(s);
+  return '<div class="as'+(ok&&s.ads.length?'':' warn')+'"><div class="as-h"><b>'+sg[0]+' Ad set '+(i+1)+'</b><span class="lat">'+sg[3]+'</span>'+(B.sets.length>1?'<button type="button" class="as-x" data-rm="'+i+'" aria-label="Remove">'+ICON('x')+'</button>':'')+'</div>'+
+   '<div class="as-f"><label><small>Segment</small><select data-set="'+i+'" data-k="seg">'+Object.keys(SEG).map(k=>'<option value="'+k+'"'+(k===s.seg?' selected':'')+'>'+SEG[k][0]+' '+esc(L([SEG[k][2],SEG[k][1]]))+'</option>').join('')+'</select></label>'+
+   '<label><small>'+T('لغة الرسالة','Message language')+'</small><select data-set="'+i+'" data-k="lang">'+Object.keys(LANGS).map(k=>'<option value="'+k+'"'+(k===s.lang?' selected':'')+'>'+esc(L(LANGS[k]))+'</option>').join('')+'</select></label></div>'+
+   '<div class="as-ads"><small>Ads</small>'+Object.keys(ADT).map(k=>'<button type="button" class="'+(s.ads.includes(k)?'on':'')+'" data-ad="'+k+'" data-set="'+i+'" aria-pressed="'+s.ads.includes(k)+'">'+ICON(ADT[k][0])+ADT[k][1]+'</button>').join('')+'</div>'+
+   (ok?'':'<small class="as-w">'+T('الرسالة لازم تبقى بلغة الـ Segment دي.','The message must be in this segment\'s language.')+'</small>')+'</div>';}).join('');
+  $('bAdd').disabled=B.sets.length>=5;const g=$('bSets');g.dataset.bmin=250;bal(g);}
+function builderVerdict(){const o=$('bOut'),c=curNow(),d=Math.max(1,+B.days||1),daily=(+B.bud||0)/d,per=daily/Math.max(1,B.sets.length),ads=B.sets.reduce((a,s)=>a+s.ads.length,0);
+  $('bSum').innerHTML='<span><small>'+T('في اليوم','Per day')+'</small><b class="lat">'+fmtN(daily)+' '+c+'</b></span><span><small>'+T('لكل Ad set في اليوم','Per ad set / day')+'</small><b class="lat">'+fmtN(per)+' '+c+'</b></span><span><small>Ad sets</small><b class="lat">'+B.sets.length+'</b></span><span><small>Ads</small><b class="lat">'+ads+'</b></span>';
+  let k='mid',t;
+  if(!B.obj)t=T('ابدأ بالهدف: هدف واحد بس للحملة.','Start with the objective: only one per campaign.');
+  else if(B.sets.length<2){k='bad';t=T('Segment واحدة بس = أخطر حاجة في حق نفسك. ضيف Segment تانية.','Only one segment is the most dangerous thing you can do. Add another.');}
+  else if(dupSeg())t=T('عندك نفس الـ Segment مرتين… خلي كل Ad set لجمهور مختلف.','The same segment appears twice — give each ad set a different audience.');
+  else if(B.sets.some(s=>!s.ads.length)){k='bad';t=T('فيه Ad set من غير إعلانات.','An ad set has no ads.');}
+  else if(B.sets.some(s=>!langOK(s))){k='bad';t=T('كل Segment ليها رسالة بلغتها: مصر بالمصري، والخليج بالخليجي أو الإنجليزي.','Each segment gets a message in its own language: Egyptian for Egypt, Gulf Arabic or English for the Gulf.');}
+  else if(!B.sets.some(s=>s.ads.includes('img')&&s.ads.includes('vid')))t=T('كويس! زوّد Variables: حط صورة وفيديو في نفس الـ Ad set (ناس بتحب الصور وناس بتحب الفيديو).','Good! Add variables: put an image and a video in the same ad set (some love images, some love video).');
+  else if(!(+B.bud>0)||!(+B.days>0))t=T('حط الميزانية وعدد الأيام.','Set the budget and the days.');
+  else{k='good';t=T('✓ كامبين متقسمة صح: هدف واحد ← أكتر من Segment برسالتها ← أكتر من إعلان.','✓ A well-built campaign: one objective → several segments with their own message → several ads.');}
+  o.className='verdict '+k;o.textContent=t;}
+function renderBuilder(){renderObj();renderSets();$('bBud').value=B.bud;$('bDays').value=B.days;builderVerdict();}
+document.addEventListener('click',e=>{const t=e.target;
+  const ob=t.closest('[data-obj]');if(ob){B.obj=ob.dataset.obj;save();renderObj();renderAmg();builderVerdict();renderBP();return;}
+  const ad=t.closest('[data-ad]');if(ad){const s=B.sets[+ad.dataset.set],k=ad.dataset.ad;s.ads=s.ads.includes(k)?s.ads.filter(x=>x!==k):s.ads.concat(k);save();renderSets();builderVerdict();renderBP();return;}
+  const rm=t.closest('[data-rm]');if(rm){B.sets.splice(+rm.dataset.rm,1);save();renderSets();builderVerdict();renderBP();return;}
+  if(t.closest('#bAdd')){if(B.sets.length>=5)return;const used=B.sets.map(s=>s.seg),nx=Object.keys(SEG).find(k=>!used.includes(k))||'EG';B.sets.push({seg:nx,lang:SEG[nx][4]==='eg'?'eg':'gulf',ads:['img']});save();renderSets();builderVerdict();renderBP();return;}
+  if(t.closest('#bReset')){B.obj='';B.sets=[{seg:'EG',lang:'eg',ads:['img']}];B.bud=10000;B.days=10;save();renderBuilder();renderAmg();renderBP();}});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-set]');if(!s)return;B.sets[+s.dataset.set][s.dataset.k]=s.value;save();renderSets();builderVerdict();renderBP();});
+document.addEventListener('input',e=>{if(e.target.id==='bBud'||e.target.id==='bDays'){B[e.target.id==='bBud'?'bud':'days']=Math.max(0,+e.target.value||0);save();builderVerdict();renderBP();}});
+
+/* ---- simulator ---- */
+const SIM=[['SA',95],['EG',18],['AE',42]];
+function renderSim(){const tot=10000,days=10,st=B.sim||0;
+  const even=SIM.map(s=>tot/3/s[1]),evenT=even.reduce((a,b)=>a+b,0);
+  const test=SIM.map(s=>tot*0.3/3/s[1]),share=[0.1,0.6,0.3],after=SIM.map((s,i)=>test[i]+tot*0.7*share[i]/s[1]),afterT=after.reduce((a,b)=>a+b,0);
+  $('simBox').innerHTML=SIM.map((s,i)=>{const sg=SEG[s[0]],b=st<2?33.3:share[i]*100,res=st===0?'—':st===1?fmtN(test[i]):fmtN(after[i]);const cls=st>0?(s[1]<25?' win':s[1]>60?' lose':''):'';
+    return '<div class="sim-r'+cls+'"><span class="sim-n">'+sg[0]+' '+esc(L([sg[2],sg[1]]))+'</span><div class="bar"><i style="width:'+b+'%"></i></div><span class="sim-v lat">'+(st?fmtN(s[1])+' EGP / msg':'—')+'</span><b class="lat">'+res+' <small>msgs</small></b></div>';}).join('');
+  $('simShift').disabled=st!==1;const o=$('simOut');
+  if(st===0){o.className='verdict mid';o.textContent=T('10,000 EGP على 10 أيام، متقسمين بالتساوي على 3 Segments. دوس «شغّل تجربة».','10,000 EGP over 10 days, split evenly over 3 segments. Press “Run test”.');}
+  else if(st===1){o.className='verdict mid';o.textContent=T('شوف: نفس الإعلان ضعيف في السعودية وقوي في مصر. حوّل الميزانية للفايزين.','Look: the same ad is weak in Saudi and strong in Egypt. Shift the budget to the winners.');}
+  else{o.className='verdict good';o.textContent=T('✓ '+fmtN(afterT)+' رسالة بدل '+fmtN(evenT)+' بنفس الـ 10,000 جنيه (+'+Math.round((afterT/evenT-1)*100)+'٪). ده معنى الـ Variables.','✓ '+fmtN(afterT)+' messages instead of '+fmtN(evenT)+' for the same 10,000 EGP (+'+Math.round((afterT/evenT-1)*100)+'%). That\'s the power of variables.');}}
+document.addEventListener('click',e=>{if(e.target.closest('#simRun')){B.sim=1;save();renderSim();}else if(e.target.closest('#simShift')){B.sim=2;save();renderSim();}});
+
+/* ---- ad account wizard ---- */
+const WZ=['Details','Usage','Confirm','Done'];
+function wizOK(s){const a=B.acc;return s===0?!!(a.name.trim()&&a.tz&&a.cur):s===1?!!a.usage:s===2?!!a.agree:true;}
+function renderWiz(){const a=B.acc,s=Math.min(3,a.step|0);let body='';
+  if(s===0)body='<h4>What are the details for the ad account?</h4><div class="fld"><label for="wzName">Ad account name</label><input id="wzName" data-wz="name" maxlength="40" dir="ltr" placeholder="Frame Zone · Clothing"><small>'+T('خاص بيك… محدش بيشوفه غيرك.','Private — only you see it.')+'</small></div>'+
+   '<div class="fld"><label for="wzTz">Time zone</label><select id="wzTz" data-wz="tz"><option value="">—</option>'+TZ.map(z=>'<option'+(a.tz===z?' selected':'')+'>'+z+'</option>').join('')+'</select></div>'+
+   '<div class="fld"><label for="wzCur">Currency</label><select id="wzCur" data-wz="cur"><option value="">—</option>'+Object.keys(CU).map(c=>'<option value="'+c+'"'+(a.cur===c?' selected':'')+'>'+c+' — '+CU[c][0]+'</option>').join('')+'</select><small id="wzCurTip"></small></div>';
+  else if(s===1)body='<h4>Who will this ad account be used for?</h4><div class="wz-opts">'+[['mine','My business portfolio',T('البورتفوليو بتاعتك.','Your own portfolio.')],['other','Another business or client',T('بورتفوليو حد تاني.','Someone else\'s portfolio.')]].map(o=>'<label class="'+(a.usage===o[0]?'on':'')+'"><input type="radio" name="wzU" value="'+o[0]+'"'+(a.usage===o[0]?' checked':'')+'><span><b>'+o[1]+'</b><small>'+o[2]+'</small></span></label>').join('')+'</div>';
+  else if(s===2)body='<h4>Confirm</h4><p>'+T('متأكد إنك عايز تضم الحساب الإعلاني ','Are you sure you want to add the ad account ')+'<b dir="ltr">'+esc(a.name||'—')+'</b>'+T(' للـ Business Portfolio دي؟',' to this business portfolio?')+'</p><div class="wz-sum"><span>'+esc(a.tz)+'</span><span>'+esc(a.cur)+'</span><span>'+(a.usage==='mine'?'My business portfolio':'Another business')+'</span></div><label class="wz-ag"><input type="checkbox" id="wzAgree"'+(a.agree?' checked':'')+'><span>I agree</span></label>';
+  else body='<div class="wz-done">'+ICON('check')+'<h4>'+T('اتعمل الحساب الإعلاني ✓','Ad account created ✓')+'</h4><p>'+T('الخطوة الجاية: Add payment info.','Next step: Add payment info.')+'</p></div>';
+  $('wiz').innerHTML='<div class="wz-side"><b>Create New Ad Account</b>'+WZ.map((w,i)=>'<span class="'+(i<s||(s===3)?'dn':i===s?'on':'')+'"><i>'+(i<s||s===3?'✓':'')+'</i>'+w+'</span>').join('')+'</div><div class="wz-main">'+body+'<div class="wz-ft">'+
+   (s>0&&s<3?'<button type="button" class="btn sm" data-wzgo="-1">Back</button>':'<span></span>')+(s<2?'<button type="button" class="btn sm pri" data-wzgo="1"'+(wizOK(s)?'':' disabled')+'>Next</button>':s===2?'<button type="button" class="btn sm pri" data-wzgo="1"'+(wizOK(2)?'':' disabled')+'>Create ad account</button>':'<button type="button" class="btn sm" data-wzgo="reset">'+T('جرّب تاني','Try again')+'</button>')+'</div></div>';
+  if(s===0)curTip();}
+function curTip(){const el=$('wzCurTip');if(!el)return;const c=B.acc.cur;if(!c){el.textContent='';return;}const r=CU[c][1];el.style.color=c==='USD'||r<1?'var(--green)':'var(--red)';
+  el.textContent=c==='USD'?T('الدولار مناسب لو عملتك أغلى منه.','USD is right if your currency is worth more than it.'):r<1?T('✓ أرخص من الدولار… اشتغل بيها.','✓ Worth less than $1 — use it.'):T('أغلى من الدولار… الأفضل تشتغل بـ USD.','Worth more than $1 — better use USD.');}
+document.addEventListener('input',e=>{const w=e.target.closest('[data-wz]');if(!w)return;B.acc[w.dataset.wz]=w.value;save();const nx=document.querySelector('#wiz [data-wzgo="1"]');if(nx)nx.disabled=!wizOK(0);curTip();renderBP();});
+document.addEventListener('change',e=>{if(e.target.name==='wzU'){B.acc.usage=e.target.value;save();renderWiz();renderBP();}else if(e.target.id==='wzAgree'){B.acc.agree=e.target.checked;save();renderWiz();}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-wzgo]');if(!g)return;const a=B.acc;
+  if(g.dataset.wzgo==='reset'){a.step=0;a.agree=false;a.done=false;}else{const d=+g.dataset.wzgo;if(d>0&&!wizOK(a.step))return;a.step=Math.max(0,Math.min(3,a.step+d));if(a.step===3)a.done=true;}
+  save();renderWiz();renderBP();renderCu();builderVerdict();});
+
+/* ---- currency calculator ---- */
+function renderCu(){const sel=$('cuSel');if(!sel.options.length)sel.innerHTML=Object.keys(CU).map(c=>'<option value="'+c+'">'+c+' — '+CU[c][0]+'</option>').join('');sel.value=B.cu;$('cuAmt').value=B.amt;cuCalc();}
+function cuCalc(){const c=B.cu,r=CU[c][1],amt=+B.amt||0,usd=amt*r,o=$('cuOut'),cheap=c==='USD'||r<1;
+  o.innerHTML='<div class="cu-eq"><span class="lat">'+amt.toLocaleString('en-US')+' '+c+'</span><i>≈</i><b class="lat">$'+usd.toFixed(2)+'</b></div><div class="cu-r"><span class="lat">1 '+c+' = $'+r.toFixed(c==='EGP'?3:2)+'</span><span class="verdict '+(cheap?'good':'bad')+'">'+(c==='USD'?T('العملة المرجعية: لو عملتك المحلية أغلى من الدولار، اشتغل بيه.','The reference: if your local currency is worth more, work in USD.'):r<1?T('✓ أقل من الدولار… اشتغل بالـ '+c+' (العملة المحلية).','✓ Worth less than $1 — work in '+c+' (local currency).'):T('أعلى من الدولار… اشتغل بالـ USD.','Worth more than $1 — work in USD.'))+'</span></div>';}
+document.addEventListener('change',e=>{if(e.target.id==='cuSel'){B.cu=e.target.value;save();cuCalc();}});
+document.addEventListener('input',e=>{if(e.target.id==='cuAmt'){B.amt=Math.max(0,+e.target.value||0);save();cuCalc();}});
+
+/* ---- industry sorter ---- */
+const IND=[['Nova Wear','clothing'],['Skyline Homes','realestate'],['Urban Threads','clothing'],['Burger Point','food'],['Palm Residences','realestate'],['Kids Closet','clothing'],['Pizza Corner','food']];
+const INDN={clothing:['ملابس','Clothing','👕'],realestate:['عقارات','Real estate','🏢'],food:['مطاعم','Restaurants','🍔']};
+function renderInd(){const st=B.ind;$('indBox').innerHTML='<div class="ind-l">'+IND.map((c,i)=>'<div class="ind-r"><span class="ind-c"><b dir="ltr">'+esc(c[0])+'</b><small>'+INDN[c[1]][2]+' '+esc(L(INDN[c[1]]))+'</small></span><div class="lv-b" role="group">'+[1,2,3].map(a=>'<button type="button" data-ind="'+i+'" data-a="'+a+'" class="'+(st[i]===a?'on':'')+'" aria-pressed="'+(st[i]===a)+'">#'+a+'</button>').join('')+'</div></div>').join('')+'</div>'+
+  '<div class="ind-a">'+[1,2,3].map(a=>{const cl=IND.filter((_,i)=>st[i]===a);return '<div><b>Ad account #'+a+'</b>'+(cl.length?cl.map(c=>'<span>'+INDN[c[1]][2]+' '+esc(c[0])+'</span>').join(''):'<small class="muted">—</small>')+'</div>';}).join('')+'</div>';
+  const o=$('indOut'),n=IND.filter((_,i)=>st[i]).length;
+  if(n<IND.length){o.className='verdict mid';o.textContent=T('وزّع كل العملاء ('+n+' / '+IND.length+').','Assign every client ('+n+' / '+IND.length+').');return;}
+  const map={};let ok=true;IND.forEach((c,i)=>{if(map[c[1]]==null)map[c[1]]=st[i];else if(map[c[1]]!==st[i])ok=false;});const acc=Object.values(map);if(new Set(acc).size!==acc.length)ok=false;
+  o.className='verdict '+(ok?'good':'bad');o.textContent=ok?T('✓ كل Industry ليها حساب إعلاني… والـ Algorithm بيتعلم من نفس المجال.','✓ Each industry has its own ad account — the algorithm learns from the same field.'):T('عملاء نفس المجال لازم يبقوا في نفس الحساب… ومجالين مختلفين ميتلخبطوش في حساب واحد.','Clients in the same field share one account — and different fields don\'t mix in one account.');}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ind]');if(!b)return;B.ind[b.dataset.ind]=+b.dataset.a;save();renderInd();});
+
+/* ---- ads manager mock ---- */
+function renderAmg(){const nm=B.acc.name.trim()||'Ad account',ads=B.sets.reduce((a,s)=>a+s.ads.length,0);
+  $('amg').innerHTML='<div class="am-top"><span class="am-acc">'+ICON('key')+'<b dir="ltr">'+esc(nm)+'</b></span><span class="am-tabs"><span class="on">Campaigns <i>'+(B.obj?1:0)+'</i></span><span>Ad sets <i>'+B.sets.length+'</i></span><span>Ads <i>'+ads+'</i></span></span></div>'+
+   '<div class="am-bar"><button type="button" class="btn sm pri" id="amCreate">＋ Create</button><span class="am-sk"></span></div>'+
+   (B.obj&&!amgOpen?'<div class="am-row"><span class="am-dot"></span><b>'+objName()+' campaign</b><small>'+B.sets.map(s=>SEG[s.seg][0]).join(' ')+'</small></div>':'')+
+   (amgOpen||!B.obj?'<div class="am-dlg" role="group" aria-label="Choose a campaign objective"><b>Choose a campaign objective</b><div class="am-ol">'+OBJ.map(o=>'<label class="'+(B.obj===o[0]?'on':'')+'"><input type="radio" name="amObj" value="'+o[0]+'"'+(B.obj===o[0]?' checked':'')+'>'+ICON(o[1])+'<span><b>'+o[2]+'</b><small>'+esc(L(o[3]))+'</small></span></label>').join('')+'</div><div class="am-ft"><button type="button" class="btn sm pri" id="amGo"'+(B.obj?'':' disabled')+'>Continue</button></div></div>':'');}
+document.addEventListener('click',e=>{if(e.target.closest('#amCreate')){amgOpen=true;renderAmg();}else if(e.target.closest('#amGo')){amgOpen=false;renderAmg();}});
+document.addEventListener('change',e=>{if(e.target.name==='amObj'){B.obj=e.target.value;save();renderAmg();renderObj();builderVerdict();renderBP();}});
+
+/* ---- preview: campaign tree + score ---- */
+const BPC=[['Ad account name',()=>!!B.acc.name.trim()],['Time zone',()=>!!B.acc.tz],['Currency',()=>!!B.acc.cur],['Usage: my portfolio',()=>B.acc.usage==='mine'],['One objective',()=>!!B.obj],['2+ ad sets',()=>B.sets.length>=2&&!dupSeg()],['Message per segment',()=>B.sets.length>0&&B.sets.every(langOK)],['Ads in every set',()=>B.sets.every(s=>s.ads.length)],['Image + video',()=>B.sets.some(s=>s.ads.includes('img')&&s.ads.includes('vid'))],['Budget & days',()=>+B.bud>0&&+B.days>0]];
+function renderBP(){const a=B.acc,c=curNow();
+  $('cTree').innerHTML='<div class="ct-h">'+ICON('brief')+'<b>Business Portfolio</b></div><div class="ct-b">'+
+   '<div class="ct-n acct'+(a.name.trim()?'':' miss')+'">'+ICON('key')+'<span><b dir="ltr">'+esc(a.name.trim()||'Ad account')+'</b><small>'+(a.cur||'Currency')+' · '+(a.tz||'Time zone')+'</small></span></div>'+
+   '<div class="ct-b"><div class="ct-n camp'+(B.obj?'':' miss')+'">'+ICON('target')+'<span><b>'+(B.obj?objName():'Objective?')+'</b><small>Campaign · '+fmtN(+B.bud||0)+' '+c+' · '+(+B.days||0)+' '+T('يوم','days')+'</small></span></div>'+
+   '<div class="ct-b">'+B.sets.map(s=>{const sg=SEG[s.seg];return '<div class="ct-set"><div class="ct-n set'+(langOK(s)?'':' bad')+'"><span class="ct-fl">'+sg[0]+'</span><span><b>'+esc(L([sg[2],sg[1]]))+'</b><small>'+esc(L(LANGS[s.lang]))+' · '+sg[3]+'</small></span></div><div class="ct-ads">'+(s.ads.length?s.ads.map(k=>'<span>'+ICON(ADT[k][0])+ADT[k][1]+'</span>').join(''):'<span class="miss">No ads</span>')+'</div></div>';}).join('')+'</div></div></div>';
+  const res=BPC.map(x=>[x[0],x[1]()]),pct=Math.round(res.filter(r=>r[1]).length/res.length*100);
+  $('bpScore').textContent=pct+'%';$('bpBar').style.width=pct+'%';$('pvFabPct4').textContent=pct+'%';
+  $('bpList').innerHTML=res.map(r=>'<li'+(r[1]?' class="ok"':'')+'>'+esc(r[0])+'</li>').join('');}
+
+function renderT4(){renderWh();renderLv();renderBuilder();renderSim();renderDp();renderPf();renderWa();renderWiz();renderCu();renderInd();renderAmg();renderBP();}
+
+/* ---- quiz + task ---- */
+const QZ4=[
+ {q:['ليه مش بنعمل الحملة من زرار Create ads اللي في الصفحة؟','Why don\'t we create the campaign from the page\'s Create ads button?'],o:[['مفيهوش الـ Advanced options','It lacks the advanced options'],['لأنه أغلى','It costs more'],['لأنه مش شغال','It doesn\'t work'],['لأنه للإنستجرام بس','It\'s for Instagram only']],a:0,w:['بنشتغل من Ads Manager.','We work from Ads Manager.']},
+ {t:'tf',q:['«مفيش حاجة اسمها إعلانات ممولة… احنا بنعمل حملات إعلانية».','“There\'s no such thing as paid ads — we build ad campaigns.”'],a:true,w:['الإعلان جزء من الحملة.','The ad is one part of the campaign.']},
+ {q:['البانر اللي بتشوفه على الكوبري هو:','The billboard you see on the bridge is:'],o:[['الإعلان: الرسالة النهائية','The ad: the final message'],['الحملة كلها','The whole campaign'],['الـ Ad set','The ad set'],['الـ Objective','The objective']],a:0,w:['وهو جزء من حملة.','And it\'s part of a campaign.']},
+ {q:['مستويات الـ Campaign Structure بالترتيب:','The campaign structure levels, in order:'],o:['Campaign › Ad sets › Ads','Ads › Ad sets › Campaign','Ad sets › Campaign › Ads','Campaign › Ads › Ad sets'],a:0,w:['Objective ← Segments ← Ads.','Objective → segments → ads.']},
+ {t:'tf',q:['الحملة الواحدة تقدر تحقق أكتر من هدف.','One campaign can achieve more than one objective.'],a:false,w:['هدف واحد بس.','One objective only.']},
+ {q:['أخطر حاجة في حق نفسك:','The most dangerous thing you can do:'],o:[['إنك تستهدف Segment واحدة بس','Target only one segment'],['إنك تعمل أكتر من إعلان','Make more than one ad'],['إنك تستخدم فيديو','Use a video'],['إنك تحط Budget','Set a budget']],a:0,w:['خطتك لازم يبقى فيها أكتر من Segment.','Your plan needs more than one segment.']},
+ {t:'multi',q:['كل Segment ليها رسالة مختلفة في:','Each segment gets a different:'],o:[['اللغة','Language'],['العملة','Currency'],['الإعلان','Ad'],['Business Portfolio منفصلة إجباري','A mandatory separate portfolio']],a:[0,1,2],w:['رسالة مناسبة بلغتها وعملتها.','A fitting message in its language and currency.']},
+ {q:['أعلى مردود من الـ 10,000 جنيه بييجي من:','The highest return from the 10,000 EGP comes from:'],o:[['الـ Variables (المتغيرات)','Variables'],['إعلان واحد بس','A single ad'],['Segment واحدة','A single segment'],['زيادة الأيام بس','More days only']],a:0,w:['ممكن ميجيبش في السعودية ويجيب في مصر.','It may fail in Saudi and work in Egypt.']},
+ {q:['الـ Meta Business Portfolio هي:','Meta Business Portfolio is:'],o:[['الشركة اللي بتأسسها جوه Meta','The company you found inside Meta'],['صفحة فيسبوك','A Facebook page'],['إعلان','An ad'],['أبلكيشن موبايل','A mobile app']],a:0,w:['ومنها بتعمل كل الحملات.','And you run every campaign from it.']},
+ {q:['Facebook وInstagram وWhatsApp تبع قسم:','Facebook, Instagram and WhatsApp belong to:'],o:['Sales','Marketing','HR','Finance'],a:0,w:['أدوات بيعية بتظهر بيها للعملاء.','Selling tools you appear with.']},
+ {q:['الـ Ad accounts والـ Ads Manager تبع قسم:','Ad accounts and Ads Manager belong to:'],o:['Marketing','Sales','HR','Legal'],a:0,w:['قسم الحملات الإعلانية.','The campaigns department.']},
+ {t:'tf',q:['تقدر تكريت بنفسك عدد غير محدود من الـ Portfolios.','You can create unlimited portfolios yourself.'],a:false,w:['واحدة بس بنفسك… والباقي Meta بتعمله لما تربط Instagram.','Only one yourself — Meta creates others when you link Instagram.']},
+ {q:['تضيف صفحة انت Admin عليها للـ Portfolio:','Add a page you admin to the portfolio:'],o:['Pages › Add › Add existing','Pages › Remove','Ad accounts › Claim','People › Remove'],a:0,w:['Settings ← Pages ← Add ← Add existing.','Settings → Pages → Add → Add existing.']},
+ {q:['ما بين Create وClaim للـ Ad account، احنا دايمًا:','Between Create and Claim, we always:'],o:['Create a new account','Claim an existing account',['نمسح الحساب','Delete the account'],['نستنى','Wait']],a:0,w:['الـ Claim لو عندك حساب جاهز.','Claim is for an account you already have.']},
+ {q:['عملتك المحلية قيمتها أعلى من الدولار (زي الدينار الكويتي). تشتغل بـ:','Your currency is worth more than $1 (like KWD). Work in:'],o:['USD',['العملة المحلية','The local currency'],['أي عملة','Any currency'],['EUR','EUR']],a:0,w:['دايمًا اختار الأرخص.','Always pick the cheaper.']},
+ {q:['الأصح في الحسابات الإعلانية:','The better practice for ad accounts:'],o:[['حساب إعلاني لكل Industry','One ad account per industry'],['حساب واحد لكل حاجة','One account for everything'],['حساب لكل إعلان','One account per ad'],['من غير حساب','No account']],a:0,w:['الـ Algorithm بيتغذى على نفس المجال.','The algorithm feeds on the same field.']}
+];
+const TASK4={p:'business-portfolio',steps:[['افتح Business portfolio من Meta Business Suite واتأكد إن صفحتك والـ Instagram جواها.','Open Business portfolio from Meta Business Suite and check your page and Instagram are inside.'],['اعمل Ad account: الاسم، الـ Time zone، العملة الأرخص، و Usage: My business portfolio.','Create an ad account: name, time zone, the cheaper currency, and Usage: My business portfolio.'],['ضيف Payment info (Skip للـ Tax ID لو مش مأسس شركة).','Add payment info (skip the Tax ID if you have no company).'],['Open in Ads Manager ← Create ← اختار هدف واحد، وابعت سكرين شوت واللينك.','Open in Ads Manager → Create → choose one objective, then email a screenshot and the link.']],ph:'https://business.facebook.com/…',re:/^https?:\/\/([a-z]+\.)?facebook\.com\/\S*/i,bad:['حط لينك من business.facebook.com أو facebook.com','Enter a link from business.facebook.com or facebook.com'],
+ extra:()=>'Campaign plan: '+(objName()||'—')+' · Ad sets: '+B.sets.map(s=>SEG[s.seg][1]+' ('+s.ads.map(k=>ADT[k][1]).join('+')+')').join(', ')+' · Budget: '+fmtN(+B.bud||0)+' '+curNow()+' / '+(+B.days||0)+' days\nAd account: '+(B.acc.name.trim()||'—')+' · '+(B.acc.cur||'—')+' · '+(B.acc.tz||'—')};
