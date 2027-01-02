@@ -14,7 +14,10 @@ class MaterialHtmlController extends Controller
 
         abort_unless($material->isVisibleTo($user), 404);
         abort_unless($material->html_path, 404);
-        abort_unless($user->hasAccessToMaterial($material), 403);
+        abort_unless(
+            $user->hasAccessToMaterial($material) || $material->previewActiveFor($user),
+            403,
+        );
 
         $disk = Storage::disk('local');
         $relative = $material->html_path.'/'.ltrim($path, '/');

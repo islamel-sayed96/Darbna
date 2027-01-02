@@ -18,9 +18,9 @@ class MaterialPageController extends Controller
 
         abort_unless($material->isVisibleTo($user), 404);
 
-        if (! $user || ! $user->hasAccessToMaterial($material)) {
+        if (! $user || (! $user->hasAccessToMaterial($material) && ! $material->previewActiveFor($user))) {
             return redirect()->route('materials.show', $material)
-                ->with('success', 'لازم تشتري المادة العلمية الأول عشان تشوف الصفحة دي.');
+                ->with('success', 'لازم تشترك في المادة العلمية الأول عشان تشوف الصفحة دي.');
         }
 
         $pages = $material->pages()->orderBy('position')->get(['id', 'title', 'position']);

@@ -35,10 +35,17 @@ export default function Index({ materials }) {
                                 <p className="mt-2 text-sm text-gray-500 line-clamp-2">
                                     {material.description}
                                 </p>
-                                <p className="mt-3 font-bold text-brand-600">
-                                    {Number(material.price) === 0
-                                        ? 'مجانية'
-                                        : `${material.price} ${material.currency}`}
+                                <p className="mt-3 flex items-center gap-2">
+                                    <span className="font-bold text-brand-600">
+                                        {Number(material.price) === 0
+                                            ? 'مجانية'
+                                            : `${material.price} ${material.currency}`}
+                                    </span>
+                                    {Number(material.price) !== 0 && (
+                                        <span className="text-xs text-gray-400">
+                                            🎁 معاينة مجانية 10 دقايق
+                                        </span>
+                                    )}
                                 </p>
                             </div>
                         </Link>

@@ -1,12 +1,15 @@
 import MaterialCover from '@/Components/MaterialCover';
+import PreviewCountdown from '@/Components/PreviewCountdown';
 import SiteLayout from '@/Layouts/SiteLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 
-export default function Show({ material, hasAccess }) {
+export default function Show({ material, hasAccess, preview }) {
     const { auth } = usePage().props;
     const [purchasing, setPurchasing] = useState(false);
     const isFree = Number(material.price) === 0;
+    const previewActive = Boolean(preview?.active);
+    const canView = hasAccess || isFree || previewActive;
     const iframeRef = useRef(null);
 
     const goFullscreen = () => {
@@ -63,7 +66,7 @@ export default function Show({ material, hasAccess }) {
                                 </span>
                             )}
 
-                            {(hasAccess || isFree) && (
+                            {canView && (
                                 <button
                                     onClick={goFullscreen}
                                     className="rounded-md border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
@@ -77,23 +80,28 @@ export default function Show({ material, hasAccess }) {
                                     المادة مفتوحة ليك
                                 </span>
                             ) : (
-                                !isFree && (
-                                    <button
-                                        onClick={purchase}
-                                        disabled={purchasing}
-                                        className="rounded-md bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
-                                    >
-                                        {purchasing
-                                            ? 'جاري التحويل للدفع...'
-                                            : 'اشترك في المادة'}
-                                    </button>
-                                )
+                                <>
+                                    {previewActive && (
+                                        <PreviewCountdown endsAt={preview.ends_at} />
+                                    )}
+                                    {!isFree && (
+                                        <button
+                                            onClick={purchase}
+                                            disabled={purchasing}
+                                            className="rounded-md bg-brand-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
+                                        >
+                                            {purchasing
+                                                ? 'جاري التحويل للدفع...'
+                                                : 'اشترك في المادة'}
+                                        </button>
+                                    )}
+                                </>
                             )}
                         </div>
                     </div>
 
                     <div className="mt-3 overflow-hidden rounded-lg bg-white shadow dark:bg-gray-800">
-                        {hasAccess || isFree ? (
+                        {canView ? (
                             <iframe
                                 ref={iframeRef}
                                 src={route(
@@ -108,8 +116,9 @@ export default function Show({ material, hasAccess }) {
                             />
                         ) : (
                             <div className="flex h-64 items-center justify-center p-8 text-center text-sm text-gray-500">
-                                محتوى المادة مقفول — اشترك في المادة الأول
-                                عشان تقدر تشوفه.
+                                {preview
+                                    ? 'خلصت مدة المعاينة المجانية — اشترك في المادة عشان تكمل.'
+                                    : 'محتوى المادة مقفول — اشترك في المادة الأول عشان تقدر تشوفه.'}
                             </div>
                         )}
                     </div>
@@ -152,7 +161,7 @@ export default function Show({ material, hasAccess }) {
                             {material.description}
                         </p>
 
-                        <div className="mt-6 flex items-center gap-4">
+                        <div className="mt-6 flex flex-wrap items-center gap-4">
                             <span className="text-2xl font-bold text-brand-600">
                                 {isFree
                                     ? 'مجانية'
@@ -164,17 +173,22 @@ export default function Show({ material, hasAccess }) {
                                     المادة مفتوحة ليك
                                 </span>
                             ) : (
-                                !isFree && (
-                                    <button
-                                        onClick={purchase}
-                                        disabled={purchasing}
-                                        className="rounded-md bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
-                                    >
-                                        {purchasing
-                                            ? 'جاري التحويل للدفع...'
-                                            : 'اشترك في المادة'}
-                                    </button>
-                                )
+                                <>
+                                    {previewActive && (
+                                        <PreviewCountdown endsAt={preview.ends_at} />
+                                    )}
+                                    {!isFree && (
+                                        <button
+                                            onClick={purchase}
+                                            disabled={purchasing}
+                                            className="rounded-md bg-brand-600 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-500 disabled:opacity-60"
+                                        >
+                                            {purchasing
+                                                ? 'جاري التحويل للدفع...'
+                                                : 'اشترك في المادة'}
+                                        </button>
+                                    )}
+                                </>
                             )}
                         </div>
                     </div>
@@ -188,7 +202,7 @@ export default function Show({ material, hasAccess }) {
                     <ul className="space-y-1">
                         {material.pages.map((page) => (
                             <li key={page.id}>
-                                {hasAccess || isFree ? (
+                                {canView ? (
                                     <Link
                                         href={route(
                                             'material-pages.show',

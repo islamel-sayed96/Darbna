@@ -14,6 +14,13 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 ])]
 class Material extends Model
 {
+    /**
+     * A logged-in student who doesn't have access yet gets one free,
+     * one-time preview window of this length before the material locks
+     * back up — see previewFor()/startPreviewFor().
+     */
+    public const PREVIEW_MINUTES = 10;
+
     protected function casts(): array
     {
         return [
@@ -51,6 +58,39 @@ class Material extends Model
     public function accesses(): MorphMany
     {
         return $this->morphMany(ContentAccess::class, 'accessible');
+    }
+
+    public function previews(): HasMany
+    {
+        return $this->hasMany(MaterialPreview::class);
+    }
+
+    /**
+     * Starts this user's one-time preview window if they haven't already
+     * used it, otherwise returns their existing (possibly expired) one.
+     */
+    public function startPreviewFor(User $user): MaterialPreview
+    {
+        return $this->previews()->firstOrCreate(
+            ['user_id' => $user->id],
+            ['started_at' => now()],
+        );
+    }
+
+    /**
+     * Whether $user is still inside their preview window. Doesn't create
+     * a preview — use startPreviewFor() for that, from the page that's
+     * meant to kick the window off.
+     */
+    public function previewActiveFor(?User $user): bool
+    {
+        if (! $user) {
+            return false;
+        }
+
+        $preview = $this->previews()->where('user_id', $user->id)->first();
+
+        return $preview && $preview->started_at->addMinutes(self::PREVIEW_MINUTES)->isFuture();
     }
 
     /**

@@ -119,6 +119,43 @@ class MaterialsAndCyclesTest extends TestCase
             ->assertRedirect(route('materials.show', $material));
     }
 
+    public function test_visiting_a_paid_material_starts_a_one_time_preview_window(): void
+    {
+        $student = User::role('student')->first();
+        $material = $this->makeMaterial();
+        $page = $material->pages()->first();
+
+        $this->actingAs($student)->get(route('materials.show', $material))->assertOk();
+
+        $this->assertDatabaseHas('material_previews', [
+            'user_id' => $student->id,
+            'material_id' => $material->id,
+        ]);
+
+        $this->actingAs($student)->get(route('material-pages.show', $page))->assertOk();
+    }
+
+    public function test_preview_window_expires_and_never_resets(): void
+    {
+        $student = User::role('student')->first();
+        $material = $this->makeMaterial();
+        $page = $material->pages()->first();
+
+        $this->actingAs($student)->get(route('materials.show', $material))->assertOk();
+        $startedAt = $material->previews()->first()->started_at;
+
+        $this->travel(Material::PREVIEW_MINUTES + 1)->minutes();
+
+        $this->actingAs($student)->get(route('material-pages.show', $page))
+            ->assertRedirect(route('materials.show', $material));
+
+        // Revisiting the material page must not restart the clock.
+        $this->actingAs($student)->get(route('materials.show', $material))->assertOk();
+        $this->assertTrue($startedAt->equalTo($material->previews()->first()->started_at));
+
+        $this->travelBack();
+    }
+
     public function test_admin_can_preview_an_unpublished_material_but_a_student_cannot(): void
     {
         $admin = User::role('admin')->first();

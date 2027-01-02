@@ -26,9 +26,24 @@ class MaterialController extends Controller
 
         $material->load('category:id,name', 'course:id,title,slug', 'pages:id,material_id,title,position');
 
+        $hasAccess = $user ? $user->hasAccessToMaterial($material) : false;
+        $isFree = (float) $material->price === 0.0;
+
+        $preview = null;
+        if ($user && ! $hasAccess && ! $isFree) {
+            $endsAt = $material->startPreviewFor($user)->started_at
+                ->addMinutes(Material::PREVIEW_MINUTES);
+
+            $preview = [
+                'active' => $endsAt->isFuture(),
+                'ends_at' => $endsAt->toIso8601String(),
+            ];
+        }
+
         return Inertia::render('Materials/Show', [
             'material' => $material,
-            'hasAccess' => $user ? $user->hasAccessToMaterial($material) : false,
+            'hasAccess' => $hasAccess,
+            'preview' => $preview,
         ]);
     }
 }
